@@ -1,14 +1,16 @@
 @echo off
-rem Double-click to rebuild the website and publish it to the Netlify preview link.
-rem Needs a one-time "netlify login" and "netlify link" (already done by Claude).
+rem Double-click to publish what you changed on this computer.
+rem 1) takes in any edits made in the online admin panel, 2) sends your changes to GitHub,
+rem 3) Netlify sees them and rebuilds the website by itself (1-2 minutes).
 cd /d "%~dp0"
-set "PATH=C:\Program Files\nodejs;%PATH%"
-echo Building the website...
-if exist upload rmdir /s /q upload
-node node_modules\@11ty\eleventy\cmd.cjs --output=upload
+set "PATH=C:\Program Files\Git\cmd;C:\Program Files\nodejs;%PATH%"
+echo Getting the latest version from GitHub...
+git pull --rebase --autostash
 echo.
-echo Publishing to Netlify...
-node node_modules\netlify-cli\bin\run.js deploy --prod --dir=upload --message "Update from this computer"
+echo Sending your changes...
+git add -A
+git commit -m "Update from this computer"
+git push
 echo.
-echo Done. Refresh the preview link to see the changes.
+echo Done. Netlify is rebuilding the site now; refresh the preview link in 1-2 minutes.
 pause
