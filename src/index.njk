@@ -44,7 +44,7 @@ permalink: index.html
 {% block main %}
 <main id="top">
 
-<!-- HERO -->
+{# HERO #}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -57,7 +57,7 @@ permalink: index.html
         <a href="#work" class="btn btn-ghost">See our work</a>
       </div>
     </div>
-    <!-- Featured project slider: add or swap slides by copying one <a class="slide show"> line -->
+    {# Featured project slider: add or swap slides by copying one <a class="slide show"> line #}
     {% set slides = sliders["home"] %}{% set label = "Featured projects" %}{% set extraClass = "" %}{% include "slider.njk" %}
   </div>
   <div class="wrap">
@@ -70,7 +70,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- EVERYTHING WE DO: one icon per service, each links to its page -->
+{# EVERYTHING WE DO: one icon per service, each links to its page #}
 <section class="all-svc" aria-labelledby="all-svc-h">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -98,7 +98,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- FEATURED WORK -->
+{# FEATURED WORK #}
 <section id="work" class="work">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -122,7 +122,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- tilted band that bridges the dark work block and the light services block -->
+{# tilted band that bridges the dark work block and the light services block #}
 <div class="marquee-bridge" aria-hidden="true">
   <div class="marquee">
     <div class="marquee-track">
@@ -132,7 +132,7 @@ permalink: index.html
   </div>
 </div>
 
-<!-- SERVICES -->
+{# SERVICES #}
 <section class="light" id="services">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -189,7 +189,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- SPECIALTY SERVICES: big, can't-miss cards -->
+{# SPECIALTY SERVICES: big, can't-miss cards #}
 <section class="spec" id="specialty">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -239,7 +239,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- WHY -->
+{# WHY #}
 <section id="why">
   <div class="wrap why">
     <div class="reveal">
@@ -274,7 +274,7 @@ permalink: index.html
   </div>
 </section>
 
-<!-- PROCESS -->
+{# PROCESS #}
 <section class="light" id="process">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -319,7 +319,7 @@ permalink: index.html
   </div>
 </div>
 
-<!-- CONTACT -->
+{# CONTACT #}
 <section class="light" id="contact">
   <div class="wrap quote">
     <div class="reveal">
