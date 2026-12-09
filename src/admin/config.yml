@@ -1,10 +1,23 @@
-# Admin panel (Decap CMS). Opens at http://localhost:8080/admin/ after `npm start`.
-# local_backend: edits are saved straight into the files on this computer (no GitHub, no login needed).
-# When the site moves online, the backend below gets switched to a real one with email + password login.
+# Admin panel (Decap CMS).
+# Online:  https://<site address>/admin/  -> log in with email + password (DecapBridge). Every save is
+#          committed to GitHub (xtremesign/xtreme-website) and Netlify rebuilds the site in about a minute.
+#          Invite people in the DecapBridge dashboard, "Manage collaborators".
+# On this computer (START WEBSITE + ADMIN.cmd): local_backend saves straight into the files, no login.
 local_backend: true
 backend:
   name: git-gateway
+  repo: xtremesign/xtreme-website
   branch: main
+  identity_url: https://auth.decapbridge.com/sites/57bca1bb-0356-48e5-ab41-28c60d176ef5
+  gateway_url: https://gateway.decapbridge.com
+  # history on GitHub shows who changed what
+  commit_messages:
+    create: Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    update: Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    delete: Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    uploadMedia: Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    deleteMedia: Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
 
 # No site_url / display_url on purpose: the admin uses whatever address it is opened on
 # (localhost, the netlify.app preview, later xtremesign.ca), so nothing needs changing when the domain moves.
