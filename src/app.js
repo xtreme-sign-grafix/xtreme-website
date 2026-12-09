@@ -63,8 +63,8 @@ document.querySelectorAll('.flow').forEach(fl=>{
 
 // generic "animate when visible" hook for .ba, .car-zones, .spec-grid, .materials (CSS does the motion)
 (()=>{
-  const els=document.querySelectorAll('.ba,.car-zones,.spec-grid,.materials,.related-row,.icon-grid');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.25});
+  const els=document.querySelectorAll('.ba,.car-zones,.spec-grid,.materials,.related-row,.icon-grid,.svc-grid');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.05});
   els.forEach(el=>io.observe(el));
 })();
 

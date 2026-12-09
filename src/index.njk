@@ -54,76 +54,34 @@ permalink: index.html
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-hi">Get a free quote
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#work" class="btn btn-ghost">See our work</a>
+        <a href="#services" class="btn btn-ghost">See what we do</a>
       </div>
     </div>
     {# Featured project slider: add or swap slides by copying one <a class="slide show"> line #}
     {% set slides = sliders["home"] %}{% set label = "Featured projects" %}{% set extraClass = "" %}{% include "slider.njk" %}
   </div>
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>10,000</b><span>sq ft production &amp; install bay</span></div>
-      <div class="stat"><b>3M</b><span>Preferred certified installers</span></div>
-      <div class="stat"><b>53′</b><span>Fits a tandem trailer, truck attached</span></div>
-      <div class="stat"><b>1 → ∞</b><span>Single vehicles to entire fleets</span></div>
-    </div>
-  </div>
 </section>
 
-{# EVERYTHING WE DO: one icon per service, each links to its page #}
-<section class="all-svc" aria-labelledby="all-svc-h">
+{# EVERYTHING WE DO: the main block of the home page. One photo card per service, each opens its page.
+   Cards come from src/_data/services.json (admin panel: "Home page services"). #}
+<section class="all-svc" id="services" aria-labelledby="all-svc-h">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Our services</p><h2 class="display" id="all-svc-h">Everything we do.</h2></div>
-      <p>Pick a service to see real examples, details and prices.</p>
+      <p>{{ services.intro }}</p>
     </div>
-    <ul class="icon-grid">
-      <li><a href="vehicles.html#wraps"><span class="ig"><svg viewBox="0 0 48 48"><path d="M4 32v-8l6-8h20l8 8h4a2 2 0 012 2v6H4z"/><circle cx="13" cy="33" r="4"/><circle cx="35" cy="33" r="4"/><path d="M10 24h28M18 16l-2 8M28 16l2 8"/></svg></span>Vehicle wraps</a></li>
-      <li><a href="vehicles.html#fleet"><span class="ig"><svg viewBox="0 0 48 48"><path d="M2 34V18h22v16M24 24h8l6 6v4H24"/><circle cx="10" cy="35" r="3"/><circle cx="32" cy="35" r="3"/><path d="M28 12h14v6M6 12h14"/></svg></span>Fleet graphics</a></li>
-      <li><a href="company-decals.html"><span class="ig"><svg viewBox="0 0 48 48"><path d="M6 34V16h26l8 8h2v10z"/><circle cx="14" cy="35" r="4"/><circle cx="34" cy="35" r="4"/><path d="M12 22h12M12 27h8"/></svg></span>Company decals</a></li>
-      <li><a href="vehicles.html#colour"><span class="ig"><svg viewBox="0 0 48 48"><path d="M24 6c-8 9-14 15-14 22a14 14 0 0028 0c0-7-6-13-14-22z"/><path d="M17 30a7 7 0 007 7"/></svg></span>Colour change</a></li>
-      <li><a href="paint-protection-film.html"><span class="ig"><svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M16 24l6 6 10-11"/></svg></span>PPF &amp; ceramic</a></li>
-      <li><a href="tractor-trailer-stripes.html"><span class="ig"><svg viewBox="0 0 48 48"><path d="M4 34V12h32l8 10v12z"/><path d="M4 20h40M4 25h40"/><circle cx="14" cy="35" r="4"/><circle cx="34" cy="35" r="4"/></svg></span>Tractor trailer stripes</a></li>
-      <li><a href="exteriors.html#windows"><span class="ig"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32"/><path d="M24 8v32M6 24h36"/><path d="M11 13h8M29 29h8"/></svg></span>Window graphics</a></li>
-      <li><a href="exteriors.html#channel"><span class="ig"><svg viewBox="0 0 48 48"><path d="M6 36L14 12l8 24M9 28h10"/><path d="M28 12h8a6 6 0 010 12h-8zM28 24h9a6 6 0 010 12h-9z"/></svg></span>Channel letters</a></li>
-      <li><a href="exteriors.html#backlit"><span class="ig"><svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="20" rx="2"/><path d="M24 32v8M16 40h16"/><path d="M4 8l4 3M44 8l-4 3M24 4v4"/></svg></span>Backlit signs</a></li>
-      <li><a href="interiors.html#walls"><span class="ig"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="28"/><path d="M6 30l10-10 8 8 6-6 12 12"/><circle cx="32" cy="16" r="3"/><path d="M6 42h36"/></svg></span>Wall graphics</a></li>
-      <li><a href="interiors.html#frosted"><span class="ig"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36"/><path d="M10 18h28M10 30h28" stroke-dasharray="3 3"/><path d="M33 22v4"/></svg></span>Frosted film</a></li>
-      <li><a href="lawn-signs.html"><span class="ig"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="20"/><path d="M14 28v14M34 28v14M14 16h20M14 21h12"/></svg></span>Lawn signs</a></li>
-      <li><a href="printing.html#more"><span class="ig"><svg viewBox="0 0 48 48"><path d="M6 10h36v20H6z"/><path d="M6 10l-2 4M42 10l2 4M12 30v10M36 30v10"/><path d="M12 18h24M12 23h16"/></svg></span>Banners &amp; decals</a></li>
-      <li><a href="goalie-mask-wraps.html"><span class="ig"><svg viewBox="0 0 48 48"><path d="M10 22c0-9 6-15 14-15s14 6 14 15v8c0 6-6 11-14 11s-14-5-14-11z"/><path d="M16 26h16M16 32h16M24 22v18"/></svg></span>Goalie masks</a></li>
-      <li><a href="flatbed-printing.html"><span class="ig"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36"/><rect x="17" y="11" width="14" height="26"/><path d="M33 24h1"/></svg></span>Flatbed printing</a></li>
-      <li><a href="installation.html"><span class="ig"><svg viewBox="0 0 48 48"><path d="M8 40l14-14"/><path d="M20 20l8-12 12 12-12 8z"/><path d="M24 14l10 10"/></svg></span>Installation</a></li>
+    <ul class="svc-grid">
+      {%- for s in services.items %}
+      <li><a class="svc-card" href="{{ s.link }}">
+        <span class="svc-ph"><img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy"></span>
+        <span class="svc-tx"><b>{{ s.title }}</b><small>{{ s.text }}</small><span class="svc-go">See more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a></li>
+      {%- endfor %}
     </ul>
   </div>
 </section>
-
-{# FEATURED WORK #}
-<section id="work" class="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">Featured work</p><h2 class="display">Built in Winnipeg.</h2></div>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button aria-pressed="true" data-f="all">All</button>
-        <button aria-pressed="false" data-f="wrap">Wraps &amp; colour</button>
-        <button aria-pressed="false" data-f="fleet">Fleet</button>
-        <button aria-pressed="false" data-f="sign">Signs &amp; interiors</button>
-      </div>
-    </div>
-    <div class="showcase reveal">
-      {%- for s in home.showcase %}
-      <a class="show{% if s.size != 'normal' %} {{ s.size }}{% endif %}" data-c="{{ s.category }}" href="{{ s.image }}"><img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy"><span class="cap"><small>{{ s.kind }}</small>{{ s.title }}</span></a>
-      {%- endfor %}
-    </div>
-    <div class="work-ctas">
-      <a href="vehicles.html" class="btn btn-ghost">More vehicle work</a>
-      <a href="#contact" class="btn btn-hi">Start your project</a>
-    </div>
-  </div>
-</section>
-
-{# tilted band that bridges the dark work block and the light services block #}
-<div class="marquee-bridge" aria-hidden="true">
+{# tilted band between the services cards and "No job too big" #}
+<div class="marquee-bridge on-dark" aria-hidden="true">
   <div class="marquee">
     <div class="marquee-track">
       <span>Fleet graphics</span><span>Full wraps</span><span>Lawn signs</span><span>Colour change</span><span>Paint protection film</span><span>Goalie masks</span><span>Channel letters</span><span>Truck stripes</span><span>Ceramic coating</span><span>Flatbed printing</span><span>Window perf</span><span>Wall graphics</span>
@@ -131,113 +89,6 @@ permalink: index.html
     </div>
   </div>
 </div>
-
-{# SERVICES #}
-<section class="light" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">What we do</p><h2 class="display">Design. Print.<br>Install.</h2></div>
-      <p>One shop handles it end to end, so your brand looks the same on a van, a storefront and a trade-show banner.</p>
-    </div>
-    <div class="services">
-      <article class="svc big reveal">
-        <div class="svc-img"><span class="svc-num">01</span><img src="images/legacy/vehicles-line.jpg" alt="Trailers, trucks, vans and cars with custom graphics" loading="lazy"></div>
-        <div class="svc-body">
-          <h3><a class="stretch" href="vehicles.html">Vehicle Graphics &amp; Wraps</a></h3>
-          <p>Mobile advertising that works every time you drive. Custom-printed vinyl to mirror finishes, on everything from compacts to semi-trailers.</p>
-          <ul class="tags"><li>Fleet graphics</li><li>Full &amp; partial wraps</li><li>Solid colour vinyl</li><li>Texture / colour change</li><li>Window graphics</li><li>Paint protection film</li></ul>
-          <span class="more">Learn more →</span>
-        </div>
-      </article>
-      <article class="svc big reveal">
-        <div class="svc-img"><span class="svc-num">02</span><img src="images/legacy/rcs-channel-sample.jpg" alt="Channel letter sign on a building" loading="lazy"></div>
-        <div class="svc-body">
-          <h3><a class="stretch" href="exteriors.html">Building Exteriors</a></h3>
-          <p>Turn your building into a giant billboard, or add style, privacy and hours to your windows. Brick walls to storefront glass.</p>
-          <ul class="tags"><li>Window &amp; perforated graphics</li><li>Backlit signs</li><li>Channel letters</li><li>Custom signage</li></ul>
-          <span class="more">Learn more →</span>
-        </div>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-img"><span class="svc-num">03</span><img src="images/legacy/interior-samples.jpg" alt="Interior wall, floor and frosted window graphics" loading="lazy"></div>
-        <div class="svc-body">
-          <h3><a class="stretch" href="interiors.html">Interiors</a></h3>
-          <p>Bring your brand onto bare walls, glass and floors with cut and printed vinyl.</p>
-          <ul class="tags"><li>Wall graphics</li><li>Frosted glass</li><li>Floor decals</li></ul>
-          <span class="more">Learn more →</span>
-        </div>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-img"><span class="svc-num">04</span><img src="images/legacy/custom-banners.jpg" alt="Custom printed banners" loading="lazy"></div>
-        <div class="svc-body">
-          <h3><a class="stretch" href="printing.html">Printed Products</a></h3>
-          <p>Short runs and specialty pieces, printed in-house.</p>
-          <ul class="tags"><li>Banners</li><li>Decals</li><li>Helmet stickers</li><li>Goalie mask art</li><li>Lawn signs</li><li>Boat registration</li></ul>
-          <span class="more">Learn more →</span>
-        </div>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-img"><span class="svc-num">05</span><img src="images/legacy/3m-squeegee.jpg" alt="Installer applying vinyl with a 3M squeegee" loading="lazy"></div>
-        <div class="svc-body">
-          <h3><a class="stretch" href="installation.html">Installation</a></h3>
-          <p>Already have your graphics? Our 3M Preferred installers will put them on right.</p>
-          <ul class="tags"><li>3M Preferred</li><li>Vehicles &amp; buildings</li></ul>
-          <span class="more">Learn more →</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-{# SPECIALTY SERVICES: big, can't-miss cards #}
-<section class="spec" id="specialty">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">Specialty services</p><h2 class="display">More than<br>wraps &amp; signs.</h2></div>
-      <a href="index.html#contact" class="btn spec-cta">Ask about any of these</a>
-    </div>
-    <div class="spec-grid">
-      <a class="spec-card reveal" href="lawn-signs.html">
-        <div class="sc-img"><img src="images/legacy/lawn-signs.jpg" alt="Printed coroplast lawn signs" loading="lazy"><span class="sc-badge">From {{ lawnSigns | fromPrice }} / sign</span></div>
-        <div class="sc-body"><h3>Lawn signs</h3><p>Full colour coroplast. Real estate, elections, contractors.</p><span class="sc-go">See prices <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="spec-card reveal" href="goalie-mask-wraps.html">
-        <div class="sc-img"><img src="images/mask-northern-lights.jpg" alt="Custom goalie mask wrap with northern lights" loading="lazy"></div>
-        <div class="sc-body"><h3>Goalie masks &amp; helmets</h3><p>One-off mask wraps. Helmet decals for whole teams.</p><span class="sc-go">See masks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="spec-card reveal" href="flatbed-printing.html">
-        <div class="sc-img sc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="6" width="24" height="36"/><rect x="17" y="11" width="14" height="26"/><path d="M33 24h1"/></svg></div>
-        <div class="sc-body"><h3>Flatbed printing</h3><p>Full colour printed right onto cabinet doors and rigid panels.</p><span class="sc-go">What we print <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="spec-card reveal" href="paint-protection-film.html">
-        <div class="sc-img sc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M16 24l6 6 10-11"/></svg></div>
-        <div class="sc-body"><h3>PPF &amp; ceramic coating</h3><p>3M Pro Series film and Gtechniq ceramic to keep paint like new.</p><span class="sc-go">Protect my car <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="spec-card reveal" href="tractor-trailer-stripes.html">
-        <div class="sc-img"><img src="images/truck-jade-kenworth.jpg" alt="Green Kenworth with cream and orange custom stripes" loading="lazy"></div>
-        <div class="sc-body"><h3>Tractor trailer stripes</h3><p>Custom stripes for semis. RVs and boats too.</p><span class="sc-go">See the trucks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="spec-card reveal" href="company-decals.html">
-        <div class="sc-img"><img src="images/decals-tractus-chevy.jpg" alt="Chevrolet pickup with a blue and green Tractus Projects partial wrap" loading="lazy"></div>
-        <div class="sc-body"><h3>Company decals</h3><p>Logos, lettering and unit numbers for work vehicles.</p><span class="sc-go">See examples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-    <div class="anything reveal">
-      <div class="any-text">
-        <p class="eyebrow">We print on almost anything</p>
-        <h3>Consoles, fridges, you name it.</h3>
-        <p>Game consoles, mini fridges and other gear in a design nobody else has. Send us a photo of the item and your idea.</p>
-        <a href="index.html?s=Other&amp;o=Custom%20item%20wrap#contact" class="btn btn-ghost">Ask about your item</a>
-      </div>
-      <div class="any-pics">
-        <img src="images/ps5-gta-front.jpg" alt="PlayStation 5 in a custom white palm leaf skin with a Grand Theft Auto VI logo and navy centre" loading="lazy">
-        <img src="images/ps5-gta-angle.jpg" alt="Same custom PlayStation 5 skin from the front corner" loading="lazy">
-        <img src="images/print-fridge-driv.jpg" alt="Mini fridge wrapped with DRiV and auto parts brand logos" loading="lazy">
-        <img src="images/print-fridge-thrush.jpg" alt="Mini fridge wrapped with a Thrush Exhaust tailpipe graphic" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
 
 {# WHY #}
 <section id="why">

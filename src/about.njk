@@ -33,7 +33,7 @@ permalink: about.html
 
 <section style="padding:clamp(36px,4.5vw,60px) 0">
   <div class="wrap">
-    {#- the founding year is set in the admin panel (About page & team); left empty, the box is hidden #}
+    {#- the founding year is set in the admin panel (About page); left empty, the box is hidden #}
     <div class="statband{% if not about.founded %} statband-3{% endif %} reveal">
       {%- if about.founded %}
       <div><b>{{ about.founded }}</b><span>Founded in Winnipeg</span></div>
@@ -64,24 +64,7 @@ permalink: about.html
   </div>
 </section>
 
-<section class="d-sec" id="team">
-  <div class="wrap">
-    {#- team members come from src/_data/about.json, edited in the admin panel (About page & team) #}
-    {%- set people = about.team | selectattr("show") %}
-    {%- set words = ["No one","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"] %}
-    <div class="sec-head reveal"><div><p class="eyebrow">The team</p><h2 class="display">{{ words[people.length] or people.length }} {{ "person" if people.length == 1 else "people" }}.<br>One building.</h2></div><p>{{ about.teamIntro }}</p></div>
-    <div class="people reveal">
-      {%- for p in people %}
-      <figure class="person">
-        <div class="person-ph">{% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name or p.role }}, {{ p.role }} at Xtreme Sign &amp; Grafix" loading="lazy">{% else %}<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 60c2-13 11-20 22-20s20 7 22 20"/></svg>{% endif %}</div>
-        <figcaption>{% if p.name %}<b>{{ p.name }}</b>{% endif %}<span class="person-role">{{ p.role }}</span>{% if p.bio %}<small>{{ p.bio }}</small>{% endif %}</figcaption>
-      </figure>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="d-sec light">
+<section class="d-sec">
   <div class="wrap">
     <div class="sec-head reveal"><div><p class="eyebrow">Certified &amp; connected</p><h2 class="display">Memberships.</h2></div></div>
     <div class="badges reveal">

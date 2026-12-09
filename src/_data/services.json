@@ -1,0 +1,21 @@
+{
+  "intro": "Pick a service to see real examples, details and prices.",
+  "items": [
+    { "title": "Vehicle wraps", "text": "Full and partial wraps for cars, vans and trucks.", "link": "vehicles.html#wraps", "image": "images/work-current-festival-van.jpg", "alt": "Pink van with a full printed wrap for the Current festival" },
+    { "title": "Fleet graphics", "text": "One clean look across every truck, van and trailer.", "link": "vehicles.html#fleet", "image": "images/decals-ainsworth-gmc.jpg", "alt": "White GMC van with Ainsworth fleet graphics" },
+    { "title": "Company decals", "text": "Logos, lettering and unit numbers for work vehicles.", "link": "company-decals.html", "image": "images/decals-tractus-chevy.jpg", "alt": "Chevrolet pickup with Tractus Projects decals" },
+    { "title": "Colour change & chrome delete", "text": "A new colour or blacked-out trim, no paint shop needed.", "link": "vehicles.html#colour", "image": "images/work-porsche-stripes.jpg", "alt": "Porsche Panamera changed from white to lime green with vinyl" },
+    { "title": "Paint protection film (PPF) & ceramic", "text": "A clear 3M film that stops rock chips and scratches, plus ceramic coating.", "link": "paint-protection-film.html", "image": "images/ppf-corvette-ceramic.jpg", "alt": "Red classic Corvette after paint correction and ceramic coating" },
+    { "title": "Tractor trailer stripes", "text": "Custom stripes for semis, matched to the original or redesigned.", "link": "tractor-trailer-stripes.html", "image": "images/truck-purple-peterbilt.jpg", "alt": "Purple Peterbilt with custom stripes" },
+    { "title": "Storefront & window graphics", "text": "Window graphics, perforated film and store signs.", "link": "exteriors.html#windows", "image": "images/work-fat-panda-storefront.jpg", "alt": "Fat Panda storefront sign and window graphics" },
+    { "title": "Channel letters", "text": "Lit 3D letters that make your building easy to find.", "link": "exteriors.html#channel", "image": "images/stock-channel-letters.jpg", "alt": "Lit 3D channel letter sign on a building" },
+    { "title": "Backlit signs", "text": "Lightbox signs that glow day and night.", "link": "exteriors.html#backlit", "image": "images/stock-backlit-sign.jpg", "alt": "Glowing lightbox sign" },
+    { "title": "Wall graphics", "text": "Murals and branded walls for offices, showrooms and stores.", "link": "interiors.html#walls", "image": "images/interior-mercedes-showroom.jpg", "alt": "Car showroom with large printed wall photos" },
+    { "title": "Frosted window film", "text": "Privacy for glass offices, doors and patios.", "link": "interiors.html#frosted", "image": "images/work-patio-glass-frosting.jpg", "alt": "Patio glass panels with frosted privacy film" },
+    { "title": "Lawn signs", "text": "Full-colour coroplast signs. See the prices online.", "link": "lawn-signs.html", "image": "images/stock-lawn-sign.jpg", "alt": "Red coroplast lawn sign in front of a house" },
+    { "title": "Banners, signs & decals", "text": "Banners, A-frames, stickers and decals, printed in-house.", "link": "printing.html#more", "image": "images/print-aframe-sign.jpg", "alt": "Printed A-frame safety sign" },
+    { "title": "Goalie masks, helmet & stick decals", "text": "One-off mask wraps, plus helmet and stick decals for whole teams.", "link": "goalie-mask-wraps.html", "image": "images/mask-new-4.jpg", "alt": "Custom wrapped goalie masks" },
+    { "title": "Flatbed printing", "text": "Full colour printed straight onto cabinet doors and rigid panels.", "link": "flatbed-printing.html", "image": "images/stock-flatbed-printer.jpg", "alt": "UV flatbed printer printing in full colour" },
+    { "title": "Installation", "text": "Have graphics already? Our 3M Preferred installers put them on.", "link": "installation.html", "image": "images/install-jeep-colour-change.jpg", "alt": "Jeep Wrangler colour change being installed in the shop" }
+  ]
+}

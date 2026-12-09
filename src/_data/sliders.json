@@ -161,6 +161,12 @@
       "title": "Custom goalie mask"
     },
     {
+      "image": "images/home-helmet-decals.jpg",
+      "alt": "Six team helmet sticker sheets with logos and numbers 0 to 9",
+      "kind": "Team helmet decals",
+      "title": "Logos, numbers, stick stickers"
+    },
+    {
       "image": "images/mask-new-6.jpg",
       "alt": "White racing helmet with red and gold stripes and a name decal",
       "kind": "Helmet decals",
@@ -199,22 +205,16 @@
       "title": "McLaren"
     },
     {
-      "image": "images/work-porsche-stripes.jpg",
-      "alt": "Lime green Porsche Panamera with black racing stripes",
-      "kind": "Racing stripes",
-      "title": "Porsche Panamera"
+      "image": "images/truck-jade-tanker.jpg",
+      "alt": "Green Jade Transport Peterbilt 414 hauling a polished tanker",
+      "kind": "Truck stripes",
+      "title": "Jade 414"
     },
     {
       "image": "images/work-peterbilt-stripe-9.jpg",
       "alt": "Light blue and cream Peterbilt with custom two-tone stripes",
       "kind": "Truck stripes",
       "title": "Peterbilt two-tone"
-    },
-    {
-      "image": "images/work-wc-electric-truck.jpg",
-      "alt": "Black pickup with white WC Electric logo and mountain graphics",
-      "kind": "Pickup decals",
-      "title": "WC Electric"
     },
     {
       "image": "images/mask-northern-lights.jpg",
@@ -227,18 +227,6 @@
       "alt": "Fat Panda store interior with printed wall graphics and branded counters",
       "kind": "Interior graphics",
       "title": "Fat Panda"
-    },
-    {
-      "image": "images/work-home-service-plus-van.jpg",
-      "alt": "White Ram ProMaster van with a red, white and blue Home Service Plus wrap",
-      "kind": "Van wrap",
-      "title": "Home Service Plus"
-    },
-    {
-      "image": "images/home-helmet-decals.jpg",
-      "alt": "Six team helmet sticker sheets with logos and numbers 0 to 9",
-      "kind": "Team helmet decals",
-      "title": "Logos, numbers, stick stickers"
     },
     {
       "image": "images/work-fat-panda-storefront.jpg",
@@ -263,18 +251,6 @@
       "alt": "Ford Raptor wrapped in gloss teal",
       "kind": "Colour change",
       "title": "Ford Raptor"
-    },
-    {
-      "image": "images/home-custom-console.jpg",
-      "alt": "Game console wrapped in white with a palm leaf print and a metallic blue centre",
-      "kind": "Custom console wrap",
-      "title": "Print on almost anything"
-    },
-    {
-      "image": "images/work-sandvik-loader.jpg",
-      "alt": "Orange Sandvik underground mining loader with a forest print wrap",
-      "kind": "Equipment wrap",
-      "title": "Sandvik loader"
     }
   ],
   "installation": [
@@ -373,6 +349,12 @@
       "title": "Printed in-house"
     },
     {
+      "image": "images/home-custom-console.jpg",
+      "alt": "Game console wrapped in white with a palm leaf print and a metallic blue centre",
+      "kind": "Custom console wrap",
+      "title": "Print on almost anything"
+    },
+    {
       "image": "images/mask-new-4.jpg",
       "alt": "Two custom printed goalie mask wraps",
       "kind": "Mask wrap",
@@ -469,6 +451,12 @@
       "alt": "Farm tractor changed to orange and black with vinyl",
       "kind": "Colour change",
       "title": "Tractor"
+    },
+    {
+      "image": "images/work-porsche-stripes.jpg",
+      "alt": "Porsche Panamera changed from white to lime green with vinyl, plus black stripes",
+      "kind": "Colour change",
+      "title": "Porsche Panamera"
     },
     {
       "image": "images/work-sandvik-loader.jpg",

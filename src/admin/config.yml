@@ -54,11 +54,11 @@ collections:
           - { label: "Hide the site from Google", name: "hideFromGoogle", widget: "boolean", hint: "Keep ON while the site is a preview. Turn OFF on launch day so Google can list it." }
 
   - name: "about"
-    label: "About page & team"
-    description: "The About page: the big photo, the founding year and the team. Add, remove or reorder people, change names, jobs and photos."
+    label: "About page"
+    description: "The About page: the big photo, the intro line and the founding year."
     files:
       - name: "about"
-        label: "About page & team"
+        label: "About page"
         file: "src/_data/about.json"
         fields:
           - { label: "Big photo at the top", name: "heroImage", widget: "image", media_folder: "/src/images/uploads", public_folder: "images/uploads", hint: "A photo of the shop or the team at work looks best. Landscape, at least 1600 px wide." }
@@ -66,20 +66,6 @@ collections:
           - { label: "Small caption on the big photo", name: "heroCaption", widget: "string", hint: "e.g. Inside the shop" }
           - { label: "Intro line under the heading", name: "lede", widget: "text" }
           - { label: "Year the company was founded", name: "founded", widget: "string", required: false, hint: "e.g. 2008. Leave empty to hide this box." }
-          - { label: "Text next to 'The team' heading", name: "teamIntro", widget: "text" }
-          - label: "Team"
-            name: "team"
-            widget: "list"
-            label_singular: "person"
-            summary: "{{fields.role}} · {{fields.name}}"
-            hint: "Drag to reorder. The heading ('Six people.') counts the people shown automatically. To hide someone without deleting them, switch off 'Show on the website'."
-            add_to_top: false
-            fields:
-              - { label: "Show on the website", name: "show", widget: "boolean", default: true }
-              - { label: "Name", name: "name", widget: "string", required: false, hint: "First name, or first and last. Leave empty to show only the job." }
-              - { label: "Job", name: "role", widget: "string", hint: "e.g. Owner, Graphic designer, Print production, Installer" }
-              - { label: "One short line about them", name: "bio", widget: "string", required: false, hint: "e.g. 3M certified. Fleets, trailers and storefronts." }
-              - { label: "Photo", name: "photo", widget: "image", required: false, media_folder: "/src/images/team", public_folder: "images/team", hint: "Portrait (taller than wide), face in the upper part. Big phone photos are shrunk automatically. No photo = grey outline." }
 
   - name: "prices"
     label: "Lawn sign prices"
@@ -110,27 +96,27 @@ collections:
                   - { label: "500 signs", name: "q500", widget: "number", value_type: "float", step: 0.05 }
               - { label: "Double-sided price per sign", name: "double", widget: "object", collapsed: false, fields: *qty }
 
-  - name: "home"
-    label: "Home page work"
-    description: "The 'Built in Winnipeg' photo grid on the home page."
+  - name: "services"
+    label: "Home page services"
+    description: "The 'Everything we do' photo cards on the home page. Drag to reorder."
     files:
-      - name: "home"
-        label: "Built in Winnipeg grid"
-        file: "src/_data/home.json"
+      - name: "services"
+        label: "Everything we do (home page)"
+        file: "src/_data/services.json"
         fields:
-          - label: "Projects"
-            name: "showcase"
+          - { label: "Line next to the heading", name: "intro", widget: "string" }
+          - label: "Services"
+            name: "items"
             widget: "list"
-            summary: "{{fields.title}} ({{fields.kind}})"
-            hint: "Drag to reorder. The grid looks best with 1 big, 2 wide and 8 normal tiles."
+            label_singular: "service"
+            summary: "{{fields.title}}"
+            hint: "Each card opens its link. 4 cards per row on a computer, so multiples of 4 look tidiest."
             fields:
-              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Photo", name: "image", widget: "image", hint: "Landscape photo. It is cropped to 4:3." }
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Type of work", name: "kind", widget: "string" }
-              - { label: "Description for Google and screen readers", name: "alt", widget: "string" }
-              - { label: "Filter group", name: "category", widget: "select", options: [ { label: "Wraps & colour", value: "wrap" }, { label: "Fleet", value: "fleet" }, { label: "Signs & interiors", value: "sign" } ] }
-              - { label: "Tile size", name: "size", widget: "select", default: "normal", options: [ { label: "Normal", value: "normal" }, { label: "Big (2×2)", value: "big" }, { label: "Wide (2×1)", value: "wide" } ] }
-
+              - { label: "One short line", name: "text", widget: "string" }
+              - { label: "Opens this page", name: "link", widget: "string", hint: "e.g. vehicles.html#colour or lawn-signs.html" }
+              - { label: "What's in the photo (for Google and screen readers)", name: "alt", widget: "string" }
   - name: "sliders"
     label: "Photo sliders"
     description: "The rotating photos at the top of each page. Drag to reorder; the first photo shows first."
