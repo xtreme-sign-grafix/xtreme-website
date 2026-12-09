@@ -1,0 +1,97 @@
+---
+permalink: printing.html
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Banners, Decals &amp; Printing in Winnipeg | Xtreme Sign &amp; Grafix</title>
+<meta name="description" content="Banners, decals, posters, A-frame signs and custom printed items, made in-house in Winnipeg. Plus lawn signs with clear prices and goalie mask wraps.">
+<link rel="canonical" href="https://xtremesign.ca/printing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xtreme Sign &amp; Grafix">
+<meta property="og:title" content="Banners, Decals &amp; Printing in Winnipeg">
+<meta property="og:description" content="Banners, decals, posters, A-frame signs and custom printed items, made in-house in Winnipeg.">
+<meta property="og:image" content="https://xtremesign.ca/images/legacy/gallery-shots-2021-GOALIE-HELMETS.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"Custom printing: banners, decals and signs","serviceType":"Custom printing: banners, decals and signs","url":"https://xtremesign.ca/printing.html","areaServed":{"@type":"City","name":"Winnipeg"},"provider":{"@type":"LocalBusiness","@id":"https://xtremesign.ca/#business","name":"Xtreme Sign & Grafix","telephone":"{{ site.phone | intl }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.street }}","addressLocality":"Winnipeg","addressRegion":"MB","postalCode":"{{ site.postal }}","addressCountry":"CA"}}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xtremesign.ca/"},{"@type":"ListItem","position":2,"name":"Printing","item":"https://xtremesign.ca/printing.html"}]},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can you print?","acceptedAnswer":{"@type":"Answer","text":"Banners, decals and stickers, posters, coroplast lawn signs, A-frame inserts, goalie mask wraps and helmet decals. With our flatbed printer we can also print straight onto rigid panels and cabinet doors."}},{"@type":"Question","name":"Do you print in-house?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is designed and printed in our own Winnipeg shop, so we control colour and timing."}},{"@type":"Question","name":"Can you design my file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us your logo and wording, and our designers will lay it out. You approve a proof before anything is printed."}},{"@type":"Question","name":"How much do lawn signs cost?","acceptedAnswer":{"@type":"Answer","text":"Lawn sign prices are listed on our lawn signs page, by size and quantity. For other items send us the size and quantity and we will quote it."}}]}
+]}
+</script>
+{% endblock %}
+{% block main %}
+<main id="top">
+<section class="page-hero">
+  <div class="wrap ph-grid"><div class="ph-copy">
+    <p class="crumbs"><a href="index.html">Home</a> / Printing</p>
+    <h1 class="display"><span class="eyebrow">Custom printing in Winnipeg</span><span class="sr">: </span>If it can be printed, ask us.</h1>
+    <p class="lede">Lawn signs, goalie masks, cabinet doors, A-frames, banners and decals, even mini fridges. Printed in our own Winnipeg shop.</p>
+    <div class="hero-ctas">
+      <a href="index.html?s=Banners%20%2F%20decals#contact" class="btn btn-hi">Get a quote</a>
+      <a href="{{ site.phone | tel }}" class="btn btn-ghost">Call {{ site.phone }}</a>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#specialty-print">Lawn signs, masks &amp; flatbed</a><a href="#more">Banners, decals &amp; more</a></nav>
+  </div>
+  {% set slides = sliders["printing"] %}{% set label = "Project photos" %}{% set extraClass = "ph-slider" %}{% include "slider.njk" %}
+  </div>
+</section>
+
+<!-- ============ SPECIALTY PRINTING (each has its own page) ============ -->
+<section class="spec" id="specialty-print">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Our specialties</p><h2 class="display">Printed in-house.</h2></div></div>
+    <div class="spec-grid">
+      <a class="spec-card reveal" id="lawn-signs" href="lawn-signs.html">
+        <div class="sc-img"><img src="images/legacy/lawn-signs.jpg" alt="Printed coroplast lawn signs" loading="lazy"><span class="sc-badge">From {{ lawnSigns | fromPrice }} / sign</span></div>
+        <div class="sc-body"><h3>Lawn signs</h3><p>Full colour coroplast with prices by size and quantity.</p><span class="sc-go">See prices <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="spec-card reveal" id="masks" href="goalie-mask-wraps.html">
+        <div class="sc-img"><img src="images/mask-bruins-1.jpg" alt="Custom bear-themed goalie mask wrap" loading="lazy"></div>
+        <div class="sc-body"><h3>Goalie masks &amp; helmets</h3><p>Full mask wraps, helmet logos and numbers.</p><span class="sc-go">See masks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="spec-card reveal" id="flatbed" href="flatbed-printing.html">
+        <div class="sc-img sc-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="6" width="24" height="36"/><rect x="17" y="11" width="14" height="26"/><path d="M33 24h1"/></svg></div>
+        <div class="sc-body"><h3>Flatbed printing</h3><p>Full colour printed right onto cabinet doors and rigid panels.</p><span class="sc-go">What we print <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MORE PRODUCTS ============ -->
+<section class="light" id="more">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Also printed in-house</p><h2 class="display">Banners, decals<br>&amp; more.</h2></div></div>
+    <div class="products">
+      <article class="product reveal"><div class="ci"><img src="images/legacy/custom-decals.gif" alt="Custom decals" loading="lazy"></div><h3>Custom decals</h3><p>Any shape, size or quantity.</p></article>
+      <article class="product reveal"><div class="ci"><img src="images/legacy/custom-banners.jpg" alt="Printed banners" loading="lazy"></div><h3>Banners</h3><p>Indoor and outdoor, any size.</p></article>
+      <article class="product reveal"><div class="ci"><img src="images/legacy/custom-posters.jpg" alt="Printed posters" loading="lazy"></div><h3>Posters</h3><p>Any size, any quantity.</p></article>
+      <article class="product reveal"><div class="ci photo"><img src="images/print-aframe-sign.jpg" alt="Printed A-frame warning sign for a hydro excavation crew" loading="lazy"></div><h3>A-frame signs</h3><p>Sidewalk and job-site signs, both sides printed.</p></article>
+      <article class="product reveal"><div class="ci photo"><img src="images/decals-royals.jpg" alt="Sheet of printed hockey helmet decals" loading="lazy"></div><h3>Helmet decal sets</h3><p>Numbers and logos for the whole team.</p></article>
+      <article class="product reveal"><div class="ci photo"><img src="images/print-fridge-thrush.jpg" alt="Mini fridge wrapped with a Thrush Exhaust tailpipe graphic" loading="lazy"></div><h3>Mini fridge wraps</h3><p>Brand a fridge for the shop, the booth or the man cave.</p></article>
+      <article class="product reveal"><div class="ci photo"><img src="images/ps5-gta-front.jpg" alt="PlayStation 5 in a custom white palm leaf skin with a Grand Theft Auto VI logo and navy centre" loading="lazy"></div><h3>Console wraps</h3><p>Your game console in a design nobody else has.</p></article>
+      <article class="product ask reveal"><h3>Something else?</h3><p>If it can be printed, we can probably do it.</p><a href="index.html?s=Banners%20%2F%20decals#contact" class="btn btn-hi">Ask us</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq-sec" style="scroll-margin-top:80px">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="display" style="font-size:clamp(24px,2.9vw,38px);margin:10px 0 18px">Common questions.</h2>
+    <div class="faq">
+      <details><summary>What can you print?</summary><p>Banners, decals and stickers, posters, coroplast lawn signs, A-frame inserts, goalie mask wraps and helmet decals. With our flatbed printer we can also print straight onto rigid panels and cabinet doors.</p></details>
+      <details><summary>Do you print in-house?</summary><p>Yes. Everything is designed and printed in our own Winnipeg shop, so we control colour and timing.</p></details>
+      <details><summary>Can you design my file?</summary><p>Yes. Send us your logo and wording, and our designers will lay it out. You approve a proof before anything is printed.</p></details>
+      <details><summary>How much do lawn signs cost?</summary><p>Lawn sign prices are listed on our lawn signs page, by size and quantity. For other items send us the size and quantity and we will quote it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2 class="display">Need it printed?</h2><p>Send us your file or your idea and we'll take it from there.</p></div>
+    <div class="hero-ctas"><a href="index.html?s=Banners%20%2F%20decals#contact" class="btn">Request a free quote</a><a href="{{ site.phone | tel }}" class="btn btn-ghost">{{ site.phone }}</a></div>
+  </div>
+</section>
+</main>
+{% endblock %}

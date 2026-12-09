@@ -1,0 +1,102 @@
+---
+permalink: about.html
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>About Xtreme Sign &amp; Grafix | Winnipeg Sign &amp; Vehicle Wrap Shop</title>
+<meta name="description" content="Meet Xtreme Sign &amp; Grafix: a Winnipeg sign and vehicle wrap shop with a 10,000 sq ft indoor bay, in-house designers and 3M Preferred certified installers.">
+<link rel="canonical" href="https://xtremesign.ca/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xtreme Sign &amp; Grafix">
+<meta property="og:title" content="About Xtreme Sign &amp; Grafix">
+<meta property="og:description" content="A Winnipeg sign and vehicle wrap shop with a 10,000 sq ft indoor bay, in-house design and 3M Preferred installers.">
+<meta property="og:image" content="https://xtremesign.ca/{{ about.heroImage }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","url":"https://xtremesign.ca/about.html","about":{"@id":"https://xtremesign.ca/#business"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xtremesign.ca/"},{"@type":"ListItem","position":2,"name":"About","item":"https://xtremesign.ca/about.html"}]}}
+</script>
+{% endblock %}
+{% block main %}
+<main id="top">
+<section class="page-hero">
+  <div class="wrap ph-grid"><div class="ph-copy">
+    <p class="crumbs"><a href="index.html">Home</a> / About</p>
+    <h1 class="display"><span class="eyebrow">About Xtreme Sign &amp; Grafix</span><span class="sr">: </span>A Winnipeg shop that does it all under one roof.</h1>
+    <p class="lede">{{ about.lede }}</p>
+    <div class="hero-ctas">
+      <a href="index.html#contact" class="btn btn-hi">Get a quote</a>
+      <a href="{{ site | maps }}" target="_blank" rel="noopener" class="btn btn-ghost">Find the shop</a>
+    </div>
+  </div>
+  <figure class="ph-img"><img src="{{ about.heroImage }}" alt="{{ about.heroAlt }}"><figcaption><small>{{ about.heroCaption }}</small>{{ site.street }}</figcaption></figure>
+  </div>
+</section>
+
+<section style="padding:clamp(36px,4.5vw,60px) 0">
+  <div class="wrap">
+    {#- the founding year is set in the admin panel (About page & team); left empty, the box is hidden #}
+    <div class="statband{% if not about.founded %} statband-3{% endif %} reveal">
+      {%- if about.founded %}
+      <div><b>{{ about.founded }}</b><span>Founded in Winnipeg</span></div>
+      {%- endif %}
+      <div><b>10,000</b><span>sq ft production &amp; install bay</span></div>
+      <div><b>53′</b><span>Tandem trailer fits inside, truck attached</span></div>
+      <div><b>3M</b><span>Preferred certified installers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec light">
+  <div class="wrap">
+    <div class="d-grid">
+      <div class="d-text reveal">
+        <p class="eyebrow">How we work</p>
+        <h2 class="display">We explain before we print.</h2>
+        <p>Our team walks you through templates, layouts, materials and cost, so you know what you're getting and why.</p>
+        <ul class="checks"><li>Designers, printers and installers in one building</li><li>Proof to approve before anything is printed</li><li>Advice on materials that suit the job and the budget</li><li>Indoor installs, out of the Manitoba weather</li></ul>
+      </div>
+      <div class="values reveal">
+        <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h32v20H20l-8 8v-8H8z"/><path d="M16 20h16M16 26h10"/></svg><b>Talk first</b><small>We listen to the job before quoting it</small></div>
+        <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/></svg><b>Design in-house</b><small>From rough idea to print-ready file</small></div>
+        <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M16 24l6 6 10-11"/></svg><b>Certified installs</b><small>3M Preferred crew</small></div>
+        <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 40V18l20-12 20 12v22"/><path d="M14 40V26h20v14"/></svg><b>Big indoor bay</b><small>Room for a full semi</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec" id="team">
+  <div class="wrap">
+    {#- team members come from src/_data/about.json, edited in the admin panel (About page & team) #}
+    {%- set people = about.team | selectattr("show") %}
+    {%- set words = ["No one","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"] %}
+    <div class="sec-head reveal"><div><p class="eyebrow">The team</p><h2 class="display">{{ words[people.length] or people.length }} {{ "person" if people.length == 1 else "people" }}.<br>One building.</h2></div><p>{{ about.teamIntro }}</p></div>
+    <div class="people reveal">
+      {%- for p in people %}
+      <figure class="person">
+        <div class="person-ph">{% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name or p.role }}, {{ p.role }} at Xtreme Sign &amp; Grafix" loading="lazy">{% else %}<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 60c2-13 11-20 22-20s20 7 22 20"/></svg>{% endif %}</div>
+        <figcaption>{% if p.name %}<b>{{ p.name }}</b>{% endif %}<span class="person-role">{{ p.role }}</span>{% if p.bio %}<small>{{ p.bio }}</small>{% endif %}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="d-sec light">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Certified &amp; connected</p><h2 class="display">Memberships.</h2></div></div>
+    <div class="badges reveal">
+      <figure><img src="images/legacy/3m-preferred.jpg" alt="3M Preferred Graphics Installer badge" loading="lazy"><figcaption>3M Preferred Graphics Installer</figcaption></figure>
+      <figure><img src="images/legacy/sac-member-2015.png" alt="Sign Association of Canada member logo" loading="lazy"><figcaption>Sign Association of Canada</figcaption></figure>
+      <figure><img src="images/legacy/isa-logo.gif" alt="International Sign Association logo" loading="lazy"><figcaption>International Sign Association</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2 class="display">Come see the shop.</h2><p>{{ site.street }}, Winnipeg. Please call ahead so sales staff are in.</p></div>
+    <div class="hero-ctas"><a href="index.html#contact" class="btn">Request a free quote</a><a href="{{ site.phone | tel }}" class="btn btn-ghost">{{ site.phone }}</a></div>
+  </div>
+</section>
+</main>
+{% endblock %}

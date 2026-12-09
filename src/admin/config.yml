@@ -1,0 +1,146 @@
+# Admin panel (Decap CMS). Opens at http://localhost:8080/admin/ after `npm start`.
+# local_backend: edits are saved straight into the files on this computer (no GitHub, no login needed).
+# When the site moves online, the backend below gets switched to a real one with email + password login.
+local_backend: true
+backend:
+  name: git-gateway
+  branch: main
+
+# No site_url / display_url on purpose: the admin uses whatever address it is opened on
+# (localhost, the netlify.app preview, later xtremesign.ca), so nothing needs changing when the domain moves.
+logo_url: /logo.png
+editor:
+  preview: false
+media_folder: "src/images/uploads"
+public_folder: "images/uploads"
+
+collections:
+  - name: "settings"
+    label: "Contact & business info"
+    description: "Phone, email, address and hours. Change them here once and they update on every page."
+    files:
+      - name: "site"
+        label: "Contact & business info"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Company name", name: "name", widget: "string" }
+          - { label: "Website address", name: "url", widget: "string", hint: "Used for Google. Don't change unless the domain changes." }
+          - { label: "Phone", name: "phone", widget: "string", hint: "Format: 204-654-5084. Click-to-call links are built from it automatically." }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Street address", name: "street", widget: "string" }
+          - { label: "Street address (short)", name: "streetShort", widget: "string", hint: "Used in the footer, e.g. 1644 Church Ave" }
+          - { label: "City", name: "city", widget: "string" }
+          - { label: "Province", name: "province", widget: "string" }
+          - { label: "Postal code", name: "postal", widget: "string" }
+          - { label: "Hours (short, top bar)", name: "hoursShort", widget: "string", hint: "e.g. Mon–Fri 8:00–4:30" }
+          - { label: "Hours: days (contact section)", name: "hoursDays", widget: "string" }
+          - { label: "Hours: times (contact section)", name: "hoursTime", widget: "string" }
+          - { label: "Note under the address", name: "callAhead", widget: "string" }
+          - { label: "Instagram link", name: "instagram", widget: "string" }
+          - { label: "Facebook link", name: "facebook", widget: "string" }
+          - { label: "Hide the site from Google", name: "hideFromGoogle", widget: "boolean", hint: "Keep ON while the site is a preview. Turn OFF on launch day so Google can list it." }
+
+  - name: "about"
+    label: "About page & team"
+    description: "The About page: the big photo, the founding year and the team. Add, remove or reorder people, change names, jobs and photos."
+    files:
+      - name: "about"
+        label: "About page & team"
+        file: "src/_data/about.json"
+        fields:
+          - { label: "Big photo at the top", name: "heroImage", widget: "image", media_folder: "/src/images/uploads", public_folder: "images/uploads", hint: "A photo of the shop or the team at work looks best. Landscape, at least 1600 px wide." }
+          - { label: "What's in the big photo (for Google and screen readers)", name: "heroAlt", widget: "string" }
+          - { label: "Small caption on the big photo", name: "heroCaption", widget: "string", hint: "e.g. Inside the shop" }
+          - { label: "Intro line under the heading", name: "lede", widget: "text" }
+          - { label: "Year the company was founded", name: "founded", widget: "string", required: false, hint: "e.g. 2008. Leave empty to hide this box." }
+          - { label: "Text next to 'The team' heading", name: "teamIntro", widget: "text" }
+          - label: "Team"
+            name: "team"
+            widget: "list"
+            label_singular: "person"
+            summary: "{{fields.role}} · {{fields.name}}"
+            hint: "Drag to reorder. The heading ('Six people.') counts the people shown automatically. To hide someone without deleting them, switch off 'Show on the website'."
+            add_to_top: false
+            fields:
+              - { label: "Show on the website", name: "show", widget: "boolean", default: true }
+              - { label: "Name", name: "name", widget: "string", required: false, hint: "First name, or first and last. Leave empty to show only the job." }
+              - { label: "Job", name: "role", widget: "string", hint: "e.g. Owner, Graphic designer, Print production, Installer" }
+              - { label: "One short line about them", name: "bio", widget: "string", required: false, hint: "e.g. 3M certified. Fleets, trailers and storefronts." }
+              - { label: "Photo", name: "photo", widget: "image", required: false, media_folder: "/src/images/team", public_folder: "images/team", hint: "Portrait (taller than wide), face in the upper part. Big phone photos are shrunk automatically. No photo = grey outline." }
+
+  - name: "prices"
+    label: "Lawn sign prices"
+    description: "The price tables on the Lawn Signs page. The 'From $x / sign' badges update automatically from the cheapest price."
+    files:
+      - name: "lawnSigns"
+        label: "Lawn sign prices"
+        file: "src/_data/lawnSigns.json"
+        fields:
+          - { label: "Note under the table", name: "note", widget: "text" }
+          - { label: "Where the prices come from (internal note, not shown)", name: "source", widget: "string", required: false }
+          - label: "Sizes"
+            name: "sizes"
+            widget: "list"
+            summary: "{{fields.size}}"
+            fields:
+              - { label: "Size", name: "size", widget: "string", hint: "e.g. 18″ × 24″" }
+              - { label: "Mark as most popular", name: "popular", widget: "boolean", default: false }
+              - label: "Single-sided price per sign"
+                name: "single"
+                widget: "object"
+                collapsed: false
+                fields: &qty
+                  - { label: "1 sign", name: "q1", widget: "number", value_type: "float", step: 0.05 }
+                  - { label: "12 signs", name: "q12", widget: "number", value_type: "float", step: 0.05 }
+                  - { label: "25 signs", name: "q25", widget: "number", value_type: "float", step: 0.05 }
+                  - { label: "50 signs", name: "q50", widget: "number", value_type: "float", step: 0.05 }
+                  - { label: "100 signs", name: "q100", widget: "number", value_type: "float", step: 0.05 }
+                  - { label: "500 signs", name: "q500", widget: "number", value_type: "float", step: 0.05 }
+              - { label: "Double-sided price per sign", name: "double", widget: "object", collapsed: false, fields: *qty }
+
+  - name: "home"
+    label: "Home page work"
+    description: "The 'Built in Winnipeg' photo grid on the home page."
+    files:
+      - name: "home"
+        label: "Built in Winnipeg grid"
+        file: "src/_data/home.json"
+        fields:
+          - label: "Projects"
+            name: "showcase"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.kind}})"
+            hint: "Drag to reorder. The grid looks best with 1 big, 2 wide and 8 normal tiles."
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Type of work", name: "kind", widget: "string" }
+              - { label: "Description for Google and screen readers", name: "alt", widget: "string" }
+              - { label: "Filter group", name: "category", widget: "select", options: [ { label: "Wraps & colour", value: "wrap" }, { label: "Fleet", value: "fleet" }, { label: "Signs & interiors", value: "sign" } ] }
+              - { label: "Tile size", name: "size", widget: "select", default: "normal", options: [ { label: "Normal", value: "normal" }, { label: "Big (2×2)", value: "big" }, { label: "Wide (2×1)", value: "wide" } ] }
+
+  - name: "sliders"
+    label: "Photo sliders"
+    description: "The rotating photos at the top of each page. Drag to reorder; the first photo shows first."
+    files:
+      - name: "sliders"
+        label: "Photo sliders"
+        file: "src/_data/sliders.json"
+        fields:
+          - label: "Home page (big slider)"
+            name: "home"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields: &photo
+              - { label: "Photo", name: "image", widget: "image", hint: "Upload a new photo, or pick one already uploaded. Landscape photos at least 1600 px wide look best." }
+              - { label: "Title", name: "title", widget: "string", hint: "Big text on the photo, e.g. 'Audi R8' or the client name." }
+              - { label: "Type of work", name: "kind", widget: "string", hint: "Small blue text above the title, e.g. 'Full wrap', 'Colour change'." }
+              - { label: "Description for Google and screen readers", name: "alt", widget: "string", hint: "Describe what's in the photo, e.g. 'White pickup truck with red company decals'." }
+          - { label: "Vehicles", name: "vehicles", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Exteriors", name: "exteriors", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Interiors", name: "interiors", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Printing", name: "printing", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Installation", name: "installation", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Goalie masks", name: "goalie-mask-wraps", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Company decals", name: "company-decals", widget: "list", summary: "{{fields.title}}", fields: *photo }
+          - { label: "Tractor trailer stripes", name: "tractor-trailer-stripes", widget: "list", summary: "{{fields.title}}", fields: *photo }

@@ -1,0 +1,96 @@
+---
+permalink: lawn-signs.html
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Lawn Signs Winnipeg, with Prices | Xtreme Sign &amp; Grafix</title>
+<meta name="description" content="Custom coroplast lawn signs printed in Winnipeg. See prices by size and quantity, single or double-sided. For real estate, elections and contractors.">
+<link rel="canonical" href="https://xtremesign.ca/lawn-signs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xtreme Sign &amp; Grafix">
+<meta property="og:title" content="Custom Lawn Signs in Winnipeg, with Prices">
+<meta property="og:description" content="Custom full-colour coroplast lawn signs printed in Winnipeg. See prices by size and quantity, single or double-sided. Real estate, elections, contractors and events.">
+<meta property="og:image" content="https://xtremesign.ca/images/legacy/lawn-signs.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"Lawn signs","serviceType":"Lawn signs","url":"https://xtremesign.ca/lawn-signs.html","areaServed":{"@type":"City","name":"Winnipeg"},"provider":{"@type":"LocalBusiness","@id":"https://xtremesign.ca/#business","name":"Xtreme Sign & Grafix","telephone":"{{ site.phone | intl }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.street }}","addressLocality":"Winnipeg","addressRegion":"MB","postalCode":"{{ site.postal }}","addressCountry":"CA"}}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xtremesign.ca/"},{"@type":"ListItem","position":2,"name":"Lawn Signs","item":"https://xtremesign.ca/lawn-signs.html"}]},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are your lawn signs made of?","acceptedAnswer":{"@type":"Answer","text":"Full colour printed directly onto 4 mm coroplast, a light, waterproof corrugated plastic made for outdoor use."}},{"@type":"Question","name":"Do the prices include stakes?","acceptedAnswer":{"@type":"Answer","text":"No. Prices are per sign. H-stakes and taxes are extra. Ask and we\u0027ll add them to your quote."}},{"@type":"Question","name":"Can you design the sign for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. A simple text layout is included. Send us your logo and wording, and you\u0027ll approve a proof before we print."}},{"@type":"Question","name":"Can I get a size or quantity that isn\u0027t in the table?","acceptedAnswer":{"@type":"Answer","text":"Yes. The table shows the most common sizes and quantities. Ask for any other size or quantity and we\u0027ll quote it."}}]}
+]}
+</script>
+{% endblock %}
+{% block main %}
+<main id="top">
+<section class="page-hero">
+  <div class="wrap ph-grid"><div class="ph-copy">
+    <p class="crumbs"><a href="index.html">Home</a> / Lawn Signs</p>
+    <h1 class="display"><span class="eyebrow">Lawn signs in Winnipeg</span><span class="sr">: </span>Lawn signs with prices you can see.</h1>
+    <p class="lede">Full colour coroplast signs, printed in our Winnipeg shop. Pick a size and quantity below.</p>
+    <div class="hero-ctas">
+      <a href="index.html?s=Lawn%20signs#contact" class="btn btn-hi">Order lawn signs</a>
+      <a href="#prices" class="btn btn-ghost">See prices</a>
+    </div>
+  </div>
+  <div class="price-hero">
+    <img src="images/legacy/lawn-signs.jpg" alt="Printed coroplast lawn signs">
+    <div class="ph-stat"><small>As low as</small><b>{{ lawnSigns | fromPrice }}</b><span>per sign</span></div>
+    <div class="ph-facts"><span>4 mm coroplast</span><span>Full colour</span><span>1 or 2 sided</span></div>
+  </div>
+  </div>
+</section>
+
+<!-- Prices are price-matched to canadalawnsigns.com (full-colour price list). Printed on our own printer in Winnipeg. Update both tables if their list changes. -->
+<section class="d-sec light" id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Price per sign</p><h2 class="display">Pick a size.<br>Pick a quantity.</h2></div>
+      <p>The more you order, the less each sign costs.</p>
+    </div>
+    {% include "lawn-prices.njk" %}
+    <div class="lawn-uses reveal">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg><b>Real estate</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v10H4z"/><path d="M12 14v7M8 21h8"/><path d="M8 9h8"/></svg><b>Elections</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg><b>Contractors</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Events &amp; sales</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">How to order</p><h2 class="display">Three steps.</h2></div></div>
+    <ol class="flow flow-3 reveal">
+      <li><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h20l8 8v24H10z"/><path d="M30 8v8h8M16 24h16M16 30h16M16 36h9"/></svg></span><b>Send details</b><small>Size, quantity, wording, logo</small></li>
+      <li><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="10" width="32" height="24"/><path d="M16 22l6 6 10-11"/><path d="M18 40h12"/></svg></span><b>Approve proof</b><small>See it before we print</small></li>
+      <li><span class="fi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="8" width="28" height="18"/><path d="M16 26v16M32 26v16"/></svg></span><b>Pick up</b><small>Printed in Winnipeg</small></li>
+    </ol>
+  </div>
+</section>
+<section id="faq" style="scroll-margin-top:80px">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="display" style="font-size:clamp(24px,2.9vw,38px);margin:10px 0 18px">Common questions.</h2>
+    <div class="faq">
+      <details><summary>What are your lawn signs made of?</summary><p>Full colour printed directly onto 4 mm coroplast, a light, waterproof corrugated plastic made for outdoor use.</p></details>
+      <details><summary>Do the prices include stakes?</summary><p>No. Prices are per sign. H-stakes and taxes are extra. Ask and we'll add them to your quote.</p></details>
+      <details><summary>Can you design the sign for me?</summary><p>Yes. A simple text layout is included. Send us your logo and wording, and you'll approve a proof before we print.</p></details>
+      <details><summary>Can I get a size or quantity that isn't in the table?</summary><p>Yes. The table shows the most common sizes and quantities. Ask for any other size or quantity and we'll quote it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="spec-related">
+  <div class="wrap">
+    <p class="spec-lbl">More specialty services</p>
+    <div class="related-row"><a href="goalie-mask-wraps.html"><b>Goalie masks &amp; helmets</b><small>Custom mask wraps</small></a><a href="flatbed-printing.html"><b>Flatbed printing</b><small>Cabinet doors and panels</small></a><a href="paint-protection-film.html"><b>PPF &amp; ceramic</b><small>3M Pro film, Gtechniq</small></a><a href="tractor-trailer-stripes.html"><b>Tractor trailer stripes</b><small>Semis, RVs and boats</small></a><a href="company-decals.html"><b>Company decals</b><small>Logos and lettering</small></a></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2 class="display">Need signs on lawns?</h2><p>Tell us the size, quantity and wording. We'll send a proof and a final price.</p></div>
+    <div class="hero-ctas"><a href="index.html?s=Lawn%20signs#contact" class="btn">Request a free quote</a><a href="{{ site.phone | tel }}" class="btn btn-ghost">{{ site.phone }}</a></div>
+  </div>
+</section>
+</main>
+{% endblock %}

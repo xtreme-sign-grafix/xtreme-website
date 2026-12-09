@@ -1,0 +1,21 @@
+{#- Lawn sign price tables, built from src/_data/lawnSigns.json (editable in the admin panel) -#}
+{%- set qty = [["q1","1"],["q12","12"],["q25","25"],["q50","50"],["q100","100"],["q500","500"]] %}
+<div class="price-tabs reveal" role="tablist" aria-label="Print sides">
+  <button role="tab" aria-selected="true" data-t="single">Single-sided</button>
+  <button role="tab" aria-selected="false" data-t="double">Double-sided</button>
+</div>
+<p class="price-swipe" aria-hidden="true">Swipe the table for 50, 100 and 500 signs <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+<div class="price-wrap reveal">
+  {%- for side in ["single", "double"] %}
+  <table class="price" data-t="{{ side }}"{% if side == "double" %} hidden{% endif %}>
+    <caption class="sr">{{ "Single" if side == "single" else "Double" }}-sided lawn sign prices, per sign, by quantity</caption>
+    <thead><tr><th scope="col">Size</th>{% for q in qty %}<th scope="col">{{ q[1] }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {%- for s in lawnSigns.sizes %}
+      <tr{% if s.popular %} class="pop"{% endif %}><th scope="row">{{ s.size }}{% if s.popular %} <span>Most popular</span>{% endif %}</th>{% for q in qty %}<td>{{ s[side][q[0]] | money }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endfor %}
+</div>
+<p class="price-note">{{ lawnSigns.note }}</p>

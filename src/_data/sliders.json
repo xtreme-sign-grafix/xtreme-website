@@ -1,0 +1,596 @@
+{
+  "company-decals": [
+    {
+      "image": "images/decals-tractus-chevy.jpg",
+      "alt": "Chevrolet pickup with a blue and green Tractus Projects partial wrap",
+      "kind": "Partial wrap & decals",
+      "title": "Tractus Projects"
+    },
+    {
+      "image": "images/work-wc-electric-truck.jpg",
+      "alt": "Black pickup with white WC Electric logo and mountain graphics",
+      "kind": "Truck decals",
+      "title": "WC Electric"
+    },
+    {
+      "image": "images/decals-ainsworth-gmc.jpg",
+      "alt": "White GMC pickup with red, green and blue Ainsworth graphics",
+      "kind": "Fleet graphics",
+      "title": "Ainsworth"
+    },
+    {
+      "image": "images/work-arnes-dump-trailer.jpg",
+      "alt": "Aluminum end-dump trailer with company lettering",
+      "kind": "Trailer lettering",
+      "title": "Dump trailer"
+    },
+    {
+      "image": "images/decals-allied-f150.jpg",
+      "alt": "White Ford F-150 with Allied Universal Security decals",
+      "kind": "Truck decals",
+      "title": "Allied Universal"
+    },
+    {
+      "image": "images/work-home-service-plus-van.jpg",
+      "alt": "White Ram ProMaster van with a red, white and blue Home Service Plus wrap",
+      "kind": "Van wrap",
+      "title": "Home Service Plus"
+    },
+    {
+      "image": "images/decals-ftc-f150.jpg",
+      "alt": "Ford F-150 with a navy FTC partial wrap and logos",
+      "kind": "Partial wrap & decals",
+      "title": "FTC"
+    },
+    {
+      "image": "images/work-solar-ram-lettering.jpg",
+      "alt": "White RAM pickup with solar company decals",
+      "kind": "Pickup decals",
+      "title": "Solar installer"
+    },
+    {
+      "image": "images/decals-j1s-van.jpg",
+      "alt": "White Chevy van with J1S Electrical stripe and lettering",
+      "kind": "Stripes & lettering",
+      "title": "J1S Electrical"
+    },
+    {
+      "image": "images/work-wc-electric-van-rear.jpg",
+      "alt": "Black van rear doors with orange company lettering",
+      "kind": "Van lettering",
+      "title": "WC Electric"
+    },
+    {
+      "image": "images/work-mr-boomtruck.jpg",
+      "alt": "Service truck with company graphics",
+      "kind": "Truck graphics",
+      "title": "Mr Boomtruck"
+    },
+    {
+      "image": "images/work-wc-electric-van-side.jpg",
+      "alt": "Service van side with company graphics",
+      "kind": "Van graphics",
+      "title": "WC Electric"
+    },
+    {
+      "image": "images/decals-mallen-van.jpg",
+      "alt": "White van with a gold C. Mallen Electric 50 Years logo",
+      "kind": "Van decals",
+      "title": "C. Mallen Electric"
+    }
+  ],
+  "exteriors": [
+    {
+      "image": "images/work-fat-panda-storefront.jpg",
+      "alt": "Fat Panda storefront with a lit sign and printed window graphics",
+      "kind": "Storefront sign & windows",
+      "title": "Fat Panda"
+    },
+    {
+      "image": "images/ext-eco-green-windows.jpg",
+      "alt": "Eco Green building with printed lawn window graphics on every window",
+      "kind": "Window graphics",
+      "title": "Eco Green"
+    },
+    {
+      "image": "images/legacy/Pet-Smart-Window-Install-Large.jpg",
+      "alt": "PetSmart storefront with window graphics",
+      "kind": "Storefront windows",
+      "title": "PetSmart"
+    },
+    {
+      "image": "images/legacy/o-mcdonalds-nov2317.jpg",
+      "alt": "McDonald's exterior graphics",
+      "kind": "Exterior graphics",
+      "title": "McDonald's"
+    },
+    {
+      "image": "images/legacy/Kustom-Kulture-Outdoor-Sign-Largejpg.jpg",
+      "alt": "Kustom Kulture outdoor sign",
+      "kind": "Outdoor sign",
+      "title": "Kustom Kulture"
+    },
+    {
+      "image": "images/legacy/gallery-shots-2021-PerfWindows-Backlit-Box-Door-Vinyl.jpg",
+      "alt": "Perforated window film, backlit box and door vinyl",
+      "kind": "Windows & backlit sign",
+      "title": "Deco storefront"
+    },
+    {
+      "image": "images/legacy/BellMTS-Window-Install-Large.jpg",
+      "alt": "Bell MTS store window graphics",
+      "kind": "Window graphics",
+      "title": "Bell MTS"
+    }
+  ],
+  "goalie-mask-wraps": [
+    {
+      "image": "images/mask-new-2.jpg",
+      "alt": "Blue and white goalie mask wrap with a lion graphic",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-4.jpg",
+      "alt": "Two goalie masks: a blue sky and cloud design and an igloo design",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-5.jpg",
+      "alt": "Red and blue helmet wrap with a grizzly bear graphic",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-1.jpg",
+      "alt": "Blue goalie mask wrap with a city skyline and team logo",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-7.jpg",
+      "alt": "Black and white goalie mask wrap with a wolf mouth design",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-3.jpg",
+      "alt": "Matching goalie mask and helmet wraps in navy and gold",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/mask-new-6.jpg",
+      "alt": "White racing helmet with red and gold stripes and a name decal",
+      "kind": "Helmet decals",
+      "title": "Racing helmet"
+    },
+    {
+      "image": "images/legacy/gallery-shots-2021-GOALIE-HELMETS.jpg",
+      "alt": "Several custom wrapped goalie masks",
+      "kind": "Mask wraps",
+      "title": "Custom goalie masks"
+    },
+    {
+      "image": "images/mask-bruins-1.jpg",
+      "alt": "Bear-themed goalie mask wrap, side view",
+      "kind": "Mask wrap",
+      "title": "Bear mask, side"
+    },
+    {
+      "image": "images/mask-bruins-3.jpg",
+      "alt": "Bear-themed goalie mask wrap, front view",
+      "kind": "Mask wrap",
+      "title": "Bear mask, front"
+    }
+  ],
+  "home": [
+    {
+      "image": "images/work-kings-tank-truck.jpg",
+      "alt": "Peterbilt vacuum tank truck in a black and gold King's Services wrap",
+      "kind": "Tank truck wrap",
+      "title": "King's Services"
+    },
+    {
+      "image": "images/wrap-mclaren-rear.jpg",
+      "alt": "McLaren sports car in a full printed money-pattern wrap",
+      "kind": "Full printed wrap",
+      "title": "McLaren"
+    },
+    {
+      "image": "images/work-porsche-stripes.jpg",
+      "alt": "Lime green Porsche Panamera with black racing stripes",
+      "kind": "Racing stripes",
+      "title": "Porsche Panamera"
+    },
+    {
+      "image": "images/work-peterbilt-stripe-9.jpg",
+      "alt": "Light blue and cream Peterbilt with custom two-tone stripes",
+      "kind": "Truck stripes",
+      "title": "Peterbilt two-tone"
+    },
+    {
+      "image": "images/work-wc-electric-truck.jpg",
+      "alt": "Black pickup with white WC Electric logo and mountain graphics",
+      "kind": "Pickup decals",
+      "title": "WC Electric"
+    },
+    {
+      "image": "images/mask-northern-lights.jpg",
+      "alt": "Goalie mask wrap with northern lights and a matching backplate",
+      "kind": "Goalie mask wrap",
+      "title": "Northern lights"
+    },
+    {
+      "image": "images/work-fat-panda-interior.jpg",
+      "alt": "Fat Panda store interior with printed wall graphics and branded counters",
+      "kind": "Interior graphics",
+      "title": "Fat Panda"
+    },
+    {
+      "image": "images/work-home-service-plus-van.jpg",
+      "alt": "White Ram ProMaster van with a red, white and blue Home Service Plus wrap",
+      "kind": "Van wrap",
+      "title": "Home Service Plus"
+    },
+    {
+      "image": "images/home-helmet-decals.jpg",
+      "alt": "Six team helmet sticker sheets with logos and numbers 0 to 9",
+      "kind": "Team helmet decals",
+      "title": "Logos, numbers, stick stickers"
+    },
+    {
+      "image": "images/work-fat-panda-storefront.jpg",
+      "alt": "Fat Panda storefront with a lit sign and printed window graphics",
+      "kind": "Storefront sign & windows",
+      "title": "Fat Panda"
+    },
+    {
+      "image": "images/work-flamingos-zamboni.jpg",
+      "alt": "Ice resurfacer wrapped in a teal and pink car wash ad, on the rink",
+      "kind": "Zamboni wrap",
+      "title": "Flamingos Car Wash"
+    },
+    {
+      "image": "images/colour-tractor.jpg",
+      "alt": "Farm tractor changed to orange and black with vinyl",
+      "kind": "Colour change",
+      "title": "Tractor"
+    },
+    {
+      "image": "images/colour-raptor-teal.jpg",
+      "alt": "Ford Raptor wrapped in gloss teal",
+      "kind": "Colour change",
+      "title": "Ford Raptor"
+    },
+    {
+      "image": "images/home-custom-console.jpg",
+      "alt": "Game console wrapped in white with a palm leaf print and a metallic blue centre",
+      "kind": "Custom console wrap",
+      "title": "Print on almost anything"
+    },
+    {
+      "image": "images/work-sandvik-loader.jpg",
+      "alt": "Orange Sandvik underground mining loader with a forest print wrap",
+      "kind": "Equipment wrap",
+      "title": "Sandvik loader"
+    }
+  ],
+  "installation": [
+    {
+      "image": "images/work-flamingos-zamboni.jpg",
+      "alt": "Ice resurfacer wrapped in a teal and pink car wash ad, on the rink",
+      "kind": "Zamboni wrap",
+      "title": "Flamingos Car Wash"
+    },
+    {
+      "image": "images/install-jeep-colour-change.jpg",
+      "alt": "Jeep Wrangler mid colour change in our shop, panels off",
+      "kind": "Colour change in progress",
+      "title": "Jeep Wrangler"
+    },
+    {
+      "image": "images/work-peterbilt-stripe-3.jpg",
+      "alt": "Burgundy Kenworth with cream and black custom stripes",
+      "kind": "Truck stripes",
+      "title": "Kenworth stripes"
+    },
+    {
+      "image": "images/work-wc-electric-van-side.jpg",
+      "alt": "Service van with installed vinyl graphics",
+      "kind": "Van graphics install",
+      "title": "WC Electric"
+    },
+    {
+      "image": "images/work-camo-enclosure-wrap.jpg",
+      "alt": "Steel enclosure wrapped in camouflage vinyl",
+      "kind": "Specialty install",
+      "title": "Camo enclosure"
+    },
+    {
+      "image": "images/work-patio-glass-frosting.jpg",
+      "alt": "Patio glass railing with frosted privacy film",
+      "kind": "Privacy film install",
+      "title": "Patio glass"
+    },
+    {
+      "image": "images/work-wc-electric-van-rear.jpg",
+      "alt": "Van rear doors with installed lettering",
+      "kind": "Lettering install",
+      "title": "WC Electric"
+    }
+  ],
+  "interiors": [
+    {
+      "image": "images/work-fat-panda-interior.jpg",
+      "alt": "Fat Panda store interior with printed wall and counter graphics",
+      "kind": "Retail interior",
+      "title": "Fat Panda"
+    },
+    {
+      "image": "images/interior-mercedes-showroom.jpg",
+      "alt": "Car dealership showroom with large printed car photos on the walls",
+      "kind": "Showroom wall prints",
+      "title": "Car dealership"
+    },
+    {
+      "image": "images/work-samsonite-interior.jpg",
+      "alt": "Samsonite store with large printed wall graphics",
+      "kind": "Retail wall graphics",
+      "title": "Samsonite"
+    },
+    {
+      "image": "images/legacy/American-Eagle-Wall-Install-Large.jpg",
+      "alt": "American Eagle denim wall graphic",
+      "kind": "Wall graphic",
+      "title": "American Eagle"
+    },
+    {
+      "image": "images/legacy/airport-lounge-wall-apr1515.jpg",
+      "alt": "Airport lounge with Winnipeg Jets wall graphics",
+      "kind": "Lounge walls",
+      "title": "Airport lounge"
+    },
+    {
+      "image": "images/work-stone-wall-graphic.jpg",
+      "alt": "Living room wall wrapped in a stone-look graphic",
+      "kind": "Feature wall",
+      "title": "Stone wall graphic"
+    },
+    {
+      "image": "images/legacy/Michael-Kors-Window-Install-Large.jpg",
+      "alt": "Michael Kors store window graphics",
+      "kind": "Window graphics",
+      "title": "Michael Kors"
+    }
+  ],
+  "printing": [
+    {
+      "image": "images/print-custom-mosaic.jpg",
+      "alt": "Two wrapped mini fridges and a printed A-frame sign",
+      "kind": "Fridge wraps & A-frames",
+      "title": "Printed in-house"
+    },
+    {
+      "image": "images/mask-new-4.jpg",
+      "alt": "Two custom printed goalie mask wraps",
+      "kind": "Mask wrap",
+      "title": "Custom goalie mask"
+    },
+    {
+      "image": "images/legacy/gallery-shots-2021-GOALIE-HELMETS.jpg",
+      "alt": "Several custom wrapped goalie masks",
+      "kind": "Goalie mask wraps",
+      "title": "Custom masks"
+    },
+    {
+      "image": "images/mask-bruins-1.jpg",
+      "alt": "Bear-themed goalie mask wrap",
+      "kind": "Goalie mask wrap",
+      "title": "Bear mask"
+    },
+    {
+      "image": "images/legacy/lawn-signs.jpg",
+      "alt": "Printed coroplast lawn signs",
+      "kind": "Lawn signs",
+      "title": "Coroplast signs"
+    }
+  ],
+  "vehicles": [
+    {
+      "image": "images/work-kings-tank-truck.jpg",
+      "alt": "Peterbilt vacuum tank truck in a black and gold King's Services wrap",
+      "kind": "Tank truck wrap",
+      "title": "King's Services"
+    },
+    {
+      "image": "images/wrap-mclaren-rear.jpg",
+      "alt": "McLaren sports car in a full printed money-pattern wrap",
+      "kind": "Full printed wrap",
+      "title": "McLaren"
+    },
+    {
+      "image": "images/work-home-service-plus-van.jpg",
+      "alt": "White Ram ProMaster van with a red, white and blue Home Service Plus wrap",
+      "kind": "Van wrap",
+      "title": "Home Service Plus"
+    },
+    {
+      "image": "images/colour-raptor-teal.jpg",
+      "alt": "Ford Raptor wrapped in gloss teal",
+      "kind": "Colour change",
+      "title": "Ford Raptor"
+    },
+    {
+      "image": "images/work-innovair-van.jpg",
+      "alt": "Ford Transit Connect with a blue and red Innovair partial wrap",
+      "kind": "Van wrap",
+      "title": "Innovair"
+    },
+    {
+      "image": "images/wrap-madani-van.jpg",
+      "alt": "GMC van with a cartoon painter and rainbow stripe Madani Painting & Stucco wrap",
+      "kind": "Van wrap",
+      "title": "Madani Painting"
+    },
+    {
+      "image": "images/work-current-festival-van.jpg",
+      "alt": "Hot pink Ford Transit Connect wrapped for the Current festival",
+      "kind": "Full van wrap",
+      "title": "Current festival"
+    },
+    {
+      "image": "images/wrap-peterbilt-service-van.jpg",
+      "alt": "Ford Transit in a red and white Peterbilt Mobile Service wrap",
+      "kind": "Van wrap",
+      "title": "Peterbilt Mobile Service"
+    },
+    {
+      "image": "images/work-flamingos-zamboni.jpg",
+      "alt": "Ice resurfacer wrapped in a teal and pink car wash ad, on the rink",
+      "kind": "Zamboni wrap",
+      "title": "Flamingos Car Wash"
+    },
+    {
+      "image": "images/resurfacer-mnp.jpg",
+      "alt": "Ice resurfacer wrapped in navy and white MNP branding, on the rink",
+      "kind": "Ice resurfacer wrap",
+      "title": "MNP"
+    },
+    {
+      "image": "images/work-oh-doughnuts-van.jpg",
+      "alt": "Nissan NV200 with a pink dripping-icing Oh Doughnuts wrap",
+      "kind": "Full van wrap",
+      "title": "Oh Doughnuts"
+    },
+    {
+      "image": "images/colour-tractor.jpg",
+      "alt": "Farm tractor changed to orange and black with vinyl",
+      "kind": "Colour change",
+      "title": "Tractor"
+    },
+    {
+      "image": "images/work-sandvik-loader.jpg",
+      "alt": "Orange Sandvik underground mining loader with a forest print wrap",
+      "kind": "Equipment wrap",
+      "title": "Sandvik loader"
+    },
+    {
+      "image": "images/work-brian-reimer-audio-van.jpg",
+      "alt": "Nissan NV van with a full printed wrap",
+      "kind": "Full van wrap",
+      "title": "Brian Reimer Audio"
+    },
+    {
+      "image": "images/legacy/racecar-mar0716.jpg",
+      "alt": "Perfect Storm race car with a purple printed wrap",
+      "kind": "Full wrap",
+      "title": "Perfect Storm race car"
+    },
+    {
+      "image": "images/work-infiniti-qx80-chrome-delete.jpg",
+      "alt": "Black Infiniti QX80 with chrome trim wrapped black",
+      "kind": "Chrome delete",
+      "title": "Infiniti QX80"
+    },
+    {
+      "image": "images/work-mr-boomtruck.jpg",
+      "alt": "Mr Boomtruck service truck with company graphics",
+      "kind": "Truck graphics",
+      "title": "Mr Boomtruck"
+    },
+    {
+      "image": "images/legacy/Fat-Panda-Hummer-Wrap-Large.jpg",
+      "alt": "Hummer with a Fat Panda printed wrap",
+      "kind": "Full wrap",
+      "title": "Fat Panda Hummer"
+    },
+    {
+      "image": "images/work-peterbilt-stripe-9.jpg",
+      "alt": "Light blue and cream Peterbilt with custom two-tone stripes",
+      "kind": "Truck stripes",
+      "title": "Peterbilt two-tone"
+    }
+  ],
+  "tractor-trailer-stripes": [
+    {
+      "image": "images/truck-jade-kenworth.jpg",
+      "alt": "Green Kenworth with cream and orange custom stripes",
+      "kind": "Kenworth stripes",
+      "title": "Jade"
+    },
+    {
+      "image": "images/truck-jade-tanker.jpg",
+      "alt": "Green Jade Transport Peterbilt 414 hauling a polished tanker",
+      "kind": "Peterbilt stripes",
+      "title": "Jade 414"
+    },
+    {
+      "image": "images/truck-jade-kenworth-rear.jpg",
+      "alt": "Jade Transport Kenworth from the back, showing the sleeper stripes",
+      "kind": "Kenworth stripes",
+      "title": "Jade, rear view"
+    },
+    {
+      "image": "images/truck-teal-peterbilt.jpg",
+      "alt": "Teal Peterbilt with cream stripes and custom lettering",
+      "kind": "Peterbilt stripes",
+      "title": "Teal"
+    },
+    {
+      "image": "images/truck-purple-peterbilt.jpg",
+      "alt": "Dark purple Peterbilt with custom stripes",
+      "kind": "Peterbilt stripes",
+      "title": "Midnight purple"
+    },
+    {
+      "image": "images/truck-orange-peterbilt.jpg",
+      "alt": "Orange Peterbilt with black flame-style stripes",
+      "kind": "Peterbilt stripes",
+      "title": "Orange flames"
+    },
+    {
+      "image": "images/truck-white-red-peterbilt.jpg",
+      "alt": "White Peterbilt with red stripes and a red wrapped fuel tank",
+      "kind": "Stripes & tank wrap",
+      "title": "Red and white"
+    },
+    {
+      "image": "images/truck-cream-peterbilt.jpg",
+      "alt": "Cream Peterbilt with black pinstripes",
+      "kind": "Peterbilt stripes",
+      "title": "Cream pinstripe"
+    },
+    {
+      "image": "images/truck-black-silver-peterbilt.jpg",
+      "alt": "Black Peterbilt with silver and white stripes",
+      "kind": "Peterbilt stripes",
+      "title": "Black and silver"
+    },
+    {
+      "image": "images/truck-olive-peterbilt.jpg",
+      "alt": "Olive green Peterbilt with cream stripes",
+      "kind": "Peterbilt stripes",
+      "title": "Olive two-tone"
+    },
+    {
+      "image": "images/truck-red-kenworth-side.jpg",
+      "alt": "Burgundy Kenworth with cream and black custom stripes",
+      "kind": "Kenworth stripes",
+      "title": "Burgundy"
+    },
+    {
+      "image": "images/truck-cabover-blue.jpg",
+      "alt": "White cabover truck with blue and grey sweep stripes, in the shop",
+      "kind": "Cabover stripes",
+      "title": "Blue sweep"
+    },
+    {
+      "image": "images/truck-green-peterbilt.jpg",
+      "alt": "Sage green Peterbilt with custom stripes",
+      "kind": "Peterbilt stripes",
+      "title": "Sage green"
+    }
+  ]
+}

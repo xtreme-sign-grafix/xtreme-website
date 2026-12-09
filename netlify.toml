@@ -1,0 +1,8 @@
+# Netlify builds the site itself every time something changes on GitHub
+# (an edit in the online admin panel, or a push from this computer).
+[build]
+  command = "npx @11ty/eleventy --output=upload"
+  publish = "upload"
+
+[build.environment]
+  NODE_VERSION = "22"

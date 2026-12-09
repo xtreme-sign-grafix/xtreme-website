@@ -1,0 +1,3 @@
+# keep Unix line endings everywhere (the online admin panel saves files that way too)
+* text=auto eol=lf
+*.cmd text eol=crlf

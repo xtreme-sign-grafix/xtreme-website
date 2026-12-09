@@ -1,0 +1,9 @@
+node_modules/
+_site/
+upload/
+.netlify/
+.claude/
+# company source files and old versions stay on this computer only (too big for the repo)
+4 website/
+_old-static/
+*.zip

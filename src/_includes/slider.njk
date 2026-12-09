@@ -1,0 +1,12 @@
+{#- Photo slider. Before including, set: slides (list of {image, alt, kind, title}), label, extraClass -#}
+<div class="slider{% if extraClass %} {{ extraClass }}{% endif %}" aria-roledescription="carousel" aria-label="{{ label or 'Project photos' }}">
+  <div class="slides">
+    {%- for s in slides %}
+    <a class="slide show" href="{{ s.image }}"><img src="{{ s.image }}" alt="{{ s.alt }}"{% if not loop.first %} loading="lazy"{% endif %}><span class="cap"><small>{{ s.kind }}</small>{{ s.title }}</span></a>
+    {%- endfor %}
+  </div>
+  <button class="sl-arrow sl-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="sl-arrow sl-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="sl-dots" role="group" aria-label="Choose a photo"></div>
+  <div class="sl-bar" aria-hidden="true"><i></i></div>
+</div>

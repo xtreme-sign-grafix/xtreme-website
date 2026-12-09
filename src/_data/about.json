@@ -1,0 +1,52 @@
+{
+  "heroImage": "images/work-camo-enclosure-wrap.jpg",
+  "heroAlt": "Wrapped equipment enclosure inside the Xtreme Sign & Grafix shop",
+  "heroCaption": "Inside the shop",
+  "lede": "Designers, printers and 3M certified installers in one 10,000 sq ft shop on Church Avenue.",
+  "founded": "",
+  "teamIntro": "The person who designs your graphics works a few steps from the people who print and install them.",
+  "team": [
+    {
+      "show": true,
+      "name": "James Winkler",
+      "role": "Owner",
+      "bio": "Runs the shop and every quote that goes out the door.",
+      "photo": ""
+    },
+    {
+      "show": true,
+      "name": "",
+      "role": "Graphic designer",
+      "bio": "Turns your idea or your artwork into a print-ready file.",
+      "photo": ""
+    },
+    {
+      "show": true,
+      "name": "",
+      "role": "Print production",
+      "bio": "Prints, laminates and cuts every job in-house.",
+      "photo": ""
+    },
+    {
+      "show": true,
+      "name": "",
+      "role": "Print production",
+      "bio": "Keeps the printers running and the colours right.",
+      "photo": ""
+    },
+    {
+      "show": true,
+      "name": "",
+      "role": "Installer",
+      "bio": "3M certified. Wraps, decals and window graphics.",
+      "photo": ""
+    },
+    {
+      "show": true,
+      "name": "",
+      "role": "Installer",
+      "bio": "3M certified. Fleets, trailers and storefronts.",
+      "photo": ""
+    }
+  ]
+}

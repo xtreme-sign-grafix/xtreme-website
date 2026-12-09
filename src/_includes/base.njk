@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if site.hideFromGoogle %}<meta name="robots" content="noindex, nofollow">
+{% endif %}{% block head %}{% endblock %}
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+{%- set here = page.fileSlug %}
+{%- macro nav(slug, label) %}<a href="{{ slug }}.html"{% if here == slug %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-loc">3M Preferred<span class="hide-md"> Graphics Installer</span> · {{ site.city }}, {{ site.province }}</span>
+    <span class="tb-contact"><span class="hide-lg">{{ site.hoursShort }}</span><a href="mailto:{{ site.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ site.email }}</a><a href="{{ site.phone | tel }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>{{ site.phone }}</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="{{ site.name }} home"><img src="logo.png" alt="{{ site.name }}" class="logo" width="371" height="103"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <nav class="links" id="links">
+      <a href="index.html"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Home</a>
+      {{ nav("vehicles", "Vehicles") }}
+      {{ nav("exteriors", "Exteriors") }}
+      {{ nav("interiors", "Interiors") }}
+      {{ nav("printing", "Printing") }}
+      {{ nav("installation", "Installation") }}
+      <div class="dd">
+        <button class="dd-btn" aria-expanded="false" aria-controls="dd-spec">Specialty<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-spec">
+          <a href="lawn-signs.html"><b>Lawn signs</b><small>Clear, price-matched pricing</small></a>
+          <a href="goalie-mask-wraps.html"><b>Goalie masks &amp; helmets</b><small>Custom mask wraps, helmet decals</small></a>
+          <a href="flatbed-printing.html"><b>Flatbed printing</b><small>Cabinet doors and rigid panels</small></a>
+          <a href="paint-protection-film.html"><b>PPF &amp; ceramic</b><small>3M Pro film, Gtechniq coating</small></a>
+          <a href="tractor-trailer-stripes.html"><b>Tractor trailer stripes</b><small>Semis, RVs and boats</small></a>
+          <a href="company-decals.html"><b>Company decals</b><small>Logos and lettering for work vehicles</small></a>
+        </div>
+      </div>
+      <a href="index.html#work">Our Work</a>
+      {{ nav("about", "About") }}
+      <a href="index.html#contact" class="btn btn-hi">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+{% block main %}{% endblock %}
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand"><img src="logo.png" alt="{{ site.name }}" class="logo logo-foot" width="371" height="103" loading="lazy"></a>
+        <p class="blurb">Serving {{ site.city }}, Manitoba and area with high-quality digital printing, design and installation.</p>
+      </div>
+      <div><h5>Services</h5><ul><li><a href="vehicles.html">Vehicle graphics</a></li><li><a href="exteriors.html">Building exteriors</a></li><li><a href="interiors.html">Interiors</a></li><li><a href="printing.html">Printed products</a></li><li><a href="installation.html">Installation</a></li></ul></div>
+      <div><h5>Specialty</h5><ul><li><a href="lawn-signs.html">Lawn signs</a></li><li><a href="goalie-mask-wraps.html">Goalie masks &amp; helmets</a></li><li><a href="flatbed-printing.html">Flatbed printing</a></li><li><a href="paint-protection-film.html">PPF &amp; ceramic</a></li><li><a href="tractor-trailer-stripes.html">Tractor trailer stripes</a></li><li><a href="company-decals.html">Company decals</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About us</a></li><li><a href="index.html#why">Why Xtreme</a></li><li><a href="index.html#work">Our work</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h5>Visit us</h5><address class="foot-nap"><a href="https://www.google.com/maps/search/?api=1&amp;query=Xtreme+Sign+%26+Grafix+1644+Church+Ave+Winnipeg" target="_blank" rel="noopener">{{ site.street }}<br>{{ site.city }}, {{ site.province }} {{ site.postal }}</a><a href="{{ site.phone | tel }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><span>{{ site.hoursShort }}</span><span class="foot-social"><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></span></address></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> {{ site.name }}. {{ site.streetShort }}, {{ site.city }}, {{ site.province }}.</span><span>3M Preferred Graphics Installer</span></div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Project photo">
+  <button class="lb-x" aria-label="Close">×</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+{% block bodyend %}{% endblock %}
+<script src="app.js"></script>
+</body>
+</html>

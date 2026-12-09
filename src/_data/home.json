@@ -1,0 +1,124 @@
+{
+  "showcase": [
+    {
+      "image": "images/work-kings-collage.jpg",
+      "alt": "King's Services Peterbilt vacuum tank truck wrap, four views",
+      "kind": "Tank truck wrap",
+      "title": "King's Services",
+      "category": "fleet",
+      "size": "big"
+    },
+    {
+      "image": "images/work-porsche-stripes.jpg",
+      "alt": "Lime green Porsche Panamera with black racing stripes",
+      "kind": "Racing stripes",
+      "title": "Porsche Panamera",
+      "category": "wrap",
+      "size": "normal"
+    },
+    {
+      "image": "images/colour-raptor-teal.jpg",
+      "alt": "Ford Raptor wrapped in gloss teal",
+      "kind": "Colour change",
+      "title": "Ford Raptor",
+      "category": "wrap",
+      "size": "normal"
+    },
+    {
+      "image": "images/resurfacer-mnp.jpg",
+      "alt": "Ice resurfacer wrapped in navy and white MNP branding, on the rink",
+      "kind": "Ice resurfacer wrap",
+      "title": "MNP",
+      "category": "wrap",
+      "size": "normal"
+    },
+    {
+      "image": "images/wrap-madani-van.jpg",
+      "alt": "GMC van with a cartoon painter and rainbow stripe Madani Painting & Stucco wrap",
+      "kind": "Van wrap",
+      "title": "Madani Painting",
+      "category": "fleet",
+      "size": "normal"
+    },
+    {
+      "image": "images/legacy/gallery-shots-2021-HERD-53-FOOT.jpg",
+      "alt": "HERD 53-foot trailer graphics, before and after",
+      "kind": "Fleet · 53′ trailer",
+      "title": "HERD",
+      "category": "fleet",
+      "size": "wide"
+    },
+    {
+      "image": "images/work-oh-doughnuts-van.jpg",
+      "alt": "Nissan NV200 with a pink dripping-icing Oh Doughnuts wrap",
+      "kind": "Full van wrap",
+      "title": "Oh Doughnuts",
+      "category": "fleet",
+      "size": "normal"
+    },
+    {
+      "image": "images/work-fat-panda-storefront.jpg",
+      "alt": "Fat Panda storefront with a lit sign and printed window graphics",
+      "kind": "Storefront sign & windows",
+      "title": "Fat Panda",
+      "category": "sign",
+      "size": "normal"
+    },
+    {
+      "image": "images/wrap-mclaren-rear.jpg",
+      "alt": "McLaren sports car in a full printed money-pattern wrap",
+      "kind": "Full printed wrap",
+      "title": "McLaren",
+      "category": "wrap",
+      "size": "big"
+    },
+    {
+      "image": "images/colour-tractor.jpg",
+      "alt": "Farm tractor changed to orange and black with vinyl",
+      "kind": "Colour change",
+      "title": "Tractor",
+      "category": "wrap",
+      "size": "normal"
+    },
+    {
+      "image": "images/work-home-service-plus-van.jpg",
+      "alt": "White Ram ProMaster van with a red, white and blue Home Service Plus wrap",
+      "kind": "Van wrap",
+      "title": "Home Service Plus",
+      "category": "fleet",
+      "size": "normal"
+    },
+    {
+      "image": "images/legacy/American-Eagle-Wall-Install-Large.jpg",
+      "alt": "American Eagle Outfitters denim wall graphic in a mall",
+      "kind": "Wall graphic",
+      "title": "American Eagle",
+      "category": "sign",
+      "size": "normal"
+    },
+    {
+      "image": "images/interior-mercedes-showroom.jpg",
+      "alt": "Car dealership showroom with large printed car photos on the walls",
+      "kind": "Showroom wall prints",
+      "title": "Car dealership",
+      "category": "sign",
+      "size": "normal"
+    },
+    {
+      "image": "images/legacy/airport-lounge-wall-apr1515.jpg",
+      "alt": "Airport lounge with Winnipeg Jets wall graphics",
+      "kind": "Interior",
+      "title": "Airport lounge",
+      "category": "sign",
+      "size": "wide"
+    },
+    {
+      "image": "images/ext-eco-green-windows.jpg",
+      "alt": "Eco Green building with printed lawn window graphics on every window",
+      "kind": "Window graphics",
+      "title": "Eco Green",
+      "category": "sign",
+      "size": "wide"
+    }
+  ]
+}

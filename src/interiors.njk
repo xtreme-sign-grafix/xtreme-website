@@ -1,0 +1,126 @@
+---
+permalink: interiors.html
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Wall Graphics &amp; Frosted Film in Winnipeg | Xtreme Sign &amp; Grafix</title>
+<meta name="description" content="Office and retail wall murals, frosted privacy film, printed window graphics and floor decals in Winnipeg. Fast install, clean removal.">
+<link rel="canonical" href="https://xtremesign.ca/interiors.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xtreme Sign &amp; Grafix">
+<meta property="og:title" content="Wall Graphics, Frosted Film &amp; Floor Decals in Winnipeg">
+<meta property="og:description" content="Wall murals, frosted privacy film, window graphics and floor decals for offices and stores in Winnipeg.">
+<meta property="og:image" content="https://xtremesign.ca/images/work-samsonite-interior.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"Wall graphics, frosted window film and floor decals","serviceType":"Wall graphics, frosted window film and floor decals","url":"https://xtremesign.ca/interiors.html","areaServed":{"@type":"City","name":"Winnipeg"},"provider":{"@type":"LocalBusiness","@id":"https://xtremesign.ca/#business","name":"Xtreme Sign & Grafix","telephone":"{{ site.phone | intl }}","address":{"@type":"PostalAddress","streetAddress":"{{ site.street }}","addressLocality":"Winnipeg","addressRegion":"MB","postalCode":"{{ site.postal }}","addressCountry":"CA"}}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xtremesign.ca/"},{"@type":"ListItem","position":2,"name":"Building Interiors","item":"https://xtremesign.ca/interiors.html"}]},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will wall graphics damage the paint?","acceptedAnswer":{"@type":"Answer","text":"Not on a sound, properly cured painted wall. The film is made to come off cleanly when you are ready to change it."}},{"@type":"Question","name":"What is frosted window film for?","acceptedAnswer":{"@type":"Answer","text":"Privacy in offices, meeting rooms and washrooms. It lets light through but blocks the view, and it can carry your logo or a pattern."}},{"@type":"Question","name":"Do you work after hours?","acceptedAnswer":{"@type":"Answer","text":"Ask us. We plan installs around your business so staff and customers are not disturbed."}},{"@type":"Question","name":"Are floor graphics safe to walk on?","acceptedAnswer":{"@type":"Answer","text":"Yes. Floor graphics get a textured, slip-resistant laminate made for foot traffic."}},{"@type":"Question","name":"Can you design it for us?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our in-house designers can start from your logo, photos or just an idea, and you approve a proof before we print."}}]}
+]}
+</script>
+{% endblock %}
+{% block main %}
+<main id="top">
+<section class="page-hero">
+  <div class="wrap ph-grid"><div class="ph-copy">
+    <p class="crumbs"><a href="index.html">Home</a> / Building Interiors</p>
+    <h1 class="display"><span class="eyebrow">Interior graphics in Winnipeg</span><span class="sr">: </span>Bare walls are wasted space.</h1>
+    <p class="lede">Your brand on walls, glass and floors. Goes up fast, comes off clean.</p>
+    <div class="hero-ctas">
+      <a href="index.html?s=Interior%20graphics#contact" class="btn btn-hi">Get a quote</a>
+      <a href="{{ site.phone | tel }}" class="btn btn-ghost">Call {{ site.phone }}</a>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#walls">Wall graphics &amp; murals</a><a href="#frosted">Frosted window film</a><a href="#printed">Printed window graphics</a><a href="#floors">Floor graphics</a></nav>
+  </div>
+  {% set slides = sliders["interiors"] %}{% set label = "Project photos" %}{% set extraClass = "ph-slider" %}{% include "slider.njk" %}
+  </div>
+</section>
+<section class="d-sec alt" id="walls">
+  <div class="wrap">
+    <div class="d-grid">
+      <div class="d-text reveal">
+        <div class="d-num">01</div>
+        <p class="eyebrow">Walls</p>
+        <h2 class="display">Wall graphics &amp; murals.</h2>
+        <p>Murals, photos and logos for lobbies, offices and showrooms.</p><ul class="checks"><li>Any size, from a feature panel to a full wall</li><li>No paint, and no damage to the wall</li><li>Far cheaper to refresh later than repainting</li></ul>
+      </div>
+      <div class="pics reveal"><figure><img src="images/interior-mercedes-showroom.jpg" alt="Car dealership showroom with large printed car photos on the walls" loading="lazy"></figure><figure><img src="images/interior-mercedes-mezzanine.jpg" alt="Dealership mezzanine and parts counter with printed wall panels" loading="lazy"></figure><figure><img src="images/interior-mercedes-wall.jpg" alt="Printed car photo panels on a white showroom wall" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+<section class="d-sec light flip" id="frosted">
+  <div class="wrap">
+    <div class="d-grid">
+      <div class="d-text reveal">
+        <div class="d-num">02</div>
+        <p class="eyebrow">Privacy</p>
+        <h2 class="display">Frosted window film.</h2>
+        <p>The etched-glass look, without the cost.</p><ul class="checks"><li>Privacy for boardrooms and offices</li><li>Custom patterns, logos and cut-outs</li><li>Lets light through</li><li>Removable when you move or rebrand</li></ul>
+      </div>
+      <div class="pics reveal"><figure><img src="images/legacy/frost-samples.jpg" alt="Frosted window film options" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+<section class="d-sec alt" id="printed">
+  <div class="wrap">
+    <div class="d-grid">
+      <div class="d-text reveal">
+        <div class="d-num">03</div>
+        <p class="eyebrow">Glass</p>
+        <h2 class="display">Printed window graphics.</h2>
+        <p>Your design on one side, a clear view from the other.</p><ul class="checks"><li>Full-colour images on any glass</li><li>Hard to see in, easy to see out</li><li>Great for partitions and storefronts</li></ul>
+      </div>
+      <div class="pics reveal"><figure><img src="images/legacy/perfsample-i.jpg" alt="Printed perforated window graphic" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+<section class="d-sec light flip" id="floors">
+  <div class="wrap">
+    <div class="d-grid">
+      <div class="d-text reveal">
+        <div class="d-num">04</div>
+        <p class="eyebrow">Floors</p>
+        <h2 class="display">Floor graphics.</h2>
+        <p>Your message where everyone looks: down.</p><ul class="checks"><li>Slip-resistant, durable film</li><li>Made for high-traffic floors</li><li>Wayfinding, promotions and branding</li><li>Easy to apply and remove</li></ul>
+      </div>
+      <div class="pics reveal"><figure><img src="images/legacy/floor-samples.jpg" alt="Printed floor graphic sample" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+<section class="d-sec alt" id="howden">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">One office, start to finish</p><h2 class="display">Walls, doors<br>and glass.</h2></div><p>Feature walls, a boardroom mural, frosted door film and the brand story on the walls, all for one engineering office.</p></div>
+    <div class="mask-grid reveal">
+      <a class="show" href="images/interior-howden-1.jpg"><img src="images/interior-howden-1.jpg" alt="Boardroom wall with a large printed blue and white mural" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-4.jpg"><img src="images/interior-howden-4.jpg" alt="Frosted glass doors with life-size printed figures and lettering" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-5.jpg"><img src="images/interior-howden-5.jpg" alt="Teal feature wall with a giant light bulb graphic and text" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-8.jpg"><img src="images/interior-howden-8.jpg" alt="Wall graphic of an industrial fan with an orange headline banner" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-2.jpg"><img src="images/interior-howden-2.jpg" alt="Mission and values wall graphic above a meeting room screen" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-3.jpg"><img src="images/interior-howden-3.jpg" alt="Office door with a frosted window and a printed logo" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-6.jpg"><img src="images/interior-howden-6.jpg" alt="Teal wall with an eagle graphic behind a printer station" loading="lazy"></a>
+      <a class="show" href="images/interior-howden-7.jpg"><img src="images/interior-howden-7.jpg" alt="Hallway with a globe wall graphic and frosted door figures" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+<section id="faq" class="faq-sec" style="scroll-margin-top:80px">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 class="display" style="font-size:clamp(24px,2.9vw,38px);margin:10px 0 18px">Common questions.</h2>
+    <div class="faq">
+      <details><summary>Will wall graphics damage the paint?</summary><p>Not on a sound, properly cured painted wall. The film is made to come off cleanly when you are ready to change it.</p></details>
+      <details><summary>What is frosted window film for?</summary><p>Privacy in offices, meeting rooms and washrooms. It lets light through but blocks the view, and it can carry your logo or a pattern.</p></details>
+      <details><summary>Do you work after hours?</summary><p>Ask us. We plan installs around your business so staff and customers are not disturbed.</p></details>
+      <details><summary>Are floor graphics safe to walk on?</summary><p>Yes. Floor graphics get a textured, slip-resistant laminate made for foot traffic.</p></details>
+      <details><summary>Can you design it for us?</summary><p>Yes. Our in-house designers can start from your logo, photos or just an idea, and you approve a proof before we print.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2 class="display">Let's fill those walls.</h2><p>Tell us about your space and we'll come back with ideas and a price.</p></div>
+    <div class="hero-ctas"><a href="index.html?s=Interior%20graphics#contact" class="btn">Request a free quote</a><a href="{{ site.phone | tel }}" class="btn btn-ghost">{{ site.phone }}</a></div>
+  </div>
+</section>
+</main>
+{% endblock %}

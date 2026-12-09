@@ -1,0 +1,106 @@
+{
+  "note": "Price per sign in Canadian dollars, by quantity ordered. Simple text layout included. Stakes and taxes extra. Other sizes and quantities on request.",
+  "source": "Price-matched to canadalawnsigns.com (full-colour price list). Printed on our own printer in Winnipeg.",
+  "sizes": [
+    {
+      "size": "12″ × 18″",
+      "popular": false,
+      "single": {
+        "q1": 32.5,
+        "q12": 6.75,
+        "q25": 5.35,
+        "q50": 4.05,
+        "q100": 3.6,
+        "q500": 3.3
+      },
+      "double": {
+        "q1": 38.5,
+        "q12": 7.6,
+        "q25": 6.8,
+        "q50": 4.75,
+        "q100": 4.2,
+        "q500": 4
+      }
+    },
+    {
+      "size": "18″ × 24″",
+      "popular": true,
+      "single": {
+        "q1": 37.5,
+        "q12": 9.35,
+        "q25": 7.9,
+        "q50": 5.9,
+        "q100": 5.15,
+        "q500": 4.6
+      },
+      "double": {
+        "q1": 44.5,
+        "q12": 13.25,
+        "q25": 10.1,
+        "q50": 7.9,
+        "q100": 6.45,
+        "q500": 5.4
+      }
+    },
+    {
+      "size": "24″ × 24″",
+      "popular": false,
+      "single": {
+        "q1": 43,
+        "q12": 11.8,
+        "q25": 10.6,
+        "q50": 8.4,
+        "q100": 7.6,
+        "q500": 5.65
+      },
+      "double": {
+        "q1": 49.5,
+        "q12": 15.75,
+        "q25": 13.4,
+        "q50": 11.45,
+        "q100": 9,
+        "q500": 7.4
+      }
+    },
+    {
+      "size": "24″ × 36″",
+      "popular": false,
+      "single": {
+        "q1": 50.4,
+        "q12": 19.2,
+        "q25": 15.75,
+        "q50": 14.6,
+        "q100": 14.1,
+        "q500": 13.25
+      },
+      "double": {
+        "q1": 70,
+        "q12": 23.6,
+        "q25": 21,
+        "q50": 18.7,
+        "q100": 18.1,
+        "q500": 16.8
+      }
+    },
+    {
+      "size": "24″ × 48″",
+      "popular": false,
+      "single": {
+        "q1": 56,
+        "q12": 21.4,
+        "q25": 18.1,
+        "q50": 16.8,
+        "q100": 16.5,
+        "q500": 16
+      },
+      "double": {
+        "q1": 74,
+        "q12": 27,
+        "q25": 25,
+        "q50": 23,
+        "q100": 22,
+        "q500": 20
+      }
+    }
+  ]
+}
