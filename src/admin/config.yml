@@ -90,7 +90,6 @@ collections:
         file: "src/_data/lawnSigns.json"
         fields:
           - { label: "Note under the table", name: "note", widget: "text" }
-          - { label: "Where the prices come from (internal note, not shown)", name: "source", widget: "string", required: false }
           - label: "Sizes"
             name: "sizes"
             widget: "list"
