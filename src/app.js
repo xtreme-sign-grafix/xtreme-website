@@ -38,7 +38,7 @@ document.querySelectorAll('.flow').forEach(fl=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const li=[...fl.children];let k=0,started=false;
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();
-    setTimeout(()=>setInterval(()=>{li.forEach((x,n)=>x.classList.toggle('on',n===k));k=(k+1)%li.length},1400),2000)}},{threshold:.4}).observe(fl);
+    setTimeout(()=>{fl.classList.add('ready');setInterval(()=>{li.forEach((x,n)=>x.classList.toggle('on',n===k));k=(k+1)%li.length},1400)},2000)}},{threshold:.4}).observe(fl);
 });
 
 // count-up numbers (10,000 / 91% / $3.30 / 53′) when they scroll into view

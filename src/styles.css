@@ -245,6 +245,8 @@ blockquote cite{display:block;margin-top:8px;font-size:13px;font-style:normal;co
 .fi::after{content:"0" counter(f);position:absolute;top:-4px;right:-4px;background:var(--ink);color:#fff;font-weight:900;font-stretch:125%;font-size:13px;padding:4px 7px;border-radius:12px}
 .flow.in .fi{transform:none;opacity:1}
 .flow.in li:nth-child(2) .fi{transition-delay:.45s}.flow.in li:nth-child(3) .fi{transition-delay:.9s}.flow.in li:nth-child(4) .fi{transition-delay:1.35s}
+/* after the icons have popped in, the highlight moves without the entrance delays */
+.flow.ready .fi{transition-delay:0s!important}
 .flow li.on .fi{background:var(--hi);border-color:var(--hi);color:var(--hi-ink);transform:scale(1.08)}
 .flow b{font-size:19px;font-weight:900;font-stretch:115%;text-transform:uppercase}
 .flow small{font-size:15px;color:var(--muted-dark)}
