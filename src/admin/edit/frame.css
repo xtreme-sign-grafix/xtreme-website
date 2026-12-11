@@ -46,3 +46,9 @@
 /* Header & footer mode: the page itself is dimmed */
 .xt-shared-mode main{opacity:.4}
 .xt-shared-mode [data-xshared]{outline:1px dashed rgba(35,189,246,.35);outline-offset:-1px}
+/* a block being pointed at comes to the front, so the block below cannot cover its tools */
+.xt-editing [data-xshared]:hover{z-index:60}
+.xt-editing header[data-xb]:hover{z-index:61}
+.xt-blockbar.xt-row{flex-direction:row;top:50%;transform:translateY(-50%)}
+.xt-blockbar.xt-row button span{left:50%;top:42px;transform:translateX(-50%)}
+header[data-xb] > .xt-blockbar.xt-row,.topbar > .xt-blockbar.xt-row{left:auto;right:8px}

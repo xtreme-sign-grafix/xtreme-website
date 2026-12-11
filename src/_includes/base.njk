@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 {%- set here = page.fileSlug %}
 {%- macro nav(slug, label) %}<a href="{{ slug }}.html"{% if here == slug %} aria-current="page"{% endif %}>{{ label }}</a>{% endmacro %}
 
@@ -62,10 +63,10 @@
         <a href="#top" class="brand"><img src="logo.png" alt="{{ site.name }}" class="logo logo-foot" width="371" height="103" loading="lazy"></a>
         <p class="blurb">Serving {{ site.city }}, Manitoba and area with high-quality digital printing, design and installation.</p>
       </div>
-      <div><h5>Services</h5><ul><li><a href="vehicles.html">Vehicle graphics</a></li><li><a href="exteriors.html">Building exteriors</a></li><li><a href="interiors.html">Interiors</a></li><li><a href="printing.html">Printed products</a></li><li><a href="installation.html">Installation</a></li></ul></div>
-      <div><h5>Specialty</h5><ul><li><a href="lawn-signs.html">Lawn signs</a></li><li><a href="goalie-mask-wraps.html">Goalie masks &amp; helmets</a></li><li><a href="flatbed-printing.html">Flatbed printing</a></li><li><a href="paint-protection-film.html">PPF &amp; ceramic</a></li><li><a href="tractor-trailer-stripes.html">Tractor trailer stripes</a></li><li><a href="company-decals.html">Company decals</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="about.html">About us</a></li><li><a href="index.html#why">Why Xtreme</a></li><li><a href="index.html#services">All services</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
-      <div><h5>Visit us</h5><address class="foot-nap"><a href="https://www.google.com/maps/search/?api=1&amp;query=Xtreme+Sign+%26+Grafix+1644+Church+Ave+Winnipeg" target="_blank" rel="noopener">{{ site.street }}<br>{{ site.city }}, {{ site.province }} {{ site.postal }}</a><a href="{{ site.phone | tel }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><span>{{ site.hoursShort }}</span><span class="foot-social"><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></span></address></div>
+      <div><h2>Services</h2><ul><li><a href="vehicles.html">Vehicle graphics</a></li><li><a href="exteriors.html">Building exteriors</a></li><li><a href="interiors.html">Interiors</a></li><li><a href="printing.html">Printed products</a></li><li><a href="installation.html">Installation</a></li></ul></div>
+      <div><h2>Specialty</h2><ul><li><a href="lawn-signs.html">Lawn signs</a></li><li><a href="goalie-mask-wraps.html">Goalie masks &amp; helmets</a></li><li><a href="flatbed-printing.html">Flatbed printing</a></li><li><a href="paint-protection-film.html">PPF &amp; ceramic</a></li><li><a href="tractor-trailer-stripes.html">Tractor trailer stripes</a></li><li><a href="company-decals.html">Company decals</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About us</a></li><li><a href="index.html#why">Why Xtreme</a></li><li><a href="index.html#services">All services</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h2>Visit us</h2><address class="foot-nap"><a href="https://www.google.com/maps/search/?api=1&amp;query=Xtreme+Sign+%26+Grafix+1644+Church+Ave+Winnipeg" target="_blank" rel="noopener">{{ site.street }}<br>{{ site.city }}, {{ site.province }} {{ site.postal }}</a><a href="{{ site.phone | tel }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><span>{{ site.hoursShort }}</span><span class="foot-social"><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></span></address></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> {{ site.name }}. {{ site.streetShort }}, {{ site.city }}, {{ site.province }}.</span><span>3M Preferred Graphics Installer · <a href="privacy.html">Privacy &amp; cookies</a>{% if site.analyticsId %} · <a href="#cookies" class="cookie-open">Cookie settings</a>{% endif %}</span></div>
   </div>
@@ -83,5 +84,6 @@
 </div>
 {% endif %}{% block bodyend %}{% endblock %}
 <script src="app.js"></script>
+{% if site.cfAnalyticsToken %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cfAnalyticsToken }}"}'></script>{% endif %}
 </body>
 </html>

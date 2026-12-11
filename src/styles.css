@@ -151,7 +151,7 @@ section{padding:clamp(48px,6vw,84px) 0}
 .light{background:var(--paper);color:var(--ink)}
 .light .eyebrow,.d-sec.alt .eyebrow,.d-sec.light .eyebrow{color:var(--brand-indigo)}
 .sl-arrow:hover{color:var(--hi-ink)}
-.light .sec-head p{color:var(--muted-dark)}
+.light .sec-head p,.d-sec.alt .sec-head p{color:var(--muted-dark)}
 
 /* services */
 /* five services in one row so the whole block fits on one screen */
@@ -219,7 +219,7 @@ section.spec .sec-head{align-items:end}
 .why-list{display:grid;gap:2px;background:var(--line);border:1px solid var(--line)}
 .why-item{background:var(--ink-2);padding:26px 26px;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
 .why-item svg{width:40px;height:40px;color:var(--hi)}
-.why-item h4{font-size:18px;font-stretch:115%;font-weight:800;text-transform:uppercase;margin-bottom:4px}
+.why-item h3,.why-item h4{font-size:18px;font-stretch:115%;font-weight:800;text-transform:uppercase;margin-bottom:4px}
 .why-item p{margin:0;font-size:15px;color:var(--muted)}
 blockquote{border-left:4px solid var(--hi);padding:8px 0 8px 20px;margin-top:28px;font-size:19px;font-weight:600}
 blockquote cite{display:block;margin-top:8px;font-size:13px;font-style:normal;color:var(--muted);font-weight:500}
@@ -443,7 +443,7 @@ form.qf .btn[disabled]{opacity:.6;cursor:wait}
 /* footer */
 footer{padding:48px 0 28px;background:transparent}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:32px}
-.foot h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.foot h2,.foot h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .foot ul{list-style:none;display:grid;gap:8px}
 .foot a{text-decoration:none;color:#dcdce0;font-size:15px}
 .foot a:hover{color:var(--hi)}
@@ -674,7 +674,7 @@ table.price tr.pop th:first-child{background:#eef5ff}
 .badges{display:flex;flex-wrap:wrap;gap:20px}
 .badges figure{margin:0;background:#fff;border:1px solid var(--paper-2);padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:220px}
 .badges img{height:90px;width:auto;object-fit:contain}
-.badges figcaption{font-weight:700;font-size:14px;text-align:center}
+.badges figcaption{font-weight:700;font-size:14px;text-align:center;color:var(--ink)}
 @media(max-width:760px){.team{grid-template-columns:1fr 1fr}.values{grid-template-columns:1fr}}
 
 /* ---------- scroll animations (subtle, all switched off for reduced motion) ---------- */
@@ -738,7 +738,7 @@ table.price tr.pop th:first-child{background:#eef5ff}
 .card{background:#fff;border:1px solid var(--paper-2);padding:0 0 18px;color:var(--ink)}
 .card .ci{aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--paper-2);display:grid;place-items:center;overflow:hidden}
 .card .ci img{width:100%;height:100%;object-fit:contain;padding:8px}
-.card h4{font-size:16px;font-weight:800;font-stretch:112%;text-transform:uppercase;margin:14px 16px 4px}
+.card h3,.card h4{font-size:16px;font-weight:800;font-stretch:112%;text-transform:uppercase;margin:14px 16px 4px}
 .card p{font-size:14px;color:var(--muted-dark);margin:0 16px}
 .sub-h{font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:36px}
 @media(max-width:640px){.cards3{grid-template-columns:1fr 1fr}}
@@ -936,3 +936,8 @@ html:not(.xt-editing) .xt-hid{display:none!important}
 .ba-b{left:14px}.ba-a{right:14px;background:var(--hi);color:var(--hi-ink)}
 .client-row img{display:block;max-height:46px;max-width:160px;width:auto;object-fit:contain}
 img.xt-icon{display:block;object-fit:contain}
+/* keyboard users: a visible ring on whatever has focus, and a "Skip to content" link first */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--hi);color:var(--hi-ink);padding:10px 16px;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}

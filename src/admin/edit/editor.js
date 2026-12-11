@@ -322,7 +322,8 @@ function decorate(b) {
   b.querySelector(":scope > .xt-hiddenbanner")?.remove();
   const bs = blockSet(b);
   const btn = (icon, label, on) => h("button", { type: "button", "aria-label": label, html: icon + `<span>${label}</span>`, onclick: on });
-  b.prepend(h("div", { class: "xt-ui xt-blockbar" },
+  // low blocks (top bar, menu bar, moving band) get the tools in a row so nothing hides them
+  b.prepend(h("div", { class: `xt-ui xt-blockbar${b.offsetHeight < 230 ? " xt-row" : ""}` },
     btn(ICON.gear, "Content", () => openPanel(b)),
     btn(ICON.look, "Block look: background, colours, spacing", () => openPanel(b, "look")),
     btn(bs.hidden ? ICON.eye : ICON.eyeOff, bs.hidden ? "Show block" : "Hide block", () => setBlock(b, { hidden: !bs.hidden })),
@@ -337,7 +338,7 @@ function setBlock(b, change) {
   if (Object.keys(bs).length) blocks[k] = bs; else delete blocks[k];
   // apply on the page right away
   [...b.classList].forEach((c) => { if (/^(pt|pb)-|^xb-|^xt-hid$/.test(c)) b.classList.remove(c); });
-  ["--xb-bg", "--xb-fg", "--xb-ac"].forEach((v) => b.style.removeProperty(v));
+  ["--xb-bg", "--xb-fg", "--xb-ac", "--xb-ln"].forEach((v) => b.style.removeProperty(v));
   if (!b.classList.contains("xb-split")) b.style.background = "";
   const look = blockLook(bs, data.design);
   look.cls.split(" ").filter(Boolean).forEach((c) => b.classList.add(c));

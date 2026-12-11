@@ -54,6 +54,7 @@ collections:
           - { label: "Instagram link", name: "instagram", widget: "string" }
           - { label: "Facebook link", name: "facebook", widget: "string" }
           - { label: "Quote form key (Web3Forms)", name: "quoteFormKey", widget: "string", required: false, hint: "Access key from web3forms.com (sent to info@xtremesign.ca). With a key, the Request a quote form emails us directly. Empty: the form opens the visitor's email app instead." }
+          - { label: "Visitor statistics without cookies: Cloudflare token", name: "cfAnalyticsToken", widget: "string", required: false, hint: "From dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> the token in the snippet (token: ...). Counts visits, pages, where visitors come from, countries and devices. No cookies, so no notice is needed. Works together with Google Analytics or on its own." }
           - { label: "Visitor statistics: Google Analytics ID", name: "analyticsId", widget: "string", required: false, hint: "Starts with G- (analytics.google.com -> Admin -> Data streams -> the website). With an ID, visitors see a cookie notice and statistics start for those who accept. Empty: no statistics, no notice." }
           - { label: "Hide the site from Google", name: "hideFromGoogle", widget: "boolean", hint: "Keep ON while the site is a preview. Turn OFF on launch day so Google can list it." }
 

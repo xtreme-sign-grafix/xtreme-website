@@ -22,10 +22,15 @@ permalink: privacy.html
     <h2>When you ask for a quote</h2>
     <p>The quote form sends us what you type (name, email, phone, the details of the job and any notes) so we can answer you. It is delivered to {{ site.email }} through Web3Forms, an email delivery service. We use it only to reply and to do the work you ask for, and we never sell or share it for advertising.</p>
 
+{% if site.analyticsId %}
     <h2>Statistics cookies (only if you accept)</h2>
     <p>If you click <b>Accept</b> on the cookie notice, the site uses Google Analytics to count visits: which pages are opened, how you found us (for example a Google search or Facebook), roughly where visitors are (city or region), and the kind of device and browser. It shows us what helps people and what doesn't. Google stores these statistics for us for up to 14 months. Your IP address is not stored by Google Analytics.</p>
     <p>If you click <b>No thanks</b>, no statistics cookies are set and nothing is sent to Google Analytics. You can change your mind at any time with <b>Cookie settings</b> at the bottom of every page.</p>
 
+{% endif %}{% if site.cfAnalyticsToken %}
+    <h2>Visit counts without cookies</h2>
+    <p>We count visits with Cloudflare Web Analytics. It sets no cookies and does not follow you to other sites. It records only which page was opened, the page you came from, your country and the kind of device and browser.</p>
+{% endif %}
     <h2>Other things the site needs</h2>
     <p>The site remembers your cookie choice in your browser (not a cookie, and it never leaves your device). Fonts come from Google Fonts. Links to Google Maps, Instagram and Facebook open those sites, which have their own privacy rules.</p>
 
