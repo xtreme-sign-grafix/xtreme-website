@@ -16,3 +16,7 @@
 # Section renamed Dec 2026 (boss): RV stripes -> Tractor trailer stripes
 /rv-stripes.html            /tractor-trailer-stripes  301
 /rv-stripes                 /tractor-trailer-stripes  301
+
+# the site editor moved from /admin/edit/ to /admin/ (December 2026)
+/admin/edit/   /admin/   301
+/admin/edit    /admin/   301

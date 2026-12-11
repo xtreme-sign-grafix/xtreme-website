@@ -1,0 +1,9 @@
+{#- Home page service cards. Data: src/_data/services.json (visual editor: Everything we do -> Content). -#}
+<ul class="svc-grid" data-src="services">
+  {%- for s in services.items %}{% if not s.hidden or editing %}
+  <li{% if s.hidden %} class="xt-hid"{% endif %}><a class="svc-card" href="{{ s.link }}" data-card="{{ loop.index0 }}">
+    <span class="svc-ph"><img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy"></span>
+    <span class="svc-tx"><b>{{ s.title }}</b><small>{{ s.text }}</small><span class="svc-go">See more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a></li>
+  {%- endif %}{% endfor %}
+</ul>

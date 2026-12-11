@@ -4,19 +4,22 @@ Website of Xtreme Sign & Grafix, Winnipeg. Pages are built with [Eleventy](https
 
 ## Editing the site online
 
-1. Open `https://<site address>/admin/` and log in with your email and password (login by [DecapBridge](https://decapbridge.com); new people are invited there under **Manage collaborators**).
-2. Change what you need and click **Publish → Publish now**.
-3. The change is saved to this GitHub repository (github.com/xtreme-sign-grafix/xtreme-website) and the web host rebuilds the site in about a minute.
+Open `https://<site address>/admin/` and log in with your email and password (login by [DecapBridge](https://decapbridge.com); new people are invited there under **Manage collaborators**). The admin has three tabs:
 
-**Visual editor (new, home page top block so far):** open `https://<site address>/admin/edit/` (same login). The page opens with tools on it: click a text to retype it and pick a size, colour or accent; hover a block for **Content** (all texts, buttons and photos in one window), **Spacing** and **Hide**; then **Publish**. Sizes, colours and spacings come from `src/_data/design.json`, each with a note on when to use it. On this computer it works at http://localhost:8080/admin/edit/ and saves into the files.
+- **Pages**: the real pages with tools on them. Pick a page at the top. Click any text to retype it and choose a size (S/M/L/XL), a colour from the brand palette, accent or outline words, or a link. Hover a block for **Content** (all its texts, buttons, photos, slider and cards in one window), **Spacing**, **Hide** and **Move up/down**.
+- **Photos**: the photo library: every photo with its customer, kind of work and description, grouped in albums. Page sliders show albums, so a change here shows everywhere the photo is used.
+- **Settings**: phone, address, hours, prices, About, service cards (the classic admin, at `/admin/settings/`).
 
-Admin sections:
+Click **Publish** when done. The change is saved to this GitHub repository (github.com/xtreme-sign-grafix/xtreme-website) as one commit and the web host rebuilds the site in about 2 minutes. On this computer (START WEBSITE + ADMIN.cmd) the same admin is at http://localhost:8080/admin/ and saves into the files.
+
+Where things are stored: page changes in `src/_data/pageEdits.json` (laid over the page templates at build by `lib/page-edits.js`), photos and albums in `src/_data/photos.json`, sizes/colours/spacings with their hints in `src/_data/design.json`.
+
+Settings sections:
 
 - **Contact & business info**: phone, email, address, hours, social links (updates every page and Google's business markup), and the **Hide the site from Google** switch.
 - **About page & team**: top photo, founding year, team members (name, job, one line, photo; hide or reorder people).
 - **Lawn sign prices**: both price tables; the "From $x / sign" badges follow the cheapest price.
-- **Home page work**: the "Built in Winnipeg" photo grid.
-- **Photo sliders**: the rotating photos at the top of each page.
+- **Home page services**: the service cards under "Everything we do" (also editable in Pages -> that block -> Content).
 
 Big phone photos are shrunk automatically when the site is built (`eleventy.config.js`).
 

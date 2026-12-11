@@ -1,8 +1,14 @@
-{#- Photo slider. Before including, set: slides (list of {image, alt, kind, title, hidden}), label, extraClass -#}
-<div class="slider{% if extraClass %} {{ extraClass }}{% endif %}" aria-roledescription="carousel" aria-label="{{ label or 'Project photos' }}">
+{#- Photo slider. Before including, set: album (name in src/_data/photos.json -> albums), label, extraClass.
+    Photos and their captions live in the photo library (photos.json -> items), so one change shows everywhere. -#}
+{#- The site editor can point a slider at another album: pageEdits.json -> pages.<page>.sliders.<album> -#}
+{%- set pk = "home" if (not page.fileSlug or page.fileSlug == "index") else page.fileSlug -%}
+{%- set pe = pageEdits.pages[pk] if (pageEdits and pageEdits.pages) else none -%}
+{%- set shows = pe.sliders[album] if (pe and pe.sliders and pe.sliders[album]) else album -%}
+{%- set alb = photos.albums[shows] or { ids: [] } -%}
+<div class="slider{% if extraClass %} {{ extraClass }}{% endif %}" aria-roledescription="carousel" aria-label="{{ label or 'Project photos' }}" data-album="{{ album }}" data-shows="{{ shows }}">
   <div class="slides">
-    {%- for s in slides %}{% if not s.hidden or editing %}
-    <a class="slide show{% if s.hidden %} xt-field-hidden{% endif %}" href="{{ s.image }}" data-slide="{{ loop.index0 }}"><img src="{{ s.image }}" alt="{{ s.alt }}"{% if not loop.first %} loading="lazy"{% endif %}><span class="cap"><small>{{ s.kind }}</small>{{ s.title }}</span></a>
+    {%- for id in alb.ids %}{% set s = photos.items[id] %}{% set hid = (id in (alb.hidden or [])) %}{% if s and (not hid or editing) %}
+    <a class="slide show{% if hid %} xt-hid{% endif %}" href="{{ s.image }}" data-slide="{{ loop.index0 }}"><img src="{{ s.image }}" alt="{{ s.alt }}"{% if not loop.first %} loading="lazy"{% endif %}><span class="cap"><small>{{ s.kind }}</small>{{ s.title }}</span></a>
     {%- endif %}{% endfor %}
   </div>
   <button class="sl-arrow sl-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>

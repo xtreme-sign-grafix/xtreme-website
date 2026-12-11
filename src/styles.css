@@ -892,3 +892,6 @@ table.zones td:first-child{font-weight:700;white-space:nowrap}
 .c-navy{color:var(--brand-navy)!important}.c-ink{color:var(--ink)!important}
 .pt-0{padding-top:0!important}.pt-s{padding-top:24px!important}.pt-m{padding-top:clamp(40px,5vw,64px)!important}.pt-l{padding-top:clamp(64px,8vw,96px)!important}.pt-xl{padding-top:clamp(88px,11vw,140px)!important}
 .pb-0{padding-bottom:0!important}.pb-s{padding-bottom:24px!important}.pb-m{padding-bottom:clamp(40px,5vw,64px)!important}.pb-l{padding-bottom:clamp(64px,8vw,96px)!important}.pb-xl{padding-bottom:clamp(88px,11vw,140px)!important}
+
+/* Hidden in the site editor: gone for visitors, shown dimmed while editing (admin/edit/frame.css). */
+html:not(.xt-editing) .xt-hid{display:none!important}

@@ -4,15 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Xtreme Sign &amp; Grafix — Admin</title>
-<!-- Photo paths in the data files are relative to the site root ("images/..."), so the admin resolves them from "/" to show thumbnails -->
-<base href="/">
-<link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+<title>Site editor · Xtreme Sign &amp; Grafix</title>
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/admin/edit/editor.css">
+<script>
+  // Links in DecapBridge emails (invitation, password reset) open the admin with a token in the address.
+  // Those screens belong to Site settings, so pass the token on to it.
+  if (/(invite|recovery|confirmation|email_change)_token=|access_token=|error=/.test(location.hash)) location.replace("/admin/settings/" + location.hash);
+</script>
 </head>
 <body>
-<!-- Decap CMS: edits the files in src/_data and uploads photos to src/images/uploads.
-     Runs only on this computer (npm start); it is never copied to the public site. -->
-<script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+<!-- Site editor: the real pages with editing tools on top (Pages), the photo library (Photos) and
+     a link to Site settings (contacts, prices…). Saves through the DecapBridge login as one commit on GitHub,
+     or into the files on this computer when opened on localhost (START WEBSITE + ADMIN.cmd). -->
+<header class="topbar">
+  <div class="tb-left">
+    <img src="/favicon.png" alt="" width="26" height="26">
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab on" data-view="pages">Pages</button>
+      <button type="button" class="tab" data-view="photos">Photos</button>
+      <a class="tab" href="/admin/settings/" title="Phone, address, hours, prices, About, reviews, service cards, team">Settings</a>
+    </nav>
+    <label class="page-pick" id="page-pick"><span>Page</span><select id="page"></select></label>
+  </div>
+  <div class="tb-right">
+    <span id="status" class="status"></span>
+    <button id="publish" class="tb-btn tb-primary" disabled>Publish</button>
+    <a class="tb-btn" id="view-site" href="/" target="_blank" rel="noopener">View site</a>
+    <span id="who" class="who"></span>
+  </div>
+</header>
+<main class="stage">
+  <section id="v-pages" class="view">
+    <iframe id="frame" title="Page preview"></iframe>
+  </section>
+  <section id="v-photos" class="view lib" hidden></section>
+  <div id="loading" class="loading">Loading…</div>
+</main>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-box">
+    <img src="/logo.png" alt="Xtreme Sign &amp; Grafix" width="220">
+    <h1>Sign in</h1>
+    <p>Your email and password for the website admin.</p>
+    <label><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+    <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="tb-btn tb-primary" type="submit">Sign in</button>
+    <p class="login-err" id="login-err" hidden></p>
+    <p class="login-alt"><a href="/admin/settings/">Forgot the password or got an invitation? Open Site settings.</a></p>
+  </form>
+</div>
+
+<dialog id="dlg" class="dlg"></dialog>
+<dialog id="dlg2" class="dlg dlg-picker"></dialog>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/admin/edit/nunjucks.min.js"></script>
+<script type="module" src="/admin/edit/editor.js"></script>
 </body>
 </html>

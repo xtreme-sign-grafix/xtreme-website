@@ -20,14 +20,14 @@ permalink: about.html
 <section class="page-hero">
   <div class="wrap ph-grid"><div class="ph-copy">
     <p class="crumbs"><a href="index.html">Home</a> / About</p>
-    <h1 class="display"><span class="eyebrow">About Xtreme Sign &amp; Grafix</span><span class="sr">: </span>A Winnipeg shop that does it all under one roof.</h1>
-    <p class="lede">{{ about.lede }}</p>
+    <h1 class="display"><span class="eyebrow">About Xtreme Sign &amp; Grafix</span><span class="sr">: </span><span class="h1-main">A Winnipeg shop that does it all under one roof.</span></h1>
+    <p class="lede" data-src="about">{{ about.lede }}</p>
     <div class="hero-ctas">
       <a href="index.html#contact" class="btn btn-hi">Get a quote</a>
       <a href="{{ site | maps }}" target="_blank" rel="noopener" class="btn btn-ghost">Find the shop</a>
     </div>
   </div>
-  <figure class="ph-img"><img src="{{ about.heroImage }}" alt="{{ about.heroAlt }}"><figcaption><small>{{ about.heroCaption }}</small>{{ site.street }}</figcaption></figure>
+  <figure class="ph-img" data-src="about"><img src="{{ about.heroImage }}" alt="{{ about.heroAlt }}"><figcaption><small>{{ about.heroCaption }}</small>{{ site.street }}</figcaption></figure>
   </div>
 </section>
 
@@ -36,7 +36,7 @@ permalink: about.html
     {#- the founding year is set in the admin panel (About page); left empty, the box is hidden #}
     <div class="statband{% if not about.founded %} statband-3{% endif %} reveal">
       {%- if about.founded %}
-      <div><b>{{ about.founded }}</b><span>Founded in Winnipeg</span></div>
+      <div data-src="about"><b>{{ about.founded }}</b><span>Founded in Winnipeg</span></div>
       {%- endif %}
       <div><b>10,000</b><span>sq ft production &amp; install bay</span></div>
       <div><b>53′</b><span>Tandem trailer fits inside, truck attached</span></div>

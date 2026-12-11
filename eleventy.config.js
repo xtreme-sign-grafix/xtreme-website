@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import { applyEdits } from "./lib/page-edits.js";
+
 // Eleventy builds the site from src/ into _site/.
 //   npm start      -> live preview at http://localhost:8080 + admin panel at http://localhost:8080/admin/
 //   npm run build  -> final files in _site/ (the web host, Cloudflare, runs the same build itself)
@@ -11,11 +14,12 @@ export default function (eleventyConfig) {
   // The admin panel (/admin/) is published with the site so it can be used online after login.
   // On this computer it saves straight into the files (local_backend in admin/config.yml).
   eleventyConfig.addPassthroughCopy("src/admin");
-  // Visual editor (/admin/edit/): it draws blocks in the browser with the same templates and the same
-  // template engine (Nunjucks) as the build, so what you see while editing is what gets published.
+  // Visual editor (/admin/): photo sliders and service cards are redrawn in the browser with the same
+  // templates and template engine (Nunjucks) as the build, so what you see while editing is what gets published.
   eleventyConfig.addPassthroughCopy({
-    "src/_includes/blocks": "admin/edit/tpl/blocks",
     "src/_includes/slider.njk": "admin/edit/tpl/slider.njk",
+    "src/_includes/svc-cards.njk": "admin/edit/tpl/svc-cards.njk",
+    "lib/page-edits.js": "admin/edit/page-edits.js",
     "node_modules/nunjucks/browser/nunjucks.min.js": "admin/edit/nunjucks.min.js",
   });
 
@@ -39,6 +43,19 @@ export default function (eleventyConfig) {
         if (out.length < buf.length) { fs.writeFileSync(file, out); console.log(`[photos] shrank ${file}: ${Math.round(buf.length / 1024)} KB -> ${Math.round(out.length / 1024)} KB`); }
       }
     }
+  });
+
+  // Runs before "clean-links" so the keys of edited pieces are the same in every kind of build.
+  // Changes made in the visual editor (src/_data/pageEdits.json) laid over every page. See lib/page-edits.js.
+  eleventyConfig.addTransform("visual-edits", function (out) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return out;
+    const read = (f) => JSON.parse(fs.readFileSync("src/_data/" + f, "utf8"));
+    const site = read("site.json"), lawn = read("lawnSigns.json");
+    const all = lawn.sizes.flatMap((x) => Object.values(x.single).map(Number)).filter((n) => n > 0);
+    const tokens = { phone: site.phone, tel: "tel:+1" + String(site.phone).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), email: site.email,
+      street: site.street, streetShort: site.streetShort, postal: site.postal, fax: site.fax, fromPrice: "$" + Math.min(...all).toFixed(2) };
+    const page = this.page.fileSlug === "" || this.page.fileSlug === "index" ? "home" : this.page.fileSlug;
+    return applyEdits(page, out, read("pageEdits.json"), read("photos.json"), tokens);
   });
 
   // Clean page addresses on the web host: Cloudflare serves vehicles.html at /vehicles and

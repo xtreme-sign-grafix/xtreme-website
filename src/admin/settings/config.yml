@@ -1,5 +1,5 @@
-# Admin panel (Decap CMS).
-# Online:  https://<site address>/admin/  -> log in with email + password (DecapBridge). Every save is
+# Site settings (Decap CMS), opened from the site editor at /admin/ (tab "Settings").
+# Online:  https://<site address>/admin/settings/  -> log in with email + password (DecapBridge). Every save is
 #          committed to GitHub (xtreme-sign-grafix/xtreme-website) and the host rebuilds the site in about a minute.
 #          Invite people in the DecapBridge dashboard, "Manage collaborators".
 # On this computer (START WEBSITE + ADMIN.cmd): local_backend saves straight into the files, no login.
@@ -118,28 +118,4 @@ collections:
               - { label: "One short line", name: "text", widget: "string" }
               - { label: "Opens this page", name: "link", widget: "string", hint: "e.g. vehicles.html#colour or lawn-signs.html" }
               - { label: "What's in the photo (for Google and screen readers)", name: "alt", widget: "string" }
-  - name: "sliders"
-    label: "Photo sliders"
-    description: "The rotating photos at the top of each page. Drag to reorder; the first photo shows first."
-    files:
-      - name: "sliders"
-        label: "Photo sliders"
-        file: "src/_data/sliders.json"
-        fields:
-          - label: "Home page (big slider)"
-            name: "home"
-            widget: "list"
-            summary: "{{fields.title}}"
-            fields: &photo
-              - { label: "Photo", name: "image", widget: "image", hint: "Upload a new photo, or pick one already uploaded. Landscape photos at least 1600 px wide look best." }
-              - { label: "Title", name: "title", widget: "string", hint: "Big text on the photo, e.g. 'Audi R8' or the client name." }
-              - { label: "Type of work", name: "kind", widget: "string", hint: "Small blue text above the title, e.g. 'Full wrap', 'Colour change'." }
-              - { label: "Description for Google and screen readers", name: "alt", widget: "string", hint: "Describe what's in the photo, e.g. 'White pickup truck with red company decals'." }
-          - { label: "Vehicles", name: "vehicles", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Exteriors", name: "exteriors", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Interiors", name: "interiors", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Printing", name: "printing", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Installation", name: "installation", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Goalie masks", name: "goalie-mask-wraps", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Company decals", name: "company-decals", widget: "list", summary: "{{fields.title}}", fields: *photo }
-          - { label: "Tractor trailer stripes", name: "tractor-trailer-stripes", widget: "list", summary: "{{fields.title}}", fields: *photo }
+              - { label: "Hide this card", name: "hidden", widget: "boolean", required: false, default: false }
