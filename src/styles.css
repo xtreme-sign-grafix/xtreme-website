@@ -955,13 +955,16 @@ main:focus{outline:none}
 /* Auto layout (Block look -> Spacing): the extra space above and below goes into the photo slider,
    and the text next to it spreads to the photo's height. Wide screens only; phones keep the normal stack. */
 @media(min-width:901px){
-  .xb-fill.pt-m{--gt:calc(clamp(40px,5vw,64px) - 24px)}.xb-fill.pt-l{--gt:calc(clamp(64px,8vw,96px) - 24px)}.xb-fill.pt-xl{--gt:calc(clamp(88px,11vw,140px) - 24px)}
-  .xb-fill.pb-m{--gb:calc(clamp(40px,5vw,64px) - 24px)}.xb-fill.pb-l{--gb:calc(clamp(64px,8vw,96px) - 24px)}.xb-fill.pb-xl{--gb:calc(clamp(88px,11vw,140px) - 24px)}
-  .xb-fill:is(.pt-m,.pt-l,.pt-xl){padding-top:24px!important}
-  .xb-fill:is(.pb-m,.pb-l,.pb-xl){padding-bottom:24px!important}
-  .xb-fill .slider{aspect-ratio:auto;height:auto;padding-bottom:calc(66.667% + var(--gt,0px) + var(--gb,0px))}
+  .xb-fill.pt-l{--gt:calc(clamp(64px,8vw,96px) - clamp(40px,5vw,64px))}.xb-fill.pt-xl{--gt:calc(clamp(88px,11vw,140px) - clamp(40px,5vw,64px))}
+  .xb-fill.pb-l{--gb:calc(clamp(64px,8vw,96px) - clamp(40px,5vw,64px))}.xb-fill.pb-xl{--gb:calc(clamp(88px,11vw,140px) - clamp(40px,5vw,64px))}
+  .xb-fill:is(.pt-l,.pt-xl){padding-top:clamp(40px,5vw,64px)!important}
+  /* the moving band right below overlaps the block: keep the photo clear of it */
+  .xb-fill:is(.pb-l,.pb-xl):has(+ .marquee-bridge){--band:32px}
+  .xb-fill:is(.pb-l,.pb-xl){padding-bottom:calc(clamp(40px,5vw,64px) + var(--band,0px))!important}
+  .xb-fill .slider{aspect-ratio:auto;height:auto;padding-bottom:calc(66.667% + var(--gt,0px) + var(--gb,0px) - var(--band,0px))}
   .xb-fill :has(> .slider){align-items:stretch}
-  .xb-fill :has(> .slider) > :not(.slider){display:flex;flex-direction:column;justify-content:space-between;row-gap:calc((var(--gt,0px) + var(--gb,0px)) / 3)}
+  /* the text stays together at the top, level with the photo; only the buttons go down to the photo's bottom */
+  .xb-fill :has(> .slider) > :not(.slider){display:flex;flex-direction:column}
   .xb-fill :has(> .slider) > :not(.slider) > :first-child{margin-top:0}
-  .xb-fill :has(> .slider) > :not(.slider) > :last-child{margin-bottom:0}
+  .xb-fill :has(> .slider) > :not(.slider) > :last-child{margin-top:auto;margin-bottom:0;padding-top:calc(var(--gt,0px) + var(--gb,0px) - var(--band,0px))}
 }
