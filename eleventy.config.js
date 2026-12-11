@@ -18,7 +18,6 @@ export default function (eleventyConfig) {
   // templates and template engine (Nunjucks) as the build, so what you see while editing is what gets published.
   eleventyConfig.addPassthroughCopy({
     "src/_includes/slider.njk": "admin/edit/tpl/slider.njk",
-    "src/_includes/svc-cards.njk": "admin/edit/tpl/svc-cards.njk",
     "lib/page-edits.js": "admin/edit/page-edits.js",
     "node_modules/nunjucks/browser/nunjucks.min.js": "admin/edit/nunjucks.min.js",
   });
@@ -47,7 +46,7 @@ export default function (eleventyConfig) {
 
   // Runs before "clean-links" so the keys of edited pieces are the same in every kind of build.
   // Changes made in the visual editor (src/_data/pageEdits.json) laid over every page. See lib/page-edits.js.
-  eleventyConfig.addTransform("visual-edits", function (out) {
+  eleventyConfig.addTransform("visual-edits", async function (out) {
     if (!(this.page.outputPath || "").endsWith(".html")) return out;
     const read = (f) => JSON.parse(fs.readFileSync("src/_data/" + f, "utf8"));
     const site = read("site.json"), lawn = read("lawnSigns.json");
@@ -55,7 +54,13 @@ export default function (eleventyConfig) {
     const tokens = { phone: site.phone, tel: "tel:+1" + String(site.phone).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), email: site.email,
       street: site.street, streetShort: site.streetShort, postal: site.postal, fax: site.fax, fromPrice: "$" + Math.min(...all).toFixed(2) };
     const page = this.page.fileSlug === "" || this.page.fileSlug === "index" ? "home" : this.page.fileSlug;
-    return applyEdits(page, out, read("pageEdits.json"), read("photos.json"), tokens);
+    // the page as the templates wrote it, before the editor's changes: the site editor starts from this copy
+    const path = await import("node:path");
+    const rawDir = path.join(path.dirname(this.page.outputPath), "admin", "raw");
+    fs.mkdirSync(rawDir, { recursive: true });
+    fs.writeFileSync(path.join(rawDir, page + ".html"), out);
+    fs.writeFileSync(path.join(rawDir, "tokens.json"), JSON.stringify(tokens));
+    return applyEdits(page, out, read("pageEdits.json"), read("photos.json"), tokens, read("design.json"));
   });
 
   // Clean page addresses on the web host: Cloudflare serves vehicles.html at /vehicles and

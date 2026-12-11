@@ -1,13 +1,14 @@
 /* Xtreme Sign & Grafix — site editor (/admin/).
-   Pages: the real page in a frame with tools on it. Every block (section) gets Content, Spacing, Hide and
-   Move up/down; every text can be clicked and retyped, with size, colour and accent from design.json;
-   buttons, photos, sliders and the service cards are edited in the block's Content window.
-   Photos: one library of all photos with customer, kind of work and description, grouped in albums.
-   A slider shows an album, so changing a photo or an album shows everywhere it is used.
-   Changes are stored in src/_data/pageEdits.json (laid over the pages by lib/page-edits.js at build),
-   photos.json and services.json. Saving: on localhost through decap-server (files on this computer);
-   online through the DecapBridge login as one commit on GitHub, which the host then publishes. */
-import { buttonHtml } from "./page-edits.js";
+   Pages: the real page with tools on it. Every block gets Content, Block look, Hide and Move up/down.
+   Every text can be clicked and retyped (size, colour, accent, link). Repeated things (steps, questions,
+   numbers, cards, tiles, reviews, client names, list items, photos in a grid, the moving band) are items:
+   add, duplicate, delete, hide, reorder, change link, icon or photo. Undo/redo with Ctrl+Z / Ctrl+Y.
+   Photos: one library of all photos (customer, kind of work, description, before photo) in albums.
+   The editor starts from a copy of each page as the templates wrote it (/admin/raw/<page>.html) and lays the
+   changes over it with the same code the build uses (page-edits.js), so the preview is what gets published.
+   Changes: src/_data/pageEdits.json and photos.json. Saving: on localhost through decap-server (files on this
+   computer); online through the DecapBridge login as one commit on GitHub, which the host then publishes. */
+import { applyEdits, buttonHtml, blockLook } from "./page-edits.js";
 
 // ---------- helpers ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -31,6 +32,7 @@ const toB64 = (str) => { const b = new TextEncoder().encode(str); let s = ""; fo
 const fromB64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 const hint = (o) => (o && o.en) || "";
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+const clip = (s, n = 60) => { s = norm(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 
 const PAGES = [
   ["home", "/", "Home"], ["vehicles", "vehicles", "Vehicle graphics"], ["company-decals", "company-decals", "Company decals"],
@@ -41,11 +43,12 @@ const PAGES = [
 ];
 const SETTINGS_LINKS = {
   site: ["Contact & business info", "/admin/settings/#/collections/settings/entries/site"],
-  services: ["Home page service cards", "/admin/settings/#/collections/services/entries/services"],
   about: ["About page", "/admin/settings/#/collections/about/entries/about"],
   lawnSigns: ["Lawn sign prices", "/admin/settings/#/collections/prices/entries/lawnSigns"],
 };
 const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "installation.html", "about.html"];
+const LIST_NAMES = [["flow", "Steps"], ["faq", "Questions"], ["statband", "Numbers"], ["checks", "Checklist"], ["client-row", "Clients"], ["svc-grid", "Service cards"], ["rv-grid", "Reviews"], ["icon-grid", "Tiles"], ["related-row", "Links"], ["pics", "Photos"], ["marquee-track", "Moving text"], ["why-list", "Reasons"], ["certs", "Badges"], ["jump", "Jump links"], ["ba", "Before / after"]];
+const listName = (container) => { const c = " " + (container.className || "") + " "; const m = LIST_NAMES.find(([k]) => c.includes(" " + k + " ")); return m ? m[1] : "Items"; };
 
 // ---------- backend: local files (decap-server) or DecapBridge -> GitHub ----------
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -127,31 +130,32 @@ async function writeFiles(files, message) {
 }
 
 // ---------- data ----------
-const FILES = { edits: "src/_data/pageEdits.json", photos: "src/_data/photos.json", services: "src/_data/services.json", design: "src/_data/design.json" };
-const SAVED = ["edits", "photos", "services"];
+const FILES = { edits: "src/_data/pageEdits.json", photos: "src/_data/photos.json", design: "src/_data/design.json" };
+const SAVED = ["edits", "photos"];
 const data = {}, loaded = {}, sha = {};
 const pendingImages = {}; // "images/uploads/x.jpg" -> data: URL, shown until published
 const changedKeys = () => SAVED.filter((k) => JSON.stringify(data[k]) !== loaded[k]);
-const changeCount = () => changedKeys().length + Object.keys(pendingImages).length;
+const changeCount = () => changedKeys().length + Object.keys(pendingImages).filter((p) => JSON.stringify(data).includes(p)).length;
 async function loadData() {
   for (const [k, p] of Object.entries(FILES)) {
     const f = await readFile(p);
-    data[k] = JSON.parse(f.text); loaded[k] = JSON.stringify(data[k]); sha[k] = f.sha;
+    data[k] = JSON.parse(f.text); sha[k] = f.sha;
   }
   data.edits.pages ||= {};
-  loaded.edits = JSON.stringify(data.edits);
+  for (const k of SAVED) loaded[k] = JSON.stringify(data[k]);
 }
 const imgSrc = (p) => pendingImages[p] || "/" + String(p).replace(/^\//, "");
 
 function updateStatus(msg) {
   const st = $("#status"), n = data.edits ? changeCount() : 0;
-  st.textContent = msg || (n ? `${n} file${n === 1 ? "" : "s"} with unpublished changes` : (data.edits ? "Everything published" : ""));
+  st.textContent = msg || (n ? "Unpublished changes" : (data.edits ? "Everything published" : ""));
   st.classList.toggle("dirty", !!n && !msg);
   $("#publish").disabled = !n;
+  $("#undo").disabled = hpos <= 0; $("#redo").disabled = hpos >= hist.length - 1;
 }
-const changed = () => updateStatus();
 
 async function publish() {
+  stopText(); flushHistory();
   $("#publish").disabled = true; updateStatus("Publishing…");
   try {
     const keys = changedKeys();
@@ -166,13 +170,34 @@ async function publish() {
     await writeFiles(files, "Update the site (site editor)");
     for (const k of keys) loaded[k] = JSON.stringify(data[k]);
     if (!LOCAL) for (const k of keys) sha[k] = (await gh(`/contents/${FILES[k]}?ref=${encodeURIComponent(cfg.branch)}`)).sha;
-    for (const p of Object.keys(pendingImages)) delete pendingImages[p];
     updateStatus();
     toast(LOCAL ? "Saved into the files on this computer. To put it online, run UPDATE PREVIEW ONLINE.cmd." : "Published. The site updates in about 2 minutes.");
   } catch (e) {
     if (e.login) return showLogin();
     updateStatus(); alert("Publishing failed: " + e.message);
   }
+}
+
+// ---------- undo / redo: snapshots of all changes ----------
+let hist = [], hpos = -1, histTimer = null;
+const snap = () => JSON.stringify({ e: data.edits, p: data.photos });
+function pushHistory() {
+  histTimer = null;
+  const s = snap();
+  if (hist[hpos] === s) return;
+  hist = hist.slice(0, hpos + 1); hist.push(s);
+  if (hist.length > 300) hist.shift();
+  hpos = hist.length - 1; updateStatus();
+}
+function flushHistory() { if (histTimer) { clearTimeout(histTimer); pushHistory(); } }
+function undoRedo(dir) {
+  stopText(); flushHistory();
+  const to = hpos + dir; if (to < 0 || to >= hist.length) return;
+  hpos = to; const s = JSON.parse(hist[hpos]);
+  data.edits = s.e; data.photos = s.p;
+  updateStatus(); toast(dir < 0 ? "Undone" : "Redone", 1200);
+  if (!$("#v-photos").hidden) drawLibrary();
+  render();
 }
 
 // ---------- tokens: values from Site settings kept as {phone} etc. in saved texts ----------
@@ -183,73 +208,103 @@ const detokenize = (s) => tokenList().reduce((acc, [k, v]) => acc.split(`{${k}}`
 
 // ---------- the page in the frame ----------
 const frame = $("#frame");
-let doc, win, env, page, PE;
-function pe() { return (data.edits.pages[page] ||= {}); }       // this page's saved changes (created on first change)
+let doc, win, env, page = "home";
+const raw = {};
+function pe() { return (data.edits.pages[page] ||= {}); }
 function part(name) { const p = pe(); return (p[name] ||= {}); }
 function cleanup() { // drop empty entries so "no change" really means no change
   const p = data.edits.pages[page]; if (!p) return;
-  for (const k of ["texts", "buttons", "images", "blocks", "sliders"]) if (p[k] && !Object.keys(p[k]).length) delete p[k];
+  for (const k of ["texts", "buttons", "images", "blocks", "sliders", "lists"]) if (p[k] && !Object.keys(p[k]).length) delete p[k];
   if (p.order && !p.order.length) delete p.order;
   if (!Object.keys(p).length) delete data.edits.pages[page];
 }
-const touch = () => { cleanup(); changed(); };
-
+function touch() { cleanup(); updateStatus(); clearTimeout(histTimer); histTimer = setTimeout(pushHistory, 500); }
 function pageUrl(key) { const p = PAGES.find((x) => x[0] === key); if (!p || p[1] === "/") return "/"; return "/" + p[1] + (LOCAL ? ".html" : ""); }
+
+async function render() {
+  const y = win ? win.scrollY : 0;
+  if (!raw[page]) {
+    const r = await fetch(`/admin/raw/${page}.html?v=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) { $("#loading").hidden = false; $("#loading").textContent = "This page could not be loaded."; return; }
+    raw[page] = await r.text();
+  }
+  let html = applyEdits(page, raw[page], data.edits, data.photos, tokens, data.design);
+  html = html.replace(/<head>/i, `<head><base href="${location.origin}/"><link rel="stylesheet" href="/admin/edit/frame.css">`).replace(/<html([^>]*)>/i, '<html$1 class="xt-editing">');
+  frame.onload = () => { setupFrame(); if (y) win.scrollTo(0, y); };
+  frame.srcdoc = html;
+}
 function setupFrame() {
   doc = frame.contentDocument; win = frame.contentWindow;
   const main = doc && doc.querySelector("main[data-xpage]");
-  if (!main) { $("#loading").hidden = true; return; }
-  page = main.dataset.xpage;
-  try { tokens = JSON.parse(main.dataset.xtokens || "{}"); } catch { tokens = {}; }
-  $("#page").value = page;
-  $("#view-site").href = pageUrl(page);
-  doc.head.append(h("link", { rel: "stylesheet", href: "/admin/edit/frame.css" }));
-  doc.documentElement.classList.add("xt-editing");
+  if (!main) return;
+  $("#page").value = page; $("#view-site").href = pageUrl(page);
   doc.addEventListener("click", onFrameClick, true);
   doc.addEventListener("submit", (e) => e.preventDefault(), true);
+  doc.addEventListener("keydown", onKeys);
   doc.addEventListener("mousedown", (e) => { if (editing && !editing.el.contains(e.target) && !e.target.closest(".xt-textbar")) stopText(); });
+  doc.addEventListener("mouseover", onItemHover);
+  $$("a, img", doc).forEach((a) => a.setAttribute("draggable", "false"));
+  $$(".slider[data-album]", main).forEach(renderSlider);
   swapPending(doc);
-  $$("[data-xb]", main).forEach((b) => { if (b.parentElement === main) decorate(b); });
+  $$(":scope > [data-xb]", main).forEach(decorate);
   $$("[data-xe]", main).forEach((el) => el.classList.add("xt-editable"));
+  // show everything at once (on the site, these slide in when scrolled to)
+  $$(".ba, .car-zones, .spec-grid, .materials, .related-row, .icon-grid, .svc-grid", main).forEach((el) => el.classList.add("seen"));
+  $$(".reveal", main).forEach((el) => el.classList.add("in"));
+  if (win.xtBlend) win.xtBlend();
   $("#loading").hidden = true;
+  if (panelBlock) { const b = main.querySelector(`:scope > [data-xb="${panelBlock}"]`); if (b) openPanel(b, panelFocus); else closePanel(); }
 }
-function swapPending(root) { for (const img of $$("img", root)) { const p = img.getAttribute("src"); if (pendingImages[p]) img.src = pendingImages[p]; } }
+function swapPending(root) { for (const img of $$("img", root)) { const p = img.getAttribute("src"); if (pendingImages[p]) { img.dataset.xpath = p; img.src = pendingImages[p]; } } }
+const blockOf = (el) => el.closest("main > [data-xb]");
 
 function onFrameClick(e) {
   const t = e.target;
   if (t.closest(".xt-ui")) return;
   if (t.closest(".sl-arrow, .sl-dots button, .cmp-tabs button, .cmp-line")) return;
-  const a = t.closest("a, button[type=submit], summary");
+  if (t.closest("summary") && !t.closest("[data-xe]")) e.preventDefault();
+  const a = t.closest("a, button[type=submit]");
   if (a && !t.closest("[data-xe]")) { e.preventDefault(); e.stopPropagation(); }
-  if (t.closest("[data-xe]")) { const el = t.closest("[data-xe]"); if (!el.isContentEditable) { e.preventDefault(); e.stopPropagation(); startText(el); } return; }
-  const blk = t.closest("[data-xb]"); if (!blk) return;
-  if (t.closest("[data-xbtn]")) return openContent(blk, "buttons");
-  if (t.closest("[data-slide]")) return openContent(blk, "sliders");
-  if (t.closest("[data-card]")) return openContent(blk, "cards");
-  if (t.closest("img[data-xi]")) return openContent(blk, "photos", t.closest("img[data-xi]").dataset.xi);
+  const unit = t.closest("[data-xe]");
+  if (unit) { e.preventDefault(); e.stopPropagation(); if (!unit.isContentEditable) startText(unit); return; }
+  const blk = blockOf(t); if (!blk) return;
+  const target = t.closest("[data-xbtn], [data-slide], img, [data-xli]");
+  if (target) openPanel(blk, target);
 }
+function onKeys(e) {
+  const k = e.key.toLowerCase();
+  if (!(e.ctrlKey || e.metaKey)) return;
+  const field = e.target.closest && e.target.closest("input, textarea, select");
+  if (field) return; // inputs keep their own undo
+  if (k === "z" && !e.shiftKey) { e.preventDefault(); undoRedo(-1); }
+  else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); undoRedo(1); }
+  else if (k === "s") { e.preventDefault(); if (!$("#publish").disabled) publish(); }
+}
+document.addEventListener("keydown", onKeys);
 
 // ---------- block tool bar ----------
 const ICON = {
-  gear: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-  space: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4M3 12h4M17 12h4"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h13"/></svg>',
+  look: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',
   eye: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   eyeOff: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.9 17.9A10.8 10.8 0 0 1 12 19C5 19 1 12 1 12a19.8 19.8 0 0 1 5.1-5.9M9.9 4.2A9.6 9.6 0 0 1 12 4c7 0 11 7 11 7a19.6 19.6 0 0 1-2.2 3.2M1 1l22 22"/></svg>',
   up: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   down: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
 };
 function blockLabel(b) {
-  const head = b.querySelector("h1 .h1-main, h1, h2, h3, .eyebrow, p");
-  return head ? norm(head.textContent).slice(0, 48) : b.dataset.xb;
+  if (b.querySelector(".marquee")) return "Moving band";
+  const head = b.querySelector("h1 .h1-main, h1, h2, h3, .eyebrow, [data-xe]");
+  return head ? clip(head.textContent, 48) : (b.classList.contains("marquee-bridge") ? "Moving band" : b.dataset.xb);
 }
+const blockSet = (b) => (pe().blocks || {})[b.dataset.xb] || {};
 function decorate(b) {
   b.querySelector(":scope > .xt-blockbar")?.remove();
   b.querySelector(":scope > .xt-hiddenbanner")?.remove();
-  const k = b.dataset.xb, bs = (pe().blocks || {})[k] || {};
+  const bs = blockSet(b);
   const btn = (icon, label, on) => h("button", { type: "button", "aria-label": label, html: icon + `<span>${label}</span>`, onclick: on });
   b.prepend(h("div", { class: "xt-ui xt-blockbar" },
-    btn(ICON.gear, "Content", () => openContent(b)),
-    btn(ICON.space, "Spacing", (e) => openSpacing(b, e.currentTarget)),
+    btn(ICON.gear, "Content", () => openPanel(b)),
+    btn(ICON.look, "Block look: background, colours, spacing", () => openPanel(b, "look")),
     btn(bs.hidden ? ICON.eye : ICON.eyeOff, bs.hidden ? "Show block" : "Hide block", () => setBlock(b, { hidden: !bs.hidden })),
     btn(ICON.up, "Move block up", () => moveBlock(b, -1)),
     btn(ICON.down, "Move block down", () => moveBlock(b, 1))));
@@ -260,10 +315,15 @@ function setBlock(b, change) {
   const bs = { ...(blocks[k] || {}), ...change };
   for (const p of Object.keys(bs)) if (!bs[p]) delete bs[p];
   if (Object.keys(bs).length) blocks[k] = bs; else delete blocks[k];
-  [...b.classList].forEach((c) => { if (/^(pt|pb)-/.test(c)) b.classList.remove(c); });
-  if (bs.spaceTop) b.classList.add("pt-" + bs.spaceTop.toLowerCase());
-  if (bs.spaceBottom) b.classList.add("pb-" + bs.spaceBottom.toLowerCase());
-  b.classList.toggle("xt-hid", !!bs.hidden);
+  // apply on the page right away
+  [...b.classList].forEach((c) => { if (/^(pt|pb)-|^xb-|^xt-hid$/.test(c)) b.classList.remove(c); });
+  ["--xb-bg", "--xb-fg", "--xb-ac"].forEach((v) => b.style.removeProperty(v));
+  if (!b.classList.contains("xb-split")) b.style.background = "";
+  const look = blockLook(bs, data.design);
+  look.cls.split(" ").filter(Boolean).forEach((c) => b.classList.add(c));
+  look.style.split(";").filter(Boolean).forEach((d) => { const [p, v] = d.split(":"); b.style.setProperty(p, v); });
+  if (bs.bg !== "split") b.style.background = "";
+  if (win.xtBlend) win.xtBlend();
   decorate(b); touch();
 }
 function moveBlock(b, dir) {
@@ -272,10 +332,86 @@ function moveBlock(b, dir) {
   if (!sib || !sib.dataset.xb) return;
   if (dir < 0) main.insertBefore(b, sib); else main.insertBefore(sib, b);
   pe().order = $$(":scope > [data-xb]", main).map((x) => x.dataset.xb);
+  if (win.xtBlend) win.xtBlend();
   touch(); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
-// ---------- editing a text on the page ----------
+// ---------- items (repeated things) ----------
+const listItems = (item) => $$(`:scope > [data-xli="${item.dataset.xli}"]`, item.parentElement);
+function outerItem(el) { let it = null; for (let n = el; n && n.nodeType === 1 && n.tagName !== "MAIN"; n = n.parentElement) if (n.dataset.xli) it = n; return it; }
+function serializeItem(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".xt-ui").forEach((x) => x.remove());
+  for (const n of [c, ...c.querySelectorAll("*")]) {
+    if (n.tagName === "IMG" && n.dataset.xpath) n.setAttribute("src", n.dataset.xpath);
+    for (const a of [...n.attributes]) if (/^data-x|^contenteditable$|^spellcheck$|^draggable$/.test(a.name)) n.removeAttribute(a.name);
+    if (n.tagName === "DETAILS") n.removeAttribute("open");
+    ["xt-editable", "xt-active", "xt-target", "in", "seen"].forEach((k) => n.classList && n.classList.remove(k));
+    if (n.getAttribute && n.getAttribute("class") === "") n.removeAttribute("class");
+  }
+  return tokenize(c.outerHTML);
+}
+// everything inside a list is saved as the list's items (their full markup), so it all stays together
+function commitList(anyItem) {
+  const item = outerItem(anyItem) || anyItem;
+  const items = listItems(item);
+  const k = item.dataset.xli;
+  for (const it of items) for (const n of $$("[data-xe], img[data-xi], [data-xg], [data-xli]", it)) {
+    const p = pe();
+    if (n.dataset.xe && p.texts) delete p.texts[n.dataset.xe];
+    if (n.dataset.xi && p.images) delete p.images[n.dataset.xi];
+    if (n.dataset.xg && p.buttons) delete p.buttons[n.dataset.xg];
+    if (n.dataset.xli && n.dataset.xli !== k && p.lists) delete p.lists[n.dataset.xli];
+  }
+  part("lists")[k] = items.map(serializeItem);
+  syncCopies(item.parentElement);
+  touch();
+}
+function syncCopies(container) { // the moving band shows its words twice
+  if (!container.hasAttribute("data-xdup")) return;
+  $$(":scope > [data-xcopy]", container).forEach((n) => n.remove());
+  $$(":scope > [data-xli]", container).forEach((n) => { const c = n.cloneNode(true); c.setAttribute("data-xcopy", ""); c.removeAttribute("data-xli"); container.append(c); });
+}
+function itemOp(item, op) {
+  stopText();
+  const items = listItems(item), i = items.indexOf(item);
+  if (op === "up" && i > 0) item.parentElement.insertBefore(item, items[i - 1]);
+  else if (op === "down" && i < items.length - 1) item.parentElement.insertBefore(items[i + 1], item);
+  else if (op === "copy") { const c = item.cloneNode(true); c.classList.remove("xt-hid"); item.after(c); c.querySelectorAll("[data-xe]").forEach((el) => el.classList.add("xt-editable")); }
+  else if (op === "hide") item.classList.toggle("xt-hid");
+  else if (op === "delete") {
+    if (items.length < 2) return toast("This is the last one. Hide it instead, or hide the whole block.");
+    if (!confirm("Delete this item?")) return;
+    item.remove(); itemBar?.remove(); itemBar = null;
+    commitList(items.find((x) => x !== item)); refreshPanel(); return;
+  } else return;
+  commitList(item); refreshPanel();
+}
+// small bar on the item under the mouse
+let itemBar = null, barItem = null, barTimer;
+function onItemHover(e) {
+  if (editing) return;
+  if (e.target.closest(".xt-itembar")) { clearTimeout(barTimer); return; }
+  const it = e.target.closest("[data-xli]");
+  if (!it) { clearTimeout(barTimer); barTimer = setTimeout(() => { itemBar?.remove(); itemBar = null; barItem = null; }, 400); return; }
+  clearTimeout(barTimer);
+  if (it === barItem) return;
+  barItem = it; itemBar?.remove();
+  const sibs = listItems(it), next = sibs[sibs.indexOf(it) + 1] || sibs[sibs.indexOf(it) - 1];
+  const across = next && Math.abs(next.getBoundingClientRect().top - it.getBoundingClientRect().top) < 8;
+  const b = (txt, title, op) => { const x = h("button", { type: "button", title, onclick: (ev) => { ev.preventDefault(); ev.stopPropagation(); itemOp(it, op); } }, txt); return x; };
+  itemBar = h("div", { class: "xt-ui xt-itembar" },
+    h("span", {}, listName(it.parentElement)),
+    b(across ? "←" : "↑", "Move " + (across ? "left" : "up"), "up"), b(across ? "→" : "↓", "Move " + (across ? "right" : "down"), "down"),
+    b("⧉", "Duplicate (add one more like this)", "copy"), b(it.classList.contains("xt-hid") ? "Show" : "Hide", "Hide from visitors", "hide"), b("✕", "Delete", "delete"),
+    h("button", { type: "button", title: "Edit in the side panel", onclick: (ev) => { ev.stopPropagation(); openPanel(blockOf(it), it); } }, "Edit"));
+  doc.body.append(itemBar);
+  const r = it.getBoundingClientRect();
+  itemBar.style.top = Math.max(win.scrollY + 2, r.top + win.scrollY - itemBar.offsetHeight + 4) + "px";
+  itemBar.style.left = Math.max(4, Math.min(r.right + win.scrollX - itemBar.offsetWidth, doc.documentElement.clientWidth - itemBar.offsetWidth - 4)) + "px";
+}
+
+// ---------- texts ----------
 const KEEP = { A: ["href", "class", "target", "rel"], B: [], STRONG: [], I: [], EM: [], BR: [], SPAN: ["class"], SMALL: ["class"], SUP: [], SUB: [], CITE: [], MARK: [], Q: [], S: [], U: [], ABBR: ["title"], TIME: ["datetime"] };
 function sanitize(html) {
   const box = document.createElement("div"); box.innerHTML = html;
@@ -294,45 +430,32 @@ function sanitize(html) {
   walk(box);
   return box.innerHTML.replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 }
-let editing = null, tbar = null;
 function textField(key, create) {
   const texts = create ? part("texts") : (pe().texts || {});
   if (create && !texts[key]) texts[key] = {};
   return texts[key];
-}
-function saveText(el) {
-  const key = el.dataset.xe, f = textField(key, true);
-  if (f.orig == null) f.orig = tokenize(el.dataset.xorig ?? el.innerHTML);
-  f.html = tokenize(sanitize(el.innerHTML));
-  if (f.html === f.orig) delete f.html;
-  tidyText(key); touch();
 }
 function tidyText(key) {
   const t = pe().texts; if (!t || !t[key]) return;
   const f = t[key]; for (const p of ["size", "color", "custom", "hidden"]) if (!f[p]) delete f[p];
   if (Object.keys(f).every((p) => p === "orig")) delete t[key];
 }
-function startText(el) {
-  stopText();
-  if (el.dataset.xorig == null) el.dataset.xorig = el.innerHTML;
-  editing = { el, key: el.dataset.xe, kind: el.dataset.xk || "t" };
-  el.contentEditable = "true"; el.spellcheck = true; el.classList.add("xt-active"); el.focus();
-  el.addEventListener("input", onInput); el.addEventListener("keydown", onKey); el.addEventListener("paste", onPaste);
-  showTextBar();
+// a text changed on the page (its element already shows the new words)
+function saveText(el) {
+  if (outerItem(el)) return commitList(el);
+  const key = el.dataset.xe, f = textField(key, true);
+  if (f.orig == null) f.orig = tokenize(el.dataset.xorig ?? el.innerHTML);
+  f.html = tokenize(sanitize(el.innerHTML));
+  if (f.html === f.orig) delete f.html;
+  tidyText(key); touch();
 }
-function onInput() { if (editing) saveText(editing.el); }
-function onKey(e) { if ((e.key === "Enter" && !e.shiftKey) || e.key === "Escape") { e.preventDefault(); stopText(); } }
-function onPaste(e) { e.preventDefault(); doc.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ")); }
-function stopText() {
-  if (!editing) return;
-  const { el } = editing;
-  el.contentEditable = "false"; el.classList.remove("xt-active");
-  el.removeEventListener("input", onInput); el.removeEventListener("keydown", onKey); el.removeEventListener("paste", onPaste);
-  const f = textField(editing.key); if (f && f.html != null) el.innerHTML = detokenize(f.html);
-  editing = null; tbar?.remove(); tbar = null; tip.hide();
-}
-document.addEventListener("mousedown", (e) => { if (!e.target.closest("dialog")) stopText(); });
-
+const styleOf = (el) => ({
+  size: ((el.className.match(/(?:^|\s)fs-[ht]-(s|m|l|xl)(?:\s|$)/) || [])[1] || "").toUpperCase(),
+  color: el.style.color ? "custom" : ((el.className.match(/(?:^|\s)c-([a-z]+)(?:\s|$)/) || [])[1] || ""),
+  custom: el.style.color ? rgbHex(el.style.color) : "",
+  hidden: el.classList.contains("xt-hid"),
+});
+function rgbHex(c) { const m = c.match(/\d+/g); return m ? "#" + m.slice(0, 3).map((x) => (+x).toString(16).padStart(2, "0")).join("") : c; }
 function applyStyle(el, f, kind) {
   [...el.classList].forEach((c) => { if (/^(fs-|c-)/.test(c)) el.classList.remove(c); });
   if (f.size) el.classList.add(`fs-${kind}-${f.size.toLowerCase()}`);
@@ -341,94 +464,106 @@ function applyStyle(el, f, kind) {
   el.classList.toggle("xt-hid", !!f.hidden);
 }
 function setTextStyle(el, change) {
-  const key = el.dataset.xe, f = textField(key, true);
-  if (f.orig == null) f.orig = tokenize(el.dataset.xorig ?? el.innerHTML);
-  Object.assign(f, change);
-  applyStyle(el, f, el.dataset.xk || "t");
+  const kind = el.dataset.xk || "t";
+  const f = { ...styleOf(el), ...change };
+  applyStyle(el, f, kind);
+  if (outerItem(el)) return commitList(el);
+  const key = el.dataset.xe, saved = textField(key, true);
+  if (saved.orig == null) saved.orig = tokenize(el.dataset.xorig ?? el.innerHTML);
+  Object.assign(saved, { size: f.size, color: f.color, custom: f.custom, hidden: f.hidden });
   tidyText(key); touch();
 }
 function resetText(el) {
+  if (outerItem(el)) return toast("Texts inside items: use Undo (Ctrl+Z) to go back.");
   const t = pe().texts || {}, f = t[el.dataset.xe];
   if (f && f.orig != null) el.innerHTML = detokenize(f.orig);
   delete t[el.dataset.xe];
   applyStyle(el, {}, el.dataset.xk || "t"); touch();
 }
-function inEditing(r) { return editing && editing.el.contains(r.commonAncestorContainer); }
-function wrapSelection(cls) {
-  const sel = win.getSelection(); if (!sel.rangeCount || sel.isCollapsed) return toast("Select some words first.");
-  const r = sel.getRangeAt(0); if (!inEditing(r)) return;
-  const span = doc.createElement("span"); span.className = cls;
-  span.append(r.extractContents()); r.insertNode(span);
-  $$("span.hl, span.outline", span).forEach((s) => s.replaceWith(...s.childNodes));
-  onInput();
+
+// on-page typing
+let editing = null, tbar = null;
+function startText(el) {
+  stopText(); itemBar?.remove(); itemBar = null; barItem = null;
+  if (el.dataset.xorig == null) el.dataset.xorig = el.innerHTML;
+  editing = { el };
+  el.contentEditable = "true"; el.spellcheck = true; el.classList.add("xt-active"); el.focus();
+  el.addEventListener("input", onInput); el.addEventListener("keydown", onKey); el.addEventListener("paste", onPaste);
+  showTextBar();
 }
-function clearSelection() {
-  const sel = win.getSelection(); if (!sel.rangeCount || sel.isCollapsed) return toast("Select the words to clear first.");
-  const r = sel.getRangeAt(0); if (!inEditing(r)) return;
-  const anc = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
-  const span = anc.closest("span.hl, span.outline, b, strong, a");
-  if (span && editing.el.contains(span) && span !== editing.el) span.replaceWith(...span.childNodes);
-  else { const text = r.toString(); r.deleteContents(); r.insertNode(doc.createTextNode(text)); }
-  onInput();
+function onInput() { if (editing) saveText(editing.el); }
+function onKey(e) { if ((e.key === "Enter" && !e.shiftKey) || e.key === "Escape") { e.preventDefault(); stopText(); } }
+function onPaste(e) { e.preventDefault(); e.target.ownerDocument.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ")); }
+function stopText() {
+  if (!editing) return;
+  const { el } = editing;
+  el.contentEditable = "false"; el.classList.remove("xt-active");
+  el.removeEventListener("input", onInput); el.removeEventListener("keydown", onKey); el.removeEventListener("paste", onPaste);
+  editing = null; tbar?.remove(); tbar = null; tip.hide();
 }
-function linkSelection() {
-  const sel = win.getSelection(); if (!sel.rangeCount || sel.isCollapsed) return toast("Select the words to turn into a link first.");
-  const r = sel.getRangeAt(0); if (!inEditing(r)) return;
-  const url = prompt("Link to: a page (vehicles.html), a section (#contact), a phone (tel:2046545084) or a web address (https://…)", "#contact");
-  if (!url) return;
-  const a = doc.createElement("a"); a.href = url.trim(); if (/^https?:/i.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
-  a.append(r.extractContents()); r.insertNode(a); onInput();
-}
+document.addEventListener("mousedown", (e) => { if (!e.target.closest("dialog, #panel")) stopText(); });
 function showTextBar() {
   tbar?.remove();
-  const { el, kind, key } = editing, f = textField(key) || {};
-  const sizes = data.design.sizes[kind === "h" ? "heading" : "text"];
-  const mk = (label, title, on, active, cls = "") => {
-    const b = h("button", { type: "button", class: `xt-tb${active ? " on" : ""} ${cls}`, "aria-label": title, onmousedown: (e) => e.preventDefault(), onclick: on }, label);
-    tip.attach(b, title); return b;
-  };
-  const set = (change) => { setTextStyle(el, change); if (editing) showTextBar(); };
-  const sizeBtns = [mk("Auto", "The block's normal size", () => set({ size: "" }), !f.size)]
-    .concat(sizes.map((s) => mk(s.key, `${s.key} · ${s.px} px — ${hint(s)}`, () => set({ size: s.key }), f.size === s.key)));
-  const sw = (c) => { const b = mk("", hint(c), () => set({ color: c.key, custom: "" }), f.color === c.key, "xt-sw"); b.style.background = c.hex; return b; };
-  const other = mk(f.color === "custom" ? "●" : "Other…", "A colour that is not in the palette", () => customColor((hex) => set({ color: "custom", custom: hex })), f.color === "custom", "xt-other");
-  if (f.color === "custom") other.style.color = f.custom;
-  const fmt = [
-    mk(h("b", {}, "B"), "Bold (selected words)", () => { doc.execCommand("bold"); onInput(); }),
-    mk(h("span", { class: "xt-hl" }, "A"), "Accent colour (selected words)", () => wrapSelection("hl")),
-    mk(h("span", { class: "xt-ol" }, "A"), "Outline letters (selected words)", () => wrapSelection("outline")),
-    mk("🔗", "Make the selected words a link", linkSelection),
-    mk("⌫", "Remove styling or the link from the selected words", clearSelection),
-    mk(f.hidden ? "Show" : "Hide", f.hidden ? "Show this text again" : "Hide this text from visitors", () => { set({ hidden: !f.hidden }); }),
-    mk("↺", "Undo all changes to this text (back to the original)", () => { const e2 = el; stopText(); resetText(e2); }),
-  ];
-  tbar = h("div", { class: "xt-ui xt-textbar" },
-    h("div", { class: "xt-grp" }, h("small", {}, "Size"), ...sizeBtns),
-    h("div", { class: "xt-grp" }, h("small", {}, "Colour"), mk("Auto", "The block's normal colour", () => set({ color: "", custom: "" }), !f.color), ...data.design.colors.map(sw), other),
-    h("div", { class: "xt-grp" }, ...fmt));
+  const { el } = editing;
+  tbar = formatBar(el, { doc, win, root: el, sync: () => saveText(el), refresh: () => editing && showTextBar() });
+  tbar.classList.add("xt-ui", "xt-textbar");
   doc.body.append(tbar);
   const r = el.getBoundingClientRect();
   const top = r.top + win.scrollY - tbar.offsetHeight - 10;
   tbar.style.top = (top < win.scrollY + 4 ? r.bottom + win.scrollY + 10 : top) + "px";
   tbar.style.left = Math.max(8, Math.min(r.left + win.scrollX, doc.documentElement.clientWidth - tbar.offsetWidth - 8)) + "px";
 }
-
-// hint bubble for sizes, colours and spacings
+// size / colour / accent bar, used on the page and in the side panel
+function formatBar(el, ctx) {
+  const kind = el.dataset.xk || "t", f = styleOf(el);
+  const sizes = data.design.sizes[kind === "h" ? "heading" : "text"];
+  const D = ctx.doc;
+  const mk = (label, title, on, active, cls = "") => {
+    const b = D.createElement("button"); b.type = "button"; b.className = `xt-tb${active ? " on" : ""} ${cls}`; b.setAttribute("aria-label", title);
+    if (label.nodeType) b.append(label); else b.textContent = label;
+    b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", on);
+    tip.attach(b, title); return b;
+  };
+  const set = (change) => { setTextStyle(el, change); ctx.refresh(); };
+  const sel = () => { const s = ctx.win.getSelection(); if (!s.rangeCount || s.isCollapsed) return null; const r = s.getRangeAt(0); return ctx.root.contains(r.commonAncestorContainer) ? r : null; };
+  const wrap = (cls) => { const r = sel(); if (!r) return toast("Select some words first."); const span = D.createElement("span"); span.className = cls; span.append(r.extractContents()); r.insertNode(span); span.querySelectorAll("span.hl, span.outline").forEach((s) => s.replaceWith(...s.childNodes)); ctx.sync(); };
+  const clear = () => { const r = sel(); if (!r) return toast("Select the words to clear first."); const anc = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement; const sp = anc.closest("span.hl, span.outline, b, strong, a"); if (sp && ctx.root.contains(sp) && sp !== ctx.root) sp.replaceWith(...sp.childNodes); else { const t = r.toString(); r.deleteContents(); r.insertNode(D.createTextNode(t)); } ctx.sync(); };
+  const link = () => { const r = sel(); if (!r) return toast("Select the words to turn into a link first."); const url = prompt("Link to: a page (vehicles.html), a section (#contact), a phone (tel:2046545084) or a web address (https://…)", "#contact"); if (!url) return; const a = D.createElement("a"); a.href = url.trim(); if (/^https?:/i.test(url)) { a.target = "_blank"; a.rel = "noopener"; } a.append(r.extractContents()); r.insertNode(a); ctx.sync(); };
+  const bold = () => { if (!sel()) return toast("Select some words first."); D.execCommand("bold"); ctx.sync(); };
+  const sw = (c) => { const b = mk("", hint(c), () => set({ color: c.key, custom: "" }), f.color === c.key, "xt-sw"); b.style.background = c.hex; return b; };
+  const other = mk(f.color === "custom" ? "●" : "Other…", "A colour that is not in the palette", () => customColor((hex) => set({ color: "custom", custom: hex })), f.color === "custom", "xt-other");
+  if (f.color === "custom") other.style.color = f.custom;
+  const grp = (...kids) => { const g = D.createElement("div"); g.className = "xt-grp"; g.append(...kids); return g; };
+  const lbl = (t) => { const s = D.createElement("small"); s.textContent = t; return s; };
+  const B = D.createElement("b"); B.textContent = "B";
+  const A1 = D.createElement("span"); A1.className = "xt-hl"; A1.textContent = "A";
+  const A2 = D.createElement("span"); A2.className = "xt-ol"; A2.textContent = "A";
+  const bar = D.createElement("div"); bar.className = "xt-fmt";
+  bar.append(
+    grp(lbl("Size"), mk("Auto", "The block's normal size", () => set({ size: "" }), !f.size), ...sizes.map((s) => mk(s.key, `${s.key} · ${s.px} px — ${hint(s)}`, () => set({ size: s.key }), f.size === s.key))),
+    grp(lbl("Colour"), mk("Auto", "The block's normal colour", () => set({ color: "", custom: "" }), !f.color), ...data.design.colors.map(sw), other),
+    grp(mk(B, "Bold (selected words)", bold), mk(A1, "Accent colour (selected words)", () => wrap("hl")), mk(A2, "Outline letters (selected words)", () => wrap("outline")),
+      mk("🔗", "Make the selected words a link", link), mk("⌫", "Remove styling or the link from the selected words", clear),
+      mk(f.hidden ? "Show" : "Hide", f.hidden ? "Show this text again" : "Hide this text from visitors", () => set({ hidden: !f.hidden })),
+      mk("↺", "Back to the original text", () => { stopText(); resetText(el); ctx.refresh(); })));
+  return bar;
+}
+// hint bubble (works in the page frame and in the editor)
 const tip = {
   el: null,
   attach(btn, text) { btn.addEventListener("mouseenter", () => tip.show(btn, text)); btn.addEventListener("mouseleave", () => tip.hide()); },
   show(btn, text) {
     tip.hide(); const d = btn.ownerDocument, w = d.defaultView;
-    tip.el = h("div", { class: "xt-ui xt-tip" }, text); d.body.append(tip.el);
+    tip.el = d.createElement("div"); tip.el.className = "xt-ui xt-tip"; tip.el.textContent = text; d.body.append(tip.el);
     const r = btn.getBoundingClientRect();
     tip.el.style.top = r.bottom + w.scrollY + 8 + "px";
     tip.el.style.left = Math.max(8, Math.min(r.left + w.scrollX - 10, d.documentElement.clientWidth - tip.el.offsetWidth - 8)) + "px";
   },
   hide() { tip.el?.remove(); tip.el = null; },
 };
-function customColor(done) {
+function customColor(done, value = "#ffffff") {
   const dlg = $("#dlg2"); dlg.innerHTML = "";
-  const pick = h("input", { type: "color", value: "#ffffff", class: "xt-colorpick" });
+  const pick = h("input", { type: "color", value, class: "xt-colorpick" });
   dlg.append(h("div", { class: "dlg-box dlg-small" },
     h("h2", {}, "Use a colour outside the palette?"),
     h("p", {}, hint(data.design.customColorWarning)),
@@ -439,25 +574,23 @@ function customColor(done) {
   pick.addEventListener("change", () => { if (/^#[0-9a-f]{6}$/i.test(pick.value)) done(pick.value); dlg.close(); });
   dlg.showModal();
 }
-
-// ---------- spacing ----------
-function openSpacing(b, anchor) {
-  stopText();
-  const old = doc.querySelector(".xt-spacepop"); if (old) { old.remove(); return; }
-  const bs = (pe().blocks || {})[b.dataset.xb] || {};
-  const row = (label, prop) => h("div", { class: "xt-grp" }, h("small", {}, label),
-    [{ key: "", text: "The block's normal spacing" }].concat(data.design.spacing.map((s) => ({ key: s.key, text: hint(s) }))).map((s) => {
-      const btn = h("button", { type: "button", class: `xt-tb${(bs[prop] || "") === s.key ? " on" : ""}`, onclick: () => { setBlock(b, { [prop]: s.key }); pop.remove(); tip.hide(); openSpacing(b, b.querySelector(".xt-blockbar button:nth-child(2)")); } }, s.key || "Auto");
-      tip.attach(btn, s.text); return btn;
-    }));
-  const pop = h("div", { class: "xt-ui xt-spacepop" }, row("Space above", "spaceTop"), row("Space below", "spaceBottom"));
-  doc.body.append(pop);
-  const r = anchor.getBoundingClientRect();
-  pop.style.top = r.top + win.scrollY + "px"; pop.style.left = r.right + win.scrollX + 10 + "px";
-  setTimeout(() => doc.addEventListener("mousedown", function off(e) { if (!pop.contains(e.target)) { pop.remove(); tip.hide(); doc.removeEventListener("mousedown", off); } }), 0);
+// colour row (palette first, custom behind a warning) for blocks and buttons
+function colourRow(label, value, custom, onPick, extra = []) {
+  const row = h("div", { class: "pn-row" }, h("small", {}, label));
+  const opt = (txt, title, on, active, style) => { const b = h("button", { type: "button", class: `xt-tb${active ? " on" : ""}${style ? " xt-sw" : ""}`, title, onclick: on }, txt); if (style) b.style.background = style; return b; };
+  row.append(opt("Auto", "The block's normal colour", () => onPick("", ""), !value));
+  for (const [k, txt, title] of extra) row.append(opt(txt, title, () => onPick(k, ""), value === k));
+  for (const c of data.design.colors) row.append(opt("", `${c.key}: ${hint(c)}`, () => onPick(c.key, ""), value === c.key, c.hex));
+  const o = opt(value === "custom" ? "●" : "Other…", "A colour that is not in the palette", () => customColor((hex) => onPick("custom", hex), custom || "#ffffff"), value === "custom");
+  if (value === "custom") o.style.color = custom;
+  row.append(o);
+  return row;
 }
 
-// ---------- Content window: everything inside one block ----------
+// ---------- side panel: everything inside one block ----------
+const panel = $("#panel");
+let panelBlock = null, panelTab = "content";
+const cardFor = new WeakMap(); // page element -> its card in the panel
 const FIELD_NAMES = (el) => {
   const c = el.className || "", t = el.tagName;
   if (/eyebrow/.test(c)) return "Small label";
@@ -469,158 +602,299 @@ const FIELD_NAMES = (el) => {
   if (t === "FIGCAPTION" || t === "SMALL" || t === "CITE") return "Caption";
   if (t === "SUMMARY") return "Question";
   if (t === "BLOCKQUOTE") return "Quote";
+  if (t === "P") return "Text";
   return "Text";
 };
-const STYLES = [["hi", "Main button (cyan)"], ["ghost", "Outline button"], ["", "Plain (the block's own look)"]];
-function readButtons(row) {
-  return $$("a", row).map((a) => ({ text: norm(a.textContent), link: tokenize(a.getAttribute("href") || ""), style: (a.className.match(/btn-(hi|ghost)/) || [])[1] || "", arrow: !!a.querySelector("svg"), hidden: a.classList.contains("xt-hid") }))
-    .map((b) => ({ ...b, text: tokenize(b.text) }));
-}
-function drawButtons(row, list) { row.innerHTML = list.map((b, i) => buttonHtml({ ...b, text: detokenize(b.text), link: detokenize(b.link) }, i)).join(""); }
+const ONE = { Steps: "step", Questions: "question", Numbers: "number", Checklist: "line", Clients: "client", "Service cards": "card", Reviews: "review", Tiles: "tile", Links: "link", Photos: "photo", "Moving text": "word", Reasons: "reason", Badges: "badge", "Jump links": "link", Items: "item" };
+const IMG_LINK = /\.(jpe?g|png|webp|gif|avif)$/i;
+const imgLabel = (img) => img.classList.contains("cmp-b") ? "Before photo" : img.classList.contains("cmp-a") ? "After photo" : "Photo";
 
-function section(title, ...kids) { return h("section", { class: "dlg-sec" }, h("h3", {}, title), ...kids); }
-function openContent(b, focus, focusKey) {
+function group(title, ...kids) { return h("section", { class: "pn-sec" }, h("h3", {}, title), ...kids); }
+function hoverLink(field, el) {
+  field.addEventListener("mouseenter", () => el.classList.add("xt-target"));
+  field.addEventListener("mouseleave", () => el.classList.remove("xt-target"));
+}
+function closePanel() {
+  panelBlock = null; panel.hidden = true; panel.innerHTML = "";
+  if (doc) $$(".xt-target", doc).forEach((x) => x.classList.remove("xt-target"));
+}
+function refreshPanel() {
+  if (!panelBlock || !doc) return;
+  const b = doc.querySelector(`main > [data-xb="${panelBlock}"]`);
+  if (!b) return closePanel();
+  const y = panel.querySelector(".pn-body")?.scrollTop || 0;
+  const open = $$(".pn-card.open", panel).map((c) => c.dataset.key);
+  openPanel(b, null, true);
+  $$(".pn-card", panel).forEach((c) => open.includes(c.dataset.key) && c.classList.add("open"));
+  const body = panel.querySelector(".pn-body"); if (body) body.scrollTop = y;
+}
+function openPanel(b, focus, keep) {
+  if (!b) return;
   stopText();
-  const dlg = $("#dlg"); dlg.innerHTML = "";
-  const box = h("div", { class: "dlg-box" });
-  let redraw = false;
-  box.append(h("div", { class: "dlg-head" }, h("h2", {}, blockLabel(b)), h("button", { type: "button", class: "tb-btn tb-primary", onclick: () => dlg.close() }, "Done")));
+  if (focus === "look") panelTab = "look"; else if (!keep) panelTab = "content";
+  $$(".xt-target", doc).forEach((x) => x.classList.remove("xt-target"));
+  panelBlock = b.dataset.xb;
+  panel.hidden = false; panel.innerHTML = "";
+  const tab = (k, label) => h("button", { type: "button", class: `pn-tab${panelTab === k ? " on" : ""}`, onclick: () => { panelTab = k; openPanel(b, null, true); } }, label);
+  const body = panelTab === "look" ? lookPane(b) : contentPane(b);
+  panel.append(
+    h("div", { class: "pn-head" }, h("div", { class: "pn-title" }, h("small", {}, "Block"), h("b", {}, blockLabel(b))),
+      h("button", { type: "button", class: "pn-x", title: "Close the panel", onclick: closePanel }, "✕")),
+    h("div", { class: "pn-tabs" }, tab("content", "Content"), tab("look", "Block look")),
+    body, linkList());
+  if (focus && focus.nodeType) {
+    let el = focus, card = null;
+    for (; el && !card; el = el.parentElement) card = cardFor.get(el);
+    if (card) {
+      card.classList.add("open", "flash");
+      setTimeout(() => card.scrollIntoView({ block: "center" }), 30);
+      setTimeout(() => card.classList.remove("flash"), 1600);
+    }
+  }
+}
 
+// --- Content tab
+function contentPane(b) {
+  const wrap = h("div", { class: "pn-body" });
+  const inList = (el) => !!el.closest("[data-xli]");
+  const inSlider = (el) => !!el.closest(".slider");
+  const units = $$("[data-xe]", b).filter((el) => !inList(el) && !inSlider(el));
+  if (units.length) wrap.append(group("Heading & texts", h("p", { class: "pn-hint" }, "Click a field to change its words, size or colour. Pointing at a field outlines it on the page."), units.map((el) => textInput(el))));
+  for (const row of $$("[data-xg]", b).filter((r) => !inList(r))) wrap.append(buttonsGroup(row));
+  const imgs = $$("img[data-xi]", b).filter((x) => !inList(x) && !inSlider(x));
+  if (imgs.length) wrap.append(group("Photos", h("p", { class: "pn-hint" }, "Swap a photo for one from the photo library (its description comes along) or upload a new one."), imgs.map(photoCard)));
+  for (const sl of $$(".slider[data-album]", b)) wrap.append(sliderSection(sl));
+  const containers = [...new Set($$("[data-xli]", b).filter((it) => !it.parentElement.closest("[data-xli]")).map((it) => it.parentElement))];
+  for (const c of containers) wrap.append(listGroup(c));
+  const srcs = [...new Set($$("[data-src]", b).map((x) => x.dataset.src))].filter((s) => SETTINGS_LINKS[s]);
+  if (srcs.length) wrap.append(group("From Site settings", h("p", { class: "pn-hint" }, "Some parts of this block come from Site settings, so they stay the same on every page that shows them."),
+    h("div", { class: "pn-actions" }, srcs.map((s) => h("a", { class: "tb-btn small", href: SETTINGS_LINKS[s][1] }, "Edit " + SETTINGS_LINKS[s][0] + " →")))));
+  if (!wrap.children.length) wrap.append(h("p", { class: "pn-hint" }, "Nothing to type in this block. Its background, colours and spacing are under Block look."));
+  return wrap;
+}
+
+// a text: typed here or on the page; the size/colour bar shows while the field is in use
+function textInput(el, label) {
+  if (el.dataset.xorig == null) el.dataset.xorig = el.innerHTML;
+  const ed = h("div", { class: "pn-rich", contenteditable: "true", html: el.innerHTML });
+  const bar = h("div", { class: "pn-fmt", hidden: true });
+  const sync = () => { el.innerHTML = sanitize(ed.innerHTML); saveText(el); };
+  const showBar = () => { bar.innerHTML = ""; bar.append(formatBar(el, { doc: document, win: window, root: ed, sync, refresh: showBar })); bar.hidden = false; field.classList.toggle("is-hidden", el.classList.contains("xt-hid")); };
+  ed.addEventListener("input", sync);
+  ed.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ")); });
+  ed.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+  ed.addEventListener("focus", () => { $$(".pn-fmt", panel).forEach((x) => { if (x !== bar) x.hidden = true; }); showBar(); el.scrollIntoView({ block: "center", behavior: "smooth" }); });
+  const field = h("div", { class: `pn-field${el.classList.contains("xt-hid") ? " is-hidden" : ""}` }, h("label", {}, label || FIELD_NAMES(el)), ed, bar);
+  hoverLink(field, el); cardFor.set(el, field);
+  return field;
+}
+
+// one list: steps, questions, numbers, reviews, clients… each item its own card
+function listGroup(container) {
+  const items = $$(":scope > [data-xli]", container);
+  const name = listName(container), one = ONE[name] || "item";
+  const r0 = items[0].getBoundingClientRect(), r1 = items[1] && items[1].getBoundingClientRect();
+  const across = !!r1 && Math.abs(r1.top - r0.top) < 8;
+  const cards = h("div", { class: "pn-cards" });
+  items.forEach((it, i) => cards.append(itemCard(it, i, items.length, one, across, container)));
+  sortable(cards, (from, to) => {
+    const its = $$(":scope > [data-xli]", container), m = its[from], ref = its[to];
+    if (from < to) ref.after(m); else ref.before(m);
+    commitList(m); refreshPanel();
+  });
+  const add = () => { const last = $$(":scope > [data-xli]", container).pop(); itemOp(last, "copy"); const c = $$(".pn-card", cards.closest(".pn-sec") ? panel : panel); setTimeout(() => { const nc = $$(`.pn-card[data-list="${last.dataset.xli}"]`, panel).pop(); nc?.classList.add("open"); nc?.scrollIntoView({ block: "center" }); }, 40); };
+  return group(`${name} (${items.length})`,
+    h("p", { class: "pn-hint" }, `Each ${one} is a card: open it to change it. Drag ⠿ or use the arrows to change the order. On the page, point at a ${one} for the same tools.`),
+    cards,
+    h("div", { class: "pn-actions" }, h("button", { type: "button", class: "tb-btn small", onclick: add }, `+ Add a ${one}`)));
+}
+function itemCard(it, i, n, one, across, container) {
+  const hidden = it.classList.contains("xt-hid");
+  const logoImg = it.querySelector(":scope > img");
+  const parts = $$("[data-xe]", it).concat(it.dataset.xe ? [it] : []).map((x) => norm(x.textContent)).filter(Boolean);
+  const sum = clip(parts.length ? parts.join(" · ") : it.textContent, 60) ||(logoImg ? "logo: " + (logoImg.alt || "") : "");
+  const tool = (txt, title, op, dis) => h("button", { type: "button", title, disabled: dis, onclick: (e) => { e.stopPropagation(); itemOp(it, op); } }, txt);
+  const head = h("div", { class: "pn-card-head", onclick: () => { card.classList.toggle("open"); if (card.classList.contains("open")) it.scrollIntoView({ block: "center", behavior: "smooth" }); } },
+    h("span", { class: "pn-handle", title: "Drag to move" }, "⠿"),
+    h("b", {}, `${one[0].toUpperCase() + one.slice(1)} ${i + 1}`), h("span", { class: "pn-sum" }, hidden ? "(hidden) " + sum : sum),
+    h("span", { class: "row-tools" },
+      tool(across ? "←" : "↑", "Move " + (across ? "left" : "up"), "up", i === 0), tool(across ? "→" : "↓", "Move " + (across ? "right" : "down"), "down", i === n - 1),
+      tool("⧉", "Duplicate", "copy"), tool(hidden ? "show" : "hide", hidden ? "Show to visitors" : "Hide from visitors", "hide"), tool("✕", "Delete", "delete")));
+  const body = h("div", { class: "pn-card-body" });
   // texts
-  const units = $$("[data-xe]", b);
-  if (units.length) {
-    const sec = section("Texts", h("p", { class: "dlg-hint" }, "Type here or click the text on the page. Size, colour, accent words and links: click the text on the page."));
-    for (const el of units) {
-      if (el.dataset.xorig == null) el.dataset.xorig = el.innerHTML;
-      const ed = h("div", { class: "dlg-rich", contenteditable: "true", html: el.innerHTML });
-      ed.addEventListener("input", () => { el.innerHTML = sanitize(ed.innerHTML); saveText(el); });
-      ed.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ")); });
-      ed.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
-      const hidden = el.classList.contains("xt-hid");
-      sec.append(h("div", { class: "dlg-field" }, h("label", {}, FIELD_NAMES(el)), ed,
-        h("label", { class: "dlg-check" }, h("input", { type: "checkbox", checked: hidden, onchange: (e) => setTextStyle(el, { hidden: e.target.checked }) }), "Hide")));
-    }
-    box.append(sec);
+  for (const el of $$("[data-xe]", it).concat(it.dataset.xe ? [it] : [])) body.append(textInput(el));
+  // where it leads
+  const links = [it, ...$$("a[href]", it)].filter((a) => a.tagName === "A" && a.hasAttribute("href") && !IMG_LINK.test(a.getAttribute("href")) && !a.classList.contains("btn") && !(a.parentElement && a.parentElement.closest("[data-xe]")));
+  for (const a of links) body.append(h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Opens (link)"),
+    h("input", { value: a.getAttribute("href"), list: "xt-links", placeholder: "vehicles.html, #contact, tel:…, https://…", oninput: (e) => { a.setAttribute("href", e.target.value.trim()); if (/^https?:/i.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); } commitList(a); } })));
+  // icons
+  for (const ic of $$("svg, img.xt-icon", it).filter((s) => !s.closest(".btn") && !(s.parentElement && s.parentElement.closest("svg")))) {
+    const prev = h("span", { class: "pn-icon" }, ic.cloneNode(true));
+    body.append(h("div", { class: "pn-field pn-row" }, h("span", { class: "pn-lbl" }, "Icon"), prev,
+      h("button", { type: "button", class: "tb-btn small", onclick: () => uploadIcon((icon) => { swapIcon(ic, icon); commitList(it); refreshPanel(); }) }, "Upload icon (SVG or PNG)"),
+      h("button", { type: "button", class: "tb-btn small", onclick: () => pickIcon((svg) => { swapIcon(ic, { svg }); commitList(it); refreshPanel(); }) }, "Use an icon from the site")));
   }
-
-  // buttons
-  for (const row of $$("[data-xg]", b)) {
-    const key = row.dataset.xg;
-    const list = (pe().buttons || {})[key] ? structuredClone(pe().buttons[key]) : readButtons(row);
-    const save = () => { part("buttons")[key] = structuredClone(list); drawButtons(row, list); touch(); };
-    const rows = h("div", { class: "dlg-rows" });
-    const draw = () => {
-      rows.innerHTML = "";
-      list.forEach((btn, i) => {
-        const sel = h("select", { onchange: (e) => { btn.style = e.target.value; save(); } }, STYLES.map(([v, l]) => h("option", { value: v }, l))); sel.value = btn.style || "";
-        rows.append(h("div", { class: `dlg-row${btn.hidden ? " is-hidden" : ""}` },
-          h("label", {}, h("small", {}, "Button text"), h("input", { value: detokenize(btn.text), oninput: (e) => { btn.text = tokenize(plain(e.target.value)); save(); } })),
-          h("label", {}, h("small", {}, "Opens"), h("input", { value: detokenize(btn.link), list: "xt-links", title: "A page (vehicles.html), a section (#contact), a phone (tel:2046545084) or a web address (https://…)", oninput: (e) => { btn.link = tokenize(e.target.value.trim()); save(); } })),
-          h("label", {}, h("small", {}, "Look"), sel),
-          rowTools(list, i, () => { save(); draw(); }, btn)));
-      });
-    };
-    draw();
-    box.append(section("Buttons", rows,
-      h("div", { class: "dlg-actions" },
-        h("button", { type: "button", class: "tb-btn", onclick: () => { list.push({ text: "Get a free quote", link: "index.html#contact", style: list.length ? "ghost" : "hi", arrow: false }); save(); draw(); } }, "+ Add button"),
-        (pe().buttons || {})[key] ? h("button", { type: "button", class: "tb-btn", onclick: () => { delete part("buttons")[key]; touch(); toast("The original buttons come back after you publish."); dlg.close(); } }, "↺ Original buttons") : null),
-      linkList()));
+  // photos
+  for (const img of $$("img", it).concat(it.tagName === "IMG" ? [it] : []).filter((x) => !x.classList.contains("xt-icon") && !(container.classList.contains("client-row")))) body.append(photoCard(img));
+  // button rows inside the item
+  for (const row of $$("[data-xg]", it)) body.append(buttonsGroup(row, true));
+  // clients: a logo instead of the name
+  if (container.classList.contains("client-row")) {
+    if (logoImg) body.append(h("div", { class: "pn-field pn-row" }, h("span", { class: "pn-lbl" }, "Logo"), h("span", { class: "pn-icon wide" }, h("img", { src: logoImg.src, alt: "" })),
+      h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Company name (read by Google and screen readers)"), h("input", { value: logoImg.alt, oninput: (e) => { logoImg.alt = plain(e.target.value); commitList(it); } })),
+      h("button", { type: "button", class: "tb-btn small", onclick: () => uploadIcon((icon) => { setLogo(it, icon, logoImg.alt); refreshPanel(); }, 400) }, "Change logo"),
+      h("button", { type: "button", class: "tb-btn small", onclick: () => { it.textContent = logoImg.alt || "Client name"; commitList(it); refreshPanel(); } }, "Show the name as text instead")));
+    else body.append(h("div", { class: "pn-actions" }, h("button", { type: "button", class: "tb-btn small", onclick: () => uploadIcon((icon) => { setLogo(it, icon, norm(it.textContent)); refreshPanel(); }, 400) }, "Use a logo instead of the name")));
   }
-
-  // single photos
-  const imgs = $$("img[data-xi]", b);
-  if (imgs.length) {
-    const rows = h("div", { class: "dlg-grid" });
-    for (const img of imgs) {
-      const k = img.dataset.xi;
-      const cell = h("div", { class: `dlg-pic${k === focusKey ? " flash" : ""}` },
-        h("img", { src: img.getAttribute("src"), alt: "" }),
-        h("small", {}, img.alt || "(no description)"),
-        h("div", { class: "dlg-actions" },
-          h("button", { type: "button", class: "tb-btn small", onclick: () => pickPhotos({ single: true }, ([id]) => { setImage(img, k, id); openContent(b, "photos", k); }) }, "Choose from library"),
-          (pe().images || {})[k] ? h("button", { type: "button", class: "tb-btn small", onclick: () => { delete part("images")[k]; touch(); toast("The original photo comes back after you publish."); openContent(b, "photos", k); } }, "↺ Original") : null));
-      rows.append(cell);
-    }
-    box.append(section("Photos", h("p", { class: "dlg-hint" }, "Swap a photo for one from the photo library. Its description comes along with it."), rows));
-  }
-
-  // sliders (albums)
-  for (const sl of $$(".slider[data-album]", b)) box.append(sliderSection(sl, b));
-
-  // service cards
-  if (b.querySelector('.svc-grid[data-src="services"]')) box.append(cardsSection(b));
-
-  // areas filled from Site settings
-  const srcs = [...new Set($$("[data-src]", b).map((x) => x.dataset.src))].filter((s) => s !== "services" && SETTINGS_LINKS[s]);
-  if (srcs.length) box.append(section("From Site settings", h("p", { class: "dlg-hint" }, "Some parts of this block come from Site settings, so they stay the same on every page that shows them."),
-    h("div", { class: "dlg-actions" }, srcs.map((s) => h("a", { class: "tb-btn", href: SETTINGS_LINKS[s][1] }, "Edit " + SETTINGS_LINKS[s][0] + " →")))));
-
-  if (box.children.length === 1) box.append(h("p", { class: "dlg-hint", style: "padding:18px 0" }, "Nothing to change in this block apart from spacing, hiding and its place on the page."));
-  dlg.append(box);
-  dlg.showModal();
-  if (focus) setTimeout(() => {
-    const target = box.querySelector(".flash") || [...box.querySelectorAll(".dlg-sec h3")].find((x) => x.textContent.toLowerCase().startsWith({ buttons: "buttons", sliders: "photo slider", cards: "service cards", photos: "photos" }[focus] || focus));
-    target?.scrollIntoView({ block: "start" });
-  }, 30);
+  if (!body.children.length) body.append(h("p", { class: "pn-hint" }, "Click it on the page to change it."));
+  const card = h("div", { class: `pn-card${hidden ? " is-hidden" : ""}`, "data-i": i, "data-list": it.dataset.xli, "data-key": it.dataset.xli + ":" + i }, head, body);
+  hoverLink(card, it); cardFor.set(it, card);
+  return card;
 }
-function linkList() { return h("datalist", { id: "xt-links" }, LINKS.map((v) => h("option", { value: v }))); }
-function rowTools(list, i, after, item) {
-  return h("div", { class: "row-tools" },
-    h("button", { type: "button", title: "Move up", disabled: i === 0, onclick: () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; after(); } }, "↑"),
-    h("button", { type: "button", title: "Move down", disabled: i === list.length - 1, onclick: () => { [list[i + 1], list[i]] = [list[i], list[i + 1]]; after(); } }, "↓"),
-    h("button", { type: "button", title: item.hidden ? "Show" : "Hide", class: item.hidden ? "on" : "", onclick: () => { item.hidden = !item.hidden; if (!item.hidden) delete item.hidden; after(); } }, item.hidden ? "hidden" : "👁"),
-    h("button", { type: "button", title: "Delete", class: "danger", onclick: () => { if (confirm("Delete this?")) { list.splice(i, 1); after(); } } }, "✕"));
+function setLogo(it, icon, name) {
+  it.innerHTML = "";
+  const img = doc.createElement("img"); img.src = icon.src; img.alt = name || ""; if (icon.path) img.dataset.xpath = icon.path;
+  it.append(img); it.removeAttribute("data-xe"); it.classList.remove("xt-editable");
+  commitList(it);
 }
-function setImage(img, key, id) {
-  const p = data.photos.items[id]; if (!p) return;
-  part("images")[key] = { photo: id }; touch();
-  img.src = imgSrc(p.image); img.alt = p.alt || "";
+function swapIcon(old, icon) {
+  let el;
+  if (icon.svg) {
+    const t = doc.createElement("div"); t.innerHTML = icon.svg; el = t.querySelector("svg");
+    for (const a of ["width", "height", "class", "aria-hidden"]) { const v = old.getAttribute(a); if (v != null) el.setAttribute(a, v); else el.removeAttribute(a); }
+    if (!el.getAttribute("width")) { const r = old.getBoundingClientRect(); if (r.width) { el.setAttribute("width", Math.round(r.width)); el.setAttribute("height", Math.round(r.height)); } }
+  } else {
+    el = doc.createElement("img"); el.className = "xt-icon"; el.alt = ""; el.src = icon.src; if (icon.path) el.dataset.xpath = icon.path;
+    const r = old.getBoundingClientRect(); el.width = Math.round(r.width) || 32; el.height = Math.round(r.height) || 32;
+  }
+  old.replaceWith(el);
+}
+// drag only by the ⠿ handle, so text in the cards can still be selected
+function sortable(container, move) {
+  let from = null;
+  for (const card of $$(":scope > [data-i]", container)) {
+    const handle = card.querySelector(".pn-handle"); if (!handle) continue;
+    handle.addEventListener("mousedown", () => { card.draggable = true; });
+    handle.addEventListener("click", (e) => e.stopPropagation());
+    card.addEventListener("dragstart", (e) => { from = +card.dataset.i; card.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); });
+    card.addEventListener("dragend", () => { card.draggable = false; card.classList.remove("dragging"); $$(".over", container).forEach((x) => x.classList.remove("over")); });
+    card.addEventListener("dragover", (e) => { if (from == null) return; e.preventDefault(); card.classList.add("over"); });
+    card.addEventListener("dragleave", () => card.classList.remove("over"));
+    card.addEventListener("drop", (e) => { e.preventDefault(); const to = +card.dataset.i; const f = from; from = null; if (f == null || f === to) return; move(f, to); });
+  }
+  document.addEventListener("mouseup", () => $$(":scope > [draggable=true]", container).forEach((c) => { if (!c.classList.contains("dragging")) c.draggable = false; }));
 }
 
-// slider = one album from the photo library
-function sliderSection(sl, b) {
-  const slot = sl.dataset.album;
-  const shows = () => ((pe().sliders || {})[slot]) || slot;
-  const sec = section("Photo slider");
+// --- buttons
+const STYLES = [["hi", "Main (cyan)"], ["ghost", "Outline"], ["white", "White"], ["", "Plain (the block's own look)"], ["custom", "Custom colours"]];
+function readButtons(row) {
+  return $$(":scope > a", row).map((a) => {
+    const st = (a.className.match(/btn-(hi|ghost|white|custom)/) || [])[1] || "";
+    const b = { text: tokenize(norm(a.textContent)), link: tokenize(a.getAttribute("href") || ""), style: st, arrow: !!a.querySelector("svg") };
+    if (a.classList.contains("xt-hid")) b.hidden = true;
+    if (st === "custom") for (const [p, v] of [["bg", "--b-bg"], ["fg", "--b-fg"], ["hbg", "--b-hbg"], ["hfg", "--b-hfg"]]) { const x = a.style.getPropertyValue(v).trim(); if (x) { b[p] = "custom"; b[p + "Custom"] = x; } }
+    return b;
+  });
+}
+function drawButtons(row, list) { row.innerHTML = list.map((b, i) => buttonHtml({ ...b, text: detokenize(b.text), link: detokenize(b.link) }, i, data.design)).join(""); }
+function buttonsGroup(row, inItem) {
+  const key = row.dataset.xg;
+  const inside = !!outerItem(row);
+  const list = !inside && (pe().buttons || {})[key] ? structuredClone(pe().buttons[key]) : readButtons(row);
+  const save = () => { drawButtons(row, list); if (inside) commitList(row); else { part("buttons")[key] = structuredClone(list); touch(); } };
+  const cards = h("div", { class: "pn-cards" });
   const draw = () => {
-    sec.querySelector(".alb-body")?.remove();
-    const name = shows(), alb = data.photos.albums[name] || { ids: [] };
-    const pick = h("select", { onchange: (e) => { const v = e.target.value; if (v === slot) delete part("sliders")[slot]; else part("sliders")[slot] = v; touch(); renderSlider(sl); draw(); } },
-      Object.entries(data.photos.albums).map(([k, a]) => h("option", { value: k }, a.label || k)));
-    pick.value = name;
-    const rows = h("div", { class: "dlg-rows" });
-    alb.ids.forEach((id, i) => {
-      const p = data.photos.items[id]; if (!p) return;
-      const hidden = (alb.hidden || []).includes(id);
-      rows.append(h("div", { class: `dlg-row dlg-photo${hidden ? " is-hidden" : ""}`, draggable: "true", "data-i": i },
-        h("img", { src: imgSrc(p.image), alt: "" }),
-        photoFields(p, () => renderSlider(sl)),
-        h("div", { class: "row-tools" },
-          h("button", { type: "button", title: "Move up", disabled: i === 0, onclick: () => { [alb.ids[i - 1], alb.ids[i]] = [alb.ids[i], alb.ids[i - 1]]; done(); } }, "↑"),
-          h("button", { type: "button", title: "Move down", disabled: i === alb.ids.length - 1, onclick: () => { [alb.ids[i + 1], alb.ids[i]] = [alb.ids[i], alb.ids[i + 1]]; done(); } }, "↓"),
-          h("button", { type: "button", title: hidden ? "Show in this slider" : "Hide in this slider", class: hidden ? "on" : "", onclick: () => { alb.hidden = hidden ? (alb.hidden || []).filter((x) => x !== id) : [...(alb.hidden || []), id]; if (!alb.hidden.length) delete alb.hidden; done(); } }, hidden ? "hidden" : "👁"),
-          h("button", { type: "button", title: "Take out of this album (the photo stays in the library)", class: "danger", onclick: () => { alb.ids.splice(i, 1); done(); } }, "✕"))));
+    cards.innerHTML = "";
+    list.forEach((btn, i) => {
+      const sel = h("select", { onchange: (e) => { btn.style = e.target.value; if (btn.style === "custom" && !btn.bg) Object.assign(btn, { bg: "navy", fg: "white", hbg: "cyan", hfg: "ink" }); save(); draw(); } }, STYLES.map(([v, l]) => h("option", { value: v }, l)));
+      sel.value = btn.style || "";
+      const move = (d) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; save(); draw(); };
+      const body = h("div", { class: "pn-card-body" },
+        h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Button text"), h("input", { value: detokenize(btn.text), oninput: (e) => { btn.text = tokenize(plain(e.target.value)); save(); } })),
+        h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Opens (link)"), h("input", { value: detokenize(btn.link), list: "xt-links", placeholder: "#contact, vehicles.html, tel:2046545084, https://…", oninput: (e) => { btn.link = tokenize(e.target.value.trim()); save(); } })),
+        h("div", { class: "pn-field pn-row" }, h("span", { class: "pn-lbl" }, "Look"), sel,
+          h("label", { class: "pn-check" }, h("input", { type: "checkbox", checked: !!btn.arrow, onchange: (e) => { btn.arrow = e.target.checked; save(); } }), "Arrow →")));
+      if (btn.style === "custom") {
+        const c = (label, p) => colourRow(label, btn[p] || "", btn[p + "Custom"] || "", (k, hex) => { btn[p] = k; btn[p + "Custom"] = hex; save(); draw(); });
+        body.append(c("Button colour", "bg"), c("Text colour", "fg"), c("Button colour when pointed at", "hbg"), c("Text colour when pointed at", "hfg"));
+      }
+      const card = h("div", { class: `pn-card open${btn.hidden ? " is-hidden" : ""}`, "data-i": i },
+        h("div", { class: "pn-card-head" }, h("span", { class: "pn-handle", title: "Drag to move" }, "⠿"), h("b", {}, `Button ${i + 1}`), h("span", { class: "pn-sum" }, detokenize(btn.text)),
+          h("span", { class: "row-tools" },
+            h("button", { type: "button", title: "Move left", disabled: i === 0, onclick: () => move(-1) }, "←"),
+            h("button", { type: "button", title: "Move right", disabled: i === list.length - 1, onclick: () => move(1) }, "→"),
+            h("button", { type: "button", title: btn.hidden ? "Show" : "Hide", onclick: () => { btn.hidden = !btn.hidden; if (!btn.hidden) delete btn.hidden; save(); draw(); } }, btn.hidden ? "show" : "hide"),
+            h("button", { type: "button", title: "Delete", onclick: () => { if (!confirm("Delete this button?")) return; list.splice(i, 1); save(); draw(); } }, "✕"))),
+        body);
+      const a = row.querySelector(`[data-xbtn="${i}"]`); if (a) { hoverLink(card, a); cardFor.set(a, card); }
+      cards.append(card);
     });
-    const done = () => { touch(); renderSlider(sl); draw(); };
-    dragSort(rows, alb.ids, done);
-    sec.append(h("div", { class: "alb-body" },
-      h("div", { class: "dlg-field" }, h("label", {}, "Shows album"), pick, h("span")),
-      h("p", { class: "dlg-hint" }, "Albums are shared: changing this album, or a photo's text, changes it everywhere it is used. Photos and albums are also in the Photos tab."),
-      rows,
-      h("div", { class: "dlg-actions" },
-        h("button", { type: "button", class: "tb-btn", onclick: () => pickPhotos({ exclude: alb.ids }, (ids) => { alb.ids.push(...ids); done(); }) }, "+ Add photos from the library"),
-        h("button", { type: "button", class: "tb-btn", onclick: () => uploadPhotos((ids) => { alb.ids.push(...ids); done(); }) }, "+ Upload new photos"))));
+    sortable(cards, (f, t) => { const [m] = list.splice(f, 1); list.splice(t, 0, m); save(); draw(); });
   };
   draw();
-  return sec;
+  cardFor.set(row, cards);
+  return group(inItem ? "Buttons in this item" : "Buttons", cards,
+    h("div", { class: "pn-actions" },
+      h("button", { type: "button", class: "tb-btn small", onclick: () => { list.push({ text: "Get a free quote", link: "index.html#contact", style: list.length ? "ghost" : "hi", arrow: !list.length }); save(); draw(); } }, "+ Add a button"),
+      !inside && (pe().buttons || {})[key] ? h("button", { type: "button", class: "tb-btn small", onclick: () => { delete part("buttons")[key]; touch(); render(); } }, "↺ Original buttons") : null));
 }
-function photoFields(p, after) {
-  const upd = (prop) => (e) => { p[prop] = plain(e.target.value); touch(); after && after(); };
-  return h("div", { class: "ph-fields" },
-    h("label", {}, h("small", {}, "Customer / project"), h("input", { value: p.title || "", oninput: upd("title") })),
-    h("label", {}, h("small", {}, "What we did"), h("input", { value: p.kind || "", oninput: upd("kind") })),
-    h("label", { class: "wide" }, h("small", {}, "Description (for Google and blind visitors)"), h("input", { value: p.alt || "", placeholder: "One plain sentence, e.g. White Ford Transit van with a full King's Services wrap", oninput: upd("alt") })));
+function linkList() { return h("datalist", { id: "xt-links" }, LINKS.map((v) => h("option", { value: v }))); }
+
+// --- single photos
+function photoCard(img) {
+  const k = img.dataset.xi, inside = !!outerItem(img);
+  const cell = h("div", { class: "pn-pic" },
+    h("img", { src: img.src, alt: "" }),
+    h("div", {}, h("b", {}, imgLabel(img)), h("small", {}, img.alt || "(no description)"),
+      h("div", { class: "pn-actions" },
+        h("button", { type: "button", class: "tb-btn small", onclick: () => pickPhotos({ single: true }, ([id]) => { setImage(img, id); refreshPanel(); }) }, "Choose from library"),
+        !inside && k && (pe().images || {})[k] ? h("button", { type: "button", class: "tb-btn small", onclick: () => { delete part("images")[k]; touch(); render(); } }, "↺ Original") : null)));
+  hoverLink(cell, img); cardFor.set(img, cell);
+  return cell;
+}
+function setImage(img, id) {
+  const p = data.photos.items[id]; if (!p) return;
+  img.src = imgSrc(p.image); img.alt = p.alt || "";
+  if (pendingImages[p.image]) img.dataset.xpath = p.image; else delete img.dataset.xpath;
+  img.removeAttribute("srcset");
+  const a = img.closest("a"); // photo links that open the big picture follow the new photo
+  if (a && IMG_LINK.test(a.getAttribute("href") || "")) a.setAttribute("href", p.image);
+  if (outerItem(img)) return commitList(img);
+  part("images")[img.dataset.xi] = { photo: id }; touch();
+}
+
+// --- slider = one album from the photo library
+function sliderSection(sl) {
+  const slot = sl.dataset.album;
+  const name = ((pe().sliders || {})[slot]) || slot, alb = data.photos.albums[name] || { ids: [] };
+  const done = () => { touch(); sl = renderSlider(sl); refreshPanel(); };
+  const pick = h("select", { onchange: (e) => { const v = e.target.value; if (v === slot) delete part("sliders")[slot]; else part("sliders")[slot] = v; done(); } },
+    Object.entries(data.photos.albums).map(([k, a]) => h("option", { value: k }, a.label || k)));
+  pick.value = name;
+  const cards = h("div", { class: "pn-cards" });
+  alb.ids.forEach((id, i) => {
+    const p = data.photos.items[id]; if (!p) return;
+    const hidden = (alb.hidden || []).includes(id);
+    const card = h("div", { class: `pn-card pn-photo${hidden ? " is-hidden" : ""}`, "data-i": i, "data-key": "sl:" + id },
+      h("div", { class: "pn-card-head", onclick: () => card.classList.toggle("open") },
+        h("span", { class: "pn-handle", title: "Drag to move" }, "⠿"), h("img", { src: imgSrc(p.image), alt: "" }),
+        h("span", { class: "pn-sum" }, (hidden ? "(hidden) " : "") + (p.title || p.kind || p.alt || id) + (p.before ? " · before/after" : "")),
+        h("span", { class: "row-tools" },
+          h("button", { type: "button", title: "Move left", disabled: i === 0, onclick: (e) => { e.stopPropagation(); [alb.ids[i - 1], alb.ids[i]] = [alb.ids[i], alb.ids[i - 1]]; done(); } }, "←"),
+          h("button", { type: "button", title: "Move right", disabled: i === alb.ids.length - 1, onclick: (e) => { e.stopPropagation(); [alb.ids[i + 1], alb.ids[i]] = [alb.ids[i], alb.ids[i + 1]]; done(); } }, "→"),
+          h("button", { type: "button", title: hidden ? "Show in this slider" : "Hide in this slider", onclick: (e) => { e.stopPropagation(); alb.hidden = hidden ? (alb.hidden || []).filter((x) => x !== id) : [...(alb.hidden || []), id]; if (!alb.hidden.length) delete alb.hidden; done(); } }, hidden ? "show" : "hide"),
+          h("button", { type: "button", title: "Take out of this album (the photo stays in the library)", onclick: (e) => { e.stopPropagation(); alb.ids.splice(i, 1); done(); } }, "✕"))),
+      h("div", { class: "pn-card-body" }, photoFields(p, id, () => { sl = renderSlider(sl); })));
+    cards.append(card);
+  });
+  sortable(cards, (f, t) => { const [m] = alb.ids.splice(f, 1); alb.ids.splice(t, 0, m); done(); });
+  return group("Photo slider",
+    h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Shows album"), pick),
+    h("p", { class: "pn-hint" }, "Albums are shared: a change here (order, captions, photos) shows everywhere the album is used. All photos are in the Photos tab."),
+    cards,
+    h("div", { class: "pn-actions" },
+      h("button", { type: "button", class: "tb-btn small", onclick: () => pickPhotos({ exclude: alb.ids }, (ids) => { alb.ids.push(...ids); data.photos.albums[name] = alb; done(); }) }, "+ Add from library"),
+      h("button", { type: "button", class: "tb-btn small", onclick: () => uploadPhotos((ids) => { alb.ids.push(...ids); data.photos.albums[name] = alb; done(); }) }, "+ Upload new")));
 }
 function renderSlider(sl) {
   const extra = [...sl.classList].filter((c) => c !== "slider" && !/^xt-/.test(c)).join(" ");
@@ -631,52 +905,128 @@ function renderSlider(sl) {
   return el;
 }
 
-// service cards on the home page (src/_data/services.json)
-function cardsSection(b) {
-  const list = data.services.items;
-  const grid = () => b.querySelector('.svc-grid[data-src="services"]');
-  const redraw = () => { const html = env.render("svc-cards.njk", { services: data.services, editing: true }); const tmp = doc.createElement("div"); tmp.innerHTML = html.trim(); const el = tmp.firstElementChild; grid().replaceWith(el); swapPending(el); touch(); };
-  const sec = section("Service cards");
-  const rows = h("div", { class: "dlg-rows" });
-  const intro = h("input", { value: data.services.intro || "", oninput: (e) => { data.services.intro = plain(e.target.value); const p = b.querySelector('p[data-src="services"]'); if (p) p.textContent = data.services.intro; touch(); } });
-  const draw = () => {
-    rows.innerHTML = "";
-    list.forEach((s, i) => {
-      const upd = (prop) => (e) => { s[prop] = prop === "link" ? e.target.value.trim() : plain(e.target.value); redraw(); };
-      rows.append(h("div", { class: `dlg-row dlg-photo${s.hidden ? " is-hidden" : ""}`, draggable: "true", "data-i": i },
-        h("div", { class: "ph" }, h("img", { src: imgSrc(s.image), alt: "" }), h("button", { type: "button", class: "tb-btn small", onclick: () => pickPhotos({ single: true }, ([id]) => { const p = data.photos.items[id]; s.image = p.image; s.alt = p.alt || s.alt; redraw(); draw(); }) }, "Change photo")),
-        h("div", { class: "ph-fields" },
-          h("label", {}, h("small", {}, "Title"), h("input", { value: s.title, oninput: upd("title") })),
-          h("label", {}, h("small", {}, "Opens"), h("input", { value: s.link, list: "xt-links", oninput: upd("link") })),
-          h("label", { class: "wide" }, h("small", {}, "One short line"), h("input", { value: s.text, oninput: upd("text") })),
-          h("label", { class: "wide" }, h("small", {}, "Photo description"), h("input", { value: s.alt || "", oninput: upd("alt") }))),
-        rowTools(list, i, () => { redraw(); draw(); }, s)));
-    });
-    dragSort(rows, list, () => { redraw(); draw(); });
-  };
-  draw();
-  sec.append(h("div", { class: "dlg-field" }, h("label", {}, "Line under the heading"), intro, h("span")), rows,
-    h("div", { class: "dlg-actions" }, h("button", { type: "button", class: "tb-btn", onclick: () => pickPhotos({ single: true }, ([id]) => { const p = data.photos.items[id]; list.push({ title: p.title || "New service", text: "One short line about it.", link: "#contact", image: p.image, alt: p.alt || "" }); redraw(); draw(); rows.lastElementChild?.scrollIntoView({ block: "nearest" }); }) }, "+ Add a card")),
-    h("p", { class: "dlg-hint" }, "4 cards per row on a computer, so multiples of 4 look tidiest."), linkList());
-  return sec;
+// --- Block look tab: background, colours, spacing
+function lookPane(b) {
+  const bs = blockSet(b);
+  const set = (ch) => { setBlock(b, ch); refreshPanel(); };
+  const band = !!b.querySelector(".marquee");
+  const space = (label, prop) => h("div", { class: "pn-row" }, h("small", {}, label),
+    [{ key: "", en: "The block's normal spacing" }, ...data.design.spacing].map((s) => {
+      const btn = h("button", { type: "button", class: `xt-tb${(bs[prop] || "") === s.key ? " on" : ""}`, onclick: () => set({ [prop]: s.key }) }, s.key || "Auto");
+      tip.attach(btn, hint(s)); return btn;
+    }));
+  const c = (label, p, extra) => colourRow(label, bs[p] || "", bs[p + "Custom"] || "", (k, hex) => set({ [p]: k, [p + "Custom"]: hex }), extra);
+  return h("div", { class: "pn-body" },
+    group("Background",
+      c("Background", "bg", [["split", "Blend", "No background of its own: the top half takes the colour of the block above, the bottom half the colour of the block below"]]),
+      h("p", { class: "pn-hint" }, band ? "Blend puts the moving band on the seam between the block above and the block below (for example white above, black below)." : "Blend: the top half takes the colour of the block above, the bottom half the block below.")),
+    group("Colours",
+      c(band ? "Text on the band" : "Text colour", "fg"),
+      c(band ? "Band colour" : "Accent colour (small labels, highlighted words, numbers)", "accent"),
+      c(band ? "Stars between the words, edge line" : "Line colour (lines next to small labels)", "line"),
+      h("p", { class: "pn-hint" }, "Palette colours keep the site consistent. Other… lets you pick any colour.")),
+    group("Spacing", space("Space above", "spaceTop"), space("Space below", "spaceBottom")),
+    group("Whole block",
+      h("div", { class: "pn-actions" },
+        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ hidden: !bs.hidden }) }, bs.hidden ? "Show the block" : "Hide the block"),
+        h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
+        h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
+        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "" }) }, "↺ Original look"))));
 }
-function dragSort(container, list, after) {
-  let from = null;
-  $$("[draggable]", container).forEach((row) => {
-    row.addEventListener("dragstart", (e) => { from = +row.dataset.i; row.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
-    row.addEventListener("dragend", () => row.classList.remove("dragging"));
-    row.addEventListener("dragover", (e) => { e.preventDefault(); row.classList.add("over"); });
-    row.addEventListener("dragleave", () => row.classList.remove("over"));
-    row.addEventListener("drop", (e) => { e.preventDefault(); const to = +row.dataset.i; if (from == null || from === to) return; const [m] = list.splice(from, 1); list.splice(to, 0, m); from = null; after(); });
+
+// ---------- icons ----------
+function cleanSvg(text) {
+  const d = new DOMParser().parseFromString(text, "image/svg+xml");
+  const svg = d.querySelector("svg"); if (!svg) return null;
+  svg.querySelectorAll("script, foreignObject, iframe, image, a, use[href^='http'], style").forEach((x) => x.remove());
+  for (const n of [svg, ...svg.querySelectorAll("*")]) for (const a of [...n.attributes]) if (/^on/i.test(a.name) || /javascript:/i.test(a.value)) n.removeAttribute(a.name);
+  svg.removeAttribute("id");
+  if (!svg.getAttribute("viewBox") && svg.getAttribute("width")) svg.setAttribute("viewBox", `0 0 ${parseFloat(svg.getAttribute("width"))} ${parseFloat(svg.getAttribute("height"))}`);
+  return new XMLSerializer().serializeToString(svg).replace(/ xmlns:xlink="[^"]*"/, "");
+}
+// SVG stays as drawing (takes the text colour); PNG/JPG is shrunk and uploaded with Publish
+function uploadIcon(done, max = 160) {
+  const input = h("input", { type: "file", accept: ".svg,image/svg+xml,image/png,image/jpeg,image/webp" });
+  input.addEventListener("change", async () => {
+    const file = input.files[0]; if (!file) return;
+    try {
+      if (/svg/.test(file.type) || /\.svg$/i.test(file.name)) {
+        const svg = cleanSvg(await file.text()); if (!svg) throw new Error();
+        if (max > 200) { // logos: keep as a file
+          const path = `images/uploads/${slug(file.name.replace(/\.[^.]+$/, "")) || "logo"}-${Date.now().toString(36)}.svg`;
+          pendingImages[path] = "data:image/svg+xml;base64," + toB64(svg);
+          return done({ src: pendingImages[path], path });
+        }
+        return done({ svg });
+      }
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, max * 2 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const path = `images/uploads/${slug(file.name.replace(/\.[^.]+$/, "")) || "icon"}-${Date.now().toString(36)}.png`;
+      pendingImages[path] = c.toDataURL("image/png");
+      done({ src: pendingImages[path], path });
+    } catch { alert(`${file.name} can't be used.`); }
   });
+  input.click();
+}
+function pickIcon(done) {
+  const seen = new Set(), icons = [];
+  for (const s of $$("main svg", doc)) {
+    if (s.closest(".btn, .sl-arrow, .cmp, .xt-ui") || s.parentElement.closest("svg")) continue;
+    const c = s.cloneNode(true); c.removeAttribute("class"); c.removeAttribute("width"); c.removeAttribute("height");
+    const html = c.outerHTML; if (seen.has(html) || html.length > 6000) continue; seen.add(html); icons.push(html);
+  }
+  const dlg = $("#dlg2"); dlg.innerHTML = "";
+  dlg.append(h("div", { class: "dlg-box" },
+    h("div", { class: "dlg-head" }, h("h2", {}, "Choose an icon"), h("button", { type: "button", class: "tb-btn", onclick: () => dlg.close() }, "Cancel")),
+    h("div", { class: "icon-pick" }, icons.map((svg) => h("button", { type: "button", class: "pick", html: svg, onclick: () => { dlg.close(); done(svg); } })))));
+  dlg.showModal();
 }
 
 // ---------- photo library ----------
-const FILTERS = [["", "All photos"], ["#none", "Not in any album"], ["#nodesc", "Missing a description"]];
+// a photo's details; also its "before" photo, replacing the picture, deleting it
+function photoFields(p, id, after) {
+  const upd = (prop) => (e) => { p[prop] = plain(e.target.value); touch(); after && after(); };
+  const before = p.before && data.photos.items[p.before];
+  return h("div", { class: "ph-fields" },
+    h("label", {}, h("small", {}, "Customer / project"), h("input", { value: p.title || "", oninput: upd("title") })),
+    h("label", {}, h("small", {}, "What we did"), h("input", { value: p.kind || "", oninput: upd("kind") })),
+    h("label", { class: "wide" }, h("small", {}, "Description (for Google and blind visitors)"), h("input", { value: p.alt || "", placeholder: "One plain sentence, e.g. White Ford Transit van with a full King's Services wrap", oninput: upd("alt") })),
+    h("div", { class: "wide ph-before" }, h("small", {}, "Before photo"),
+      before ? h("img", { src: imgSrc(before.image), alt: "" }) : h("span", { class: "pn-hint" }, "none: the photo shows on its own"),
+      h("button", { type: "button", class: "tb-btn small", title: "Pick the same job before the work. Sliders then show the photo split in half: before on the left, after on the right.", onclick: () => pickPhotos({ single: true, exclude: [id], title: "Choose the BEFORE photo" }, ([b]) => { p.before = b; touch(); after && after(); redrawPhotoViews(); }) }, before ? "Change" : "Add a before photo"),
+      before ? h("button", { type: "button", class: "tb-btn small", onclick: () => { delete p.before; touch(); after && after(); redrawPhotoViews(); } }, "Remove") : null),
+    h("div", { class: "wide pn-actions" },
+      h("button", { type: "button", class: "tb-btn small", title: "Upload a new picture for this photo. Its texts and albums stay, and every page that uses it shows the new picture.", onclick: () => uploadPhotos(([nid]) => { const np = data.photos.items[nid]; p.image = np.image; delete data.photos.items[nid]; touch(); after && after(); redrawPhotoViews(); }, true) }, "Replace the picture"),
+      h("button", { type: "button", class: "tb-btn small danger", onclick: () => deletePhoto(id) }, "Delete photo")));
+}
+function photoUses(id) {
+  const uses = [];
+  for (const [k, a] of Object.entries(data.photos.albums)) if (a.ids.includes(id)) uses.push(`album “${a.label || k}”`);
+  for (const [pk, pg] of Object.entries(data.edits.pages || {})) for (const o of Object.values(pg.images || {})) if (o.photo === id) uses.push(`a photo on the ${(PAGES.find((x) => x[0] === pk) || [, , pk])[2]} page`);
+  for (const [oid, o] of Object.entries(data.photos.items)) if (o.before === id) uses.push(`the before photo of “${o.title || oid}”`);
+  return uses;
+}
+function deletePhoto(id) {
+  const p = data.photos.items[id]; if (!p) return;
+  const uses = photoUses(id);
+  if (!confirm(`Delete this photo from the library?${uses.length ? "\n\nIt is used in: " + uses.join(", ") + ".\nIt will be taken out of those places." : ""}\n\nYou can bring it back with Undo (Ctrl+Z) until you leave the editor.`)) return;
+  for (const a of Object.values(data.photos.albums)) { a.ids = a.ids.filter((x) => x !== id); if (a.hidden) a.hidden = a.hidden.filter((x) => x !== id); }
+  for (const pg of Object.values(data.edits.pages || {})) for (const [k, o] of Object.entries(pg.images || {})) if (o.photo === id) delete pg.images[k];
+  for (const o of Object.values(data.photos.items)) if (o.before === id) delete o.before;
+  delete data.photos.items[id];
+  touch(); redrawPhotoViews(); if ($("#v-photos").hidden) render();
+  toast("Photo deleted. Publish to save it.");
+}
+function redrawPhotoViews() { if (!$("#v-photos").hidden) drawLibrarySoon(0); else if (panelBlock) { $$(".slider[data-album]", doc).forEach(renderSlider); refreshPanel(); } }
+
+const FILTERS = [["", "All photos"], ["#none", "Not in any album"], ["#nodesc", "Missing a description"], ["#ba", "With a before photo"]];
 function matches(id, p, q, filter) {
   if (filter === "#none" && Object.values(data.photos.albums).some((a) => a.ids.includes(id))) return false;
   if (filter === "#nodesc" && p.alt) return false;
-  if (filter && !filter.startsWith("#") && !data.photos.albums[filter].ids.includes(id)) return false;
+  if (filter === "#ba" && !p.before) return false;
+  if (filter && !filter.startsWith("#") && !(data.photos.albums[filter] || { ids: [] }).ids.includes(id)) return false;
   if (q && !`${p.title} ${p.kind} ${p.alt} ${p.image}`.toLowerCase().includes(q)) return false;
   return true;
 }
@@ -694,29 +1044,49 @@ function drawLibrary() {
   const v = $("#v-photos"); v.innerHTML = "";
   const ids = Object.keys(data.photos.items).filter((id) => matches(id, data.photos.items[id], libState.q, libState.filter));
   const grid = h("div", { class: "lib-grid" });
-  const redraw = () => drawLibrary();
+  const album = libState.filter && !libState.filter.startsWith("#") ? data.photos.albums[libState.filter] : null;
   for (const id of ids.slice(0, libState.shown)) {
     const p = data.photos.items[id];
+    const i = album ? album.ids.indexOf(id) : -1;
     grid.append(h("div", { class: "lib-card" },
-      h("a", { href: imgSrc(p.image), target: "_blank", rel: "noopener", class: "lib-img" }, h("img", { src: imgSrc(p.image), alt: "", loading: "lazy" })),
-      photoFields(p),
+      h("a", { href: imgSrc(p.image), target: "_blank", rel: "noopener", class: `lib-img${p.before ? " has-before" : ""}` },
+        p.before && data.photos.items[p.before] ? h("img", { class: "lib-before", src: imgSrc(data.photos.items[p.before].image), alt: "", loading: "lazy" }) : null,
+        h("img", { src: imgSrc(p.image), alt: "", loading: "lazy" }),
+        p.before ? h("span", { class: "lib-ba" }, "Before | After") : null),
+      album ? h("div", { class: "row-tools lib-order" }, h("small", {}, `In “${album.label}”: #${i + 1}`),
+        h("button", { type: "button", title: "Earlier in this album", disabled: i === 0, onclick: () => { [album.ids[i - 1], album.ids[i]] = [album.ids[i], album.ids[i - 1]]; touch(); drawLibrarySoon(0); } }, "←"),
+        h("button", { type: "button", title: "Later in this album", disabled: i === album.ids.length - 1, onclick: () => { [album.ids[i + 1], album.ids[i]] = [album.ids[i], album.ids[i + 1]]; touch(); drawLibrarySoon(0); } }, "→")) : null,
+      photoFields(p, id),
       h("div", { class: "chips" }, h("small", {}, "Albums:"), Object.entries(data.photos.albums).map(([k, a]) => {
         const on = a.ids.includes(id);
         return h("button", { type: "button", class: `chip${on ? " on" : ""}`, title: on ? "In this album: click to take it out" : "Click to add to this album", onclick: (e) => { if (on) a.ids.splice(a.ids.indexOf(id), 1); else a.ids.push(id); touch(); e.currentTarget.classList.toggle("on"); drawLibrarySoon(); } }, a.label || k);
       }))));
   }
   const albums = h("div", { class: "lib-albums" }, h("b", {}, "Albums"), " ",
-    Object.entries(data.photos.albums).map(([k, a]) => h("span", { class: "alb" }, h("input", { value: a.label || k, title: "Album name (you can rename it)", oninput: (e) => { a.label = plain(e.target.value) || k; touch(); } }), h("small", {}, ` ${a.ids.length}`))),
+    Object.entries(data.photos.albums).map(([k, a]) => h("span", { class: "alb" },
+      h("input", { value: a.label || k, title: "Album name (you can rename it)", oninput: (e) => { a.label = plain(e.target.value) || k; touch(); } }),
+      h("small", {}, ` ${a.ids.length}`),
+      h("button", { type: "button", class: "alb-x", title: "Delete this album (its photos stay in the library)", onclick: () => deleteAlbum(k) }, "✕"))),
     h("button", { type: "button", class: "tb-btn small", onclick: () => { const name = prompt("Name of the new album (e.g. Ford trucks)"); if (!name) return; let k = slug(name) || "album"; while (data.photos.albums[k]) k += "-2"; data.photos.albums[k] = { label: plain(name), ids: [] }; touch(); drawLibrary(); } }, "+ New album"));
   v.append(h("div", { class: "lib-top" },
     h("div", { class: "lib-head" }, h("h1", {}, "Photo library"), h("span", { class: "dlg-hint" }, `${ids.length} of ${Object.keys(data.photos.items).length} photos`),
-      ...filterBar(libState, () => { libState.shown = 60; redraw(); }),
-      h("button", { type: "button", class: "tb-btn tb-primary", onclick: () => uploadPhotos(() => { libState.filter = ""; libState.q = ""; drawLibrary(); }) }, "+ Upload photos")),
-    h("p", { class: "dlg-hint" }, "Each photo's customer, kind of work and description show wherever the photo is used. Albums feed the photo sliders on the pages."),
+      ...filterBar(libState, () => { libState.shown = 60; drawLibrary(); }),
+      h("button", { type: "button", class: "tb-btn tb-primary", onclick: () => uploadPhotos((nids) => { if (album) album.ids.push(...nids); else { libState.filter = ""; libState.q = ""; } drawLibrary(); }) }, album ? `+ Upload into “${album.label}”` : "+ Upload photos")),
+    h("p", { class: "dlg-hint" }, "Each photo's customer, kind of work and description show wherever the photo is used. Albums feed the photo sliders on the pages. Pick an album in the list above to put its photos in order. A photo with a before photo shows split in half: before | after."),
     albums), grid);
   if (ids.length > libState.shown) v.append(h("button", { type: "button", class: "tb-btn lib-more", onclick: () => { libState.shown += 60; drawLibrary(); } }, `Show more (${ids.length - libState.shown} left)`));
 }
-let soon; function drawLibrarySoon() { clearTimeout(soon); soon = setTimeout(() => { const y = $("#v-photos").scrollTop; drawLibrary(); $("#v-photos").scrollTop = y; }, 400); }
+function deleteAlbum(k) {
+  const used = [];
+  for (const sl of new Set(Object.values(data.edits.pages || {}).flatMap((pg) => Object.values(pg.sliders || {})))) if (sl === k) used.push("a slider that was switched to it");
+  if (["home", "vehicles", "exteriors", "interiors", "printing", "lawn-signs", "goalie-mask-wraps", "flatbed-printing", "installation", "company-decals", "paint-protection-film", "tractor-trailer-stripes"].includes(k)) used.push("the photo slider of a page (it would show no photos)");
+  if (!confirm(`Delete the album “${data.photos.albums[k].label || k}”? Its photos stay in the library.${used.length ? "\n\nCareful: it is used by " + used.join(" and ") + "." : ""}`)) return;
+  delete data.photos.albums[k];
+  for (const pg of Object.values(data.edits.pages || {})) for (const [s, v] of Object.entries(pg.sliders || {})) if (v === k) delete pg.sliders[s];
+  if (libState.filter === k) libState.filter = "";
+  touch(); drawLibrary();
+}
+let soon; function drawLibrarySoon(ms = 400) { clearTimeout(soon); soon = setTimeout(() => { const y = $("#v-photos").scrollTop; drawLibrary(); $("#v-photos").scrollTop = y; }, ms); }
 
 // choose photos from the library (single or several)
 function pickPhotos(opts, done) {
@@ -733,22 +1103,22 @@ function pickPhotos(opts, done) {
         if (opts.single) { chosen.splice(0, chosen.length, id); $$(".pick.on", grid).forEach((x) => x.classList.remove("on")); e.currentTarget.classList.add("on"); }
         else if (chosen.includes(id)) { chosen.splice(chosen.indexOf(id), 1); e.currentTarget.classList.remove("on"); } else { chosen.push(id); e.currentTarget.classList.add("on"); }
         ok.disabled = !chosen.length; ok.textContent = opts.single ? "Choose" : `Add ${chosen.length || ""} photo${chosen.length === 1 ? "" : "s"}`;
-      } }, h("img", { src: imgSrc(p.image), alt: "", loading: "lazy" }), h("span", {}, p.title || p.kind || "")));
+      } }, h("img", { src: imgSrc(p.image), alt: "", loading: "lazy" }), h("span", {}, (p.before ? "◧ " : "") + (p.title || p.kind || ""))));
     }
     if (ids.length > st.shown) grid.append(h("button", { type: "button", class: "tb-btn", onclick: () => { st.shown += 80; draw(); } }, "Show more"));
   };
   dlg.innerHTML = "";
   dlg.append(h("div", { class: "dlg-box" },
-    h("div", { class: "dlg-head" }, h("h2", {}, opts.single ? "Choose a photo" : "Add photos"), h("div", { class: "dlg-actions" },
-      h("button", { type: "button", class: "tb-btn", onclick: () => uploadPhotos((ids) => { dlg.close(); done(opts.single ? ids.slice(0, 1) : ids); }) }, "Upload new"),
+    h("div", { class: "dlg-head" }, h("h2", {}, opts.title || (opts.single ? "Choose a photo" : "Add photos")), h("div", { class: "dlg-actions" },
+      h("button", { type: "button", class: "tb-btn", onclick: () => uploadPhotos((ids) => { dlg.close(); done(opts.single ? ids.slice(0, 1) : ids); }, opts.single) }, "Upload new"),
       h("button", { type: "button", class: "tb-btn", onclick: () => dlg.close() }, "Cancel"), ok)),
     h("div", { class: "lib-head" }, ...filterBar(st, draw)), grid));
   draw(); dlg.showModal();
 }
 
 // new photos: shrunk in the browser (longest side 1600 px, JPEG), added to the library, uploaded on Publish
-function uploadPhotos(done) {
-  const input = h("input", { type: "file", accept: "image/*", multiple: true });
+function uploadPhotos(done, single) {
+  const input = h("input", { type: "file", accept: "image/*", multiple: !single });
   input.addEventListener("change", async () => {
     const ids = [];
     toast("Preparing photos…");
@@ -766,16 +1136,16 @@ function uploadPhotos(done) {
         ids.push(id);
       } catch { alert(`${file.name} can't be used as a photo.`); }
     }
-    toast(ids.length ? `${ids.length} photo${ids.length === 1 ? "" : "s"} added. Fill in the customer and description, then Publish.` : "");
+    toast(ids.length ? `${ids.length} photo${ids.length === 1 ? "" : "s"} ready. Fill in the customer and description, then Publish.` : "");
     touch(); if (ids.length) done(ids);
   });
   input.click();
 }
 
-function toast(msg) {
+function toast(msg, ms = 6000) {
   const el = $("#toast"); clearTimeout(toast.t);
   if (!msg) { el.hidden = true; return; }
-  el.textContent = msg; el.hidden = false; toast.t = setTimeout(() => { el.hidden = true; }, 6000);
+  el.textContent = msg; el.hidden = false; toast.t = setTimeout(() => { el.hidden = true; }, ms);
 }
 
 // ---------- views, sign-in, start ----------
@@ -783,7 +1153,7 @@ function show(view) {
   $$(".tab[data-view]").forEach((t) => t.classList.toggle("on", t.dataset.view === view));
   $("#v-pages").hidden = view !== "pages"; $("#v-photos").hidden = view !== "photos";
   $("#page-pick").hidden = view !== "pages";
-  if (view === "photos") drawLibrary();
+  if (view === "photos") drawLibrary(); else render();
 }
 $$(".tab[data-view]").forEach((t) => t.addEventListener("click", () => { stopText(); show(t.dataset.view); }));
 function showLogin() { $("#loading").hidden = true; $("#login").hidden = false; }
@@ -799,10 +1169,11 @@ function showUser() {
   who.append(u.email || "", " ", h("button", { type: "button", class: "tb-link", onclick: () => { if (changeCount() && !confirm("You have unpublished changes. Sign out anyway?")) return; localStorage.removeItem(USER_KEY); location.reload(); } }, "Sign out"));
 }
 $("#page").append(...PAGES.map(([k, , label]) => h("option", { value: k }, label)));
-$("#page").addEventListener("change", (e) => { stopText(); $("#loading").hidden = false; frame.src = pageUrl(e.target.value); });
+$("#page").addEventListener("change", (e) => { stopText(); closePanel(); page = e.target.value; history.replaceState(null, "", "?page=" + page); $("#loading").hidden = false; render(); });
 $("#publish").addEventListener("click", publish);
+$("#undo").addEventListener("click", () => undoRedo(-1));
+$("#redo").addEventListener("click", () => undoRedo(1));
 window.addEventListener("beforeunload", (e) => { if (data.edits && changeCount()) { e.preventDefault(); e.returnValue = "You have unpublished changes."; } });
-frame.addEventListener("load", () => { if (env) setupFrame(); });
 
 async function start() {
   $("#loading").hidden = false;
@@ -811,14 +1182,16 @@ async function start() {
     if (!LOCAL) await accessToken();
     showUser();
     await loadData();
+    tokens = await (await fetch("/admin/raw/tokens.json", { cache: "no-store" })).json();
   } catch (e) {
     if (e.login) return showLogin();
     $("#loading").textContent = "Could not load the site data. " + e.message; return;
   }
   env = new nunjucks.Environment(new nunjucks.WebLoader("/admin/edit/tpl", { async: false, useCache: false }), { autoescape: false });
+  hist = [snap()]; hpos = 0;
   updateStatus();
   const want = new URLSearchParams(location.search).get("page");
-  frame.src = pageUrl(PAGES.some((p) => p[0] === want) ? want : "home");
-  if (location.hash === "#photos") show("photos");
+  page = PAGES.some((p) => p[0] === want) ? want : "home";
+  if (location.hash === "#photos") show("photos"); else render();
 }
 start();

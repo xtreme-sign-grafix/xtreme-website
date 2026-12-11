@@ -23,12 +23,14 @@
     <nav class="tabs" aria-label="Sections">
       <button type="button" class="tab on" data-view="pages">Pages</button>
       <button type="button" class="tab" data-view="photos">Photos</button>
-      <a class="tab" href="/admin/settings/" title="Phone, address, hours, prices, About, reviews, service cards, team">Settings</a>
+      <a class="tab" href="/admin/settings/" title="Phone, address, hours, prices, About page, team">Settings</a>
     </nav>
     <label class="page-pick" id="page-pick"><span>Page</span><select id="page"></select></label>
   </div>
   <div class="tb-right">
     <span id="status" class="status"></span>
+    <button id="undo" class="tb-btn tb-icon" type="button" title="Undo (Ctrl+Z)" disabled>&#8630;</button>
+    <button id="redo" class="tb-btn tb-icon" type="button" title="Redo (Ctrl+Y or Ctrl+Shift+Z)" disabled>&#8631;</button>
     <button id="publish" class="tb-btn tb-primary" disabled>Publish</button>
     <a class="tb-btn" id="view-site" href="/" target="_blank" rel="noopener">View site</a>
     <span id="who" class="who"></span>
@@ -37,6 +39,7 @@
 <main class="stage">
   <section id="v-pages" class="view">
     <iframe id="frame" title="Page preview"></iframe>
+    <aside id="panel" class="panel" hidden></aside>
   </section>
   <section id="v-photos" class="view lib" hidden></section>
   <div id="loading" class="loading">Loading…</div>

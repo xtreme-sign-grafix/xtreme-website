@@ -223,3 +223,14 @@ document.querySelectorAll('.cmp-block').forEach(bl=>{
     na.onload=na.onerror=nb.onload=nb.onerror=done;na.src=b.dataset.a;nb.src=b.dataset.b;
   }));
 });
+
+// Site editor "split" background: top half takes the colour of the block above, bottom half the block below,
+// so an in-between block (like the moving band) sits on the seam.
+function xtBlend(){
+  const bg=el=>{for(let n=el;n&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c))return c}return getComputedStyle(document.body).backgroundColor};
+  document.querySelectorAll('.xb-split').forEach(el=>{
+    const p=el.previousElementSibling,n=el.nextElementSibling;
+    el.style.background='linear-gradient('+(p?bg(p):bg(el.parentElement))+' 50%,'+(n?bg(n):bg(el.parentElement))+' 50%)';
+  });
+}
+xtBlend();window.xtBlend=xtBlend;

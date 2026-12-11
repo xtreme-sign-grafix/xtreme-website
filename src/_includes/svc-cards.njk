@@ -1,5 +1,5 @@
-{#- Home page service cards. Data: src/_data/services.json (visual editor: Everything we do -> Content). -#}
-<ul class="svc-grid" data-src="services">
+{#- Home page service cards. Data: src/_data/services.json (starting content; the site editor can change, add, hide and reorder the cards). -#}
+<ul class="svc-grid">
   {%- for s in services.items %}{% if not s.hidden or editing %}
   <li{% if s.hidden %} class="xt-hid"{% endif %}><a class="svc-card" href="{{ s.link }}" data-card="{{ loop.index0 }}">
     <span class="svc-ph"><img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy"></span>

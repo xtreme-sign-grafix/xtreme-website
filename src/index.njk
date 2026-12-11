@@ -66,15 +66,15 @@ permalink: index.html
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Our services</p><h2 class="display" id="all-svc-h">Everything we do.</h2></div>
-      <p data-src="services">{{ services.intro }}</p>
+      <p>{{ services.intro }}</p>
     </div>
     {% include "svc-cards.njk" %}
   </div>
 </section>
 {# tilted band between the services cards and "No job too big" #}
-<div class="marquee-bridge on-dark" aria-hidden="true">
+<div class="marquee-bridge on-dark" aria-hidden="true" data-xedit>
   <div class="marquee">
-    <div class="marquee-track">
+    <div class="marquee-track" data-xdup="2">
       <span>Fleet graphics</span><span>Full wraps</span><span>Lawn signs</span><span>Colour change</span><span>Paint protection film</span><span>Goalie masks</span><span>Channel letters</span><span>Truck stripes</span><span>Ceramic coating</span><span>Flatbed printing</span><span>Window perf</span><span>Wall graphics</span>
       <span>Fleet graphics</span><span>Full wraps</span><span>Lawn signs</span><span>Colour change</span><span>Paint protection film</span><span>Goalie masks</span><span>Channel letters</span><span>Truck stripes</span><span>Ceramic coating</span><span>Flatbed printing</span><span>Window perf</span><span>Wall graphics</span>
     </div>
@@ -142,9 +142,9 @@ permalink: index.html
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Google reviews</p><h2 class="display">Don't take<br>our word for it.</h2></div>
-      <a class="rv-score" data-src="reviews" href="{{ reviews.link }}" target="_blank" rel="noopener"><b>{{ reviews.rating }}</b><span class="stars" aria-hidden="true">★★★★★</span><small>{{ reviews.count }} reviews on Google</small></a>
+      <a class="rv-score" href="{{ reviews.link }}" target="_blank" rel="noopener"><b>{{ reviews.rating }}</b><span class="stars" aria-hidden="true">★★★★★</span><small>{{ reviews.count }} reviews on Google</small></a>
     </div>
-    <div class="rv-grid reveal" data-src="reviews">
+    <div class="rv-grid reveal">
       {%- for r in reviews.items %}
       <figure class="rv"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{{ r.text }}”</blockquote><figcaption><b>{{ r.name }}</b><small>{{ r.job }}</small></figcaption></figure>
       {%- endfor %}

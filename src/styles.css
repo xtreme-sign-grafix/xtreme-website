@@ -895,3 +895,27 @@ table.zones td:first-child{font-weight:700;white-space:nowrap}
 
 /* Hidden in the site editor: gone for visitors, shown dimmed while editing (admin/edit/frame.css). */
 html:not(.xt-editing) .xt-hid{display:none!important}
+
+/* Site editor: block look (background, text colour, accent), extra button looks, logos */
+.xb-bg{background:var(--xb-bg)!important}
+.xb-fg{color:var(--xb-fg)}
+.xb-fg :where(h1,h2,h3,h4,h5,h6,p,li,summary,blockquote,figcaption,dt,dd,b,strong,small,span,cite,a:not(.btn)):not(.eyebrow):not(.hl):not([class*="c-"]){color:inherit}
+.xb-fg .marquee{color:var(--xb-fg)}
+.xb-ac :where(.eyebrow,.hl,.statband b,.d-num,.stars){color:var(--xb-ac)!important;-webkit-text-stroke-color:var(--xb-ac)}
+.xb-ac .eyebrow::before{background:var(--xb-ac)}
+.xb-ac .marquee{background:var(--xb-ac)}
+.xb-ac .btn-hi{background:var(--xb-ac)}
+.xb-ln .marquee-track span::after{color:var(--xb-ln)}
+.xb-ln :where(hr){border-color:var(--xb-ln)}
+.xb-ln .eyebrow::before{background:var(--xb-ln)}
+.xb-ln .marquee{box-shadow:0 0 0 3px var(--xb-ln)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--hi);color:var(--hi-ink)}
+.btn-custom{background:var(--b-bg,transparent);color:var(--b-fg,currentColor);border-color:var(--b-bg,currentColor)}
+.btn-custom:hover{background:var(--b-hbg,var(--b-bg));color:var(--b-hfg,var(--b-fg));border-color:var(--b-hbg,var(--b-bg,currentColor))}
+.slide.has-ba .ba-before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0)}
+.slide.has-ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.45);pointer-events:none}
+.ba-tag{position:absolute;top:14px;z-index:2;padding:6px 12px;background:rgba(5,5,6,.75);color:#fff;font-weight:800;font-stretch:115%;font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.ba-b{left:14px}.ba-a{right:14px;background:var(--hi);color:var(--hi-ink)}
+.client-row img{display:block;max-height:46px;max-width:160px;width:auto;object-fit:contain}
+img.xt-icon{display:block;object-fit:contain}
