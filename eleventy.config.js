@@ -1,6 +1,6 @@
 // Eleventy builds the site from src/ into _site/.
 //   npm start      -> live preview at http://localhost:8080 + admin panel at http://localhost:8080/admin/
-//   npm run build  -> final files in _site/ (Netlify runs the same build itself, see netlify.toml)
+//   npm run build  -> final files in _site/ (the web host, Cloudflare, runs the same build itself)
 export default function (eleventyConfig) {
   // Files copied as-is
   for (const p of ["src/styles.css", "src/app.js", "src/images", "src/favicon.ico", "src/favicon.png", "src/apple-touch-icon.png",
@@ -32,6 +32,17 @@ export default function (eleventyConfig) {
         if (out.length < buf.length) { fs.writeFileSync(file, out); console.log(`[photos] shrank ${file}: ${Math.round(buf.length / 1024)} KB -> ${Math.round(out.length / 1024)} KB`); }
       }
     }
+  });
+
+  // Clean page addresses on the web host: Cloudflare serves vehicles.html at /vehicles and
+  // redirects every ".html" link there, so links are written as "/vehicles" to skip that detour.
+  // Copies opened straight from disk (OPEN LOCAL VERSION.cmd, BUILD FOR UPLOAD.cmd) and the live
+  // preview (npm start) set PLAIN_HTML_LINKS or run in "serve" mode, and keep "vehicles.html".
+  const cleanLinks = process.env.ELEVENTY_RUN_MODE === "build" && !process.env.PLAIN_HTML_LINKS;
+  eleventyConfig.addTransform("clean-links", function (content) {
+    if (!cleanLinks || !(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/href="([a-z0-9-]+)\.html([#?][^"]*)?"/g,
+      (_, name, rest = "") => `href="/${name === "index" ? "" : name}${rest}"`);
   });
 
   // "204-654-5084" -> "tel:+12046545084"

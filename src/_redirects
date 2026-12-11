@@ -1,18 +1,18 @@
 # Old xtremesign.ca (.cfm) addresses -> new pages, so Google keeps the rankings
-# and old bookmarks/links keep working. Read by Cloudflare Pages and Netlify.
-/index.cfm                  /                          301
-/vehicles.cfm               /vehicles.html             301
-/exteriors.cfm              /exteriors.html            301
-/interiors.cfm              /interiors.html            301
-/misc.cfm                   /printing.html             301
-/installation.cfm           /installation.html         301
-/gallery-vehicles.cfm       /#work                     301
-/gallery-color-change.cfm   /vehicles.html#colour      301
-/gallery-indoor.cfm         /interiors.html            301
-/gallery-outdoor.cfm        /exteriors.html            301
-/gallery-quotes.cfm         /#work                     301
-/contact.cfm                /#contact                  301
-/downloads.cfm              /                          301
+# and old bookmarks/links keep working. Read by Cloudflare Pages (which serves vehicles.html at /vehicles).
+/index.cfm                  /  301
+/vehicles.cfm               /vehicles  301
+/exteriors.cfm              /exteriors  301
+/interiors.cfm              /interiors  301
+/misc.cfm                   /printing  301
+/installation.cfm           /installation  301
+/gallery-vehicles.cfm       /#services  301
+/gallery-color-change.cfm   /vehicles#colour  301
+/gallery-indoor.cfm         /interiors  301
+/gallery-outdoor.cfm        /exteriors  301
+/gallery-quotes.cfm         /#services  301
+/contact.cfm                /#contact  301
+/downloads.cfm              /  301
 # Section renamed Dec 2026 (boss): RV stripes -> Tractor trailer stripes
-/rv-stripes.html            /tractor-trailer-stripes.html  301
-/rv-stripes                 /tractor-trailer-stripes.html  301
+/rv-stripes.html            /tractor-trailer-stripes  301
+/rv-stripes                 /tractor-trailer-stripes  301
