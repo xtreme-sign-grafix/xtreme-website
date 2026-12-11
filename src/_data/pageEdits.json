@@ -21,6 +21,13 @@
         "contact"
       ]
     },
-    "vehicles": {}
+    "vehicles": {},
+    "about": {
+      "blocks": {
+        "b1et4kmp": {
+          "hidden": true
+        }
+      }
+    }
   }
 }
