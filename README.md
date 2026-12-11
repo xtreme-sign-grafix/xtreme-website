@@ -6,7 +6,7 @@ Website of Xtreme Sign & Grafix, Winnipeg. Pages are built with [Eleventy](https
 
 1. Open `https://<site address>/admin/` and log in with your email and password (login by [DecapBridge](https://decapbridge.com); new people are invited there under **Manage collaborators**).
 2. Change what you need and click **Publish → Publish now**.
-3. The change is saved to this GitHub repository and Netlify rebuilds the site in about a minute.
+3. The change is saved to this GitHub repository (github.com/xtreme-sign-grafix/xtreme-website) and the web host rebuilds the site in about a minute.
 
 Admin sections:
 
@@ -23,7 +23,7 @@ Big phone photos are shrunk automatically when the site is built (`eleventy.conf
 | Double-click | What it does |
 |---|---|
 | `START WEBSITE + ADMIN.cmd` | Gets the latest version from GitHub, starts the preview at http://localhost:8080 and the admin at http://localhost:8080/admin/ (no login here; saves go straight into the files). Keep the black window open while you work. |
-| `UPDATE PREVIEW ONLINE.cmd` | Gets edits made online, then sends your changes to GitHub. Netlify rebuilds the site by itself. |
+| `UPDATE PREVIEW ONLINE.cmd` | Gets edits made online, then sends your changes to GitHub. The web host rebuilds the site by itself. |
 | `BUILD FOR UPLOAD.cmd` | Makes the finished static site in `upload/` (for any other host). |
 
 ## What's in this repository

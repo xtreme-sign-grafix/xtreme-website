@@ -2,6 +2,7 @@
 rem Builds a fresh copy of the website into the "Local version" folder and opens it in the browser.
 rem No server and no internet needed to look at it (only the font loads from Google).
 cd /d "%~dp0"
+set "PATH=C:\Program Files\Git\cmd;C:\Program Files\nodejs;%PATH%"
 echo Getting the latest changes...
 git pull --quiet 2>nul
 echo Building the local version...
