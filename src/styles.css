@@ -945,3 +945,10 @@ img.xt-icon{display:block;object-fit:contain}
 main:focus{outline:none}
 /* the menu quote button sits in its own row so the site editor can change its text, link and look */
 .nav-cta{display:contents}
+/* the moving band floats on the join between the blocks above and below: it takes no room of its own,
+   so their colours and textures run right up to it from both sides, wherever the band is moved.
+   With a background chosen in Block look it gets its own strip again. */
+.marquee-bridge{height:16px;padding:0;margin:0;display:flex;align-items:center;background:none;pointer-events:none}
+.marquee-bridge > *{pointer-events:auto;flex:none}
+.marquee-bridge.xb-bg,.marquee-bridge.xb-split{height:auto;padding:28px 0;display:block}
+.marquee-bridge:first-child{padding-top:40px;height:auto;display:block}
