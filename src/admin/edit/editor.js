@@ -980,13 +980,21 @@ function lookPane(b) {
         h("button", { type: "button", class: `xt-tb${bs.sticky ? "" : " on"}`, onclick: () => set({ sticky: false }) }, "Scrolls away (as now)"),
         h("button", { type: "button", class: `xt-tb${bs.sticky ? " on" : ""}`, onclick: () => set({ sticky: true }) }, "Always visible")),
       h("p", { class: "pn-hint" }, "Always visible: the blue strip stays at the top of the screen above the menu while visitors scroll.")) : null,
-    group("Spacing", space("Space above", "spaceTop"), space("Space below", "spaceBottom")),
+    group("Spacing", space("Space above", "spaceTop"), space("Space below", "spaceBottom"),
+      // photo slider next to text: extra spacing can go into the photo instead of empty room
+      [...b.querySelectorAll(".slider")].some((s) => s.parentElement && s.parentElement.children.length > 1) ? h("div", {},
+        h("div", { class: "pn-row" }, h("small", {}, "Auto layout"),
+          h("button", { type: "button", class: `xt-tb${bs.fill ? "" : " on"}`, onclick: () => set({ fill: false }) }, "Off"),
+          h("button", { type: "button", class: `xt-tb${bs.fill ? " on" : ""}`, onclick: () => set({ fill: true }) }, "On")),
+        h("p", { class: "pn-hint" }, bs.fill
+          ? "On: the extra Space above and below goes into the photo, which grows taller. The text spreads to match it: the top line moves up to the top of the photo, the buttons down to its bottom. Phones keep the normal layout."
+          : "Off: Space above and below only adds empty room around the block. Turn On to let the photo grow into that room and the text spread to match it.")) : null),
     group("Whole block",
       h("div", { class: "pn-actions" },
         h("button", { type: "button", class: "tb-btn small", onclick: () => set({ hidden: !bs.hidden }) }, bs.hidden ? "Show the block" : "Hide the block"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
-        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "" }) }, "↺ Original look"))));
+        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "", fill: false }) }, "↺ Original look"))));
 }
 
 // ---------- icons ----------
