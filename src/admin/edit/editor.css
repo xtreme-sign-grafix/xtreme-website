@@ -237,3 +237,8 @@ button,input,select{font:inherit}
 .pn-card,.pn-card-head{min-width:0}
 .pn-card-head .row-tools{flex:none}
 .pn-sum{flex:1 1 0}
+.pn-lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pn-lblrow label{font-size:11.5px;color:var(--muted)}
+.pn-ins{max-width:180px;padding:2px 4px;border-radius:5px;border:1px solid var(--line);background:#000;color:#9ad8ff;font-size:11.5px}
+.pn-links small{color:#7fd3a0;font-size:11.5px}
+.pn-warn{margin:2px 0 0;padding:6px 8px;border-radius:6px;background:#3a2a00;color:#ffd166;font-size:12px;line-height:1.4}

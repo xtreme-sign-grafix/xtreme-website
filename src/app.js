@@ -234,3 +234,6 @@ function xtBlend(){
   });
 }
 xtBlend();window.xtBlend=xtBlend;
+
+// a top bar that stays on screen: the menu bar sits right under it
+(()=>{const tb=document.querySelector('.topbar.xb-sticky');if(!tb)return;const set=()=>document.documentElement.style.setProperty('--tb-h',tb.offsetHeight+'px');set();addEventListener('resize',set)})();

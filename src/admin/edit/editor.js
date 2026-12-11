@@ -35,6 +35,7 @@ const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 const clip = (s, n = 60) => { s = norm(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 
 const PAGES = [
+  ["_shared", "/", "Header & footer (all pages)"],
   ["home", "/", "Home"], ["vehicles", "vehicles", "Vehicle graphics"], ["company-decals", "company-decals", "Company decals"],
   ["paint-protection-film", "paint-protection-film", "Paint protection film"], ["tractor-trailer-stripes", "tractor-trailer-stripes", "Tractor trailer stripes"],
   ["exteriors", "exteriors", "Exteriors (signs)"], ["interiors", "interiors", "Interiors"], ["printing", "printing", "Printing"],
@@ -47,8 +48,17 @@ const SETTINGS_LINKS = {
   lawnSigns: ["Lawn sign prices", "/admin/settings/#/collections/prices/entries/lawnSigns"],
 };
 const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "installation.html", "about.html"];
-const LIST_NAMES = [["flow", "Steps"], ["faq", "Questions"], ["statband", "Numbers"], ["checks", "Checklist"], ["client-row", "Clients"], ["svc-grid", "Service cards"], ["rv-grid", "Reviews"], ["icon-grid", "Tiles"], ["related-row", "Links"], ["pics", "Photos"], ["marquee-track", "Moving text"], ["why-list", "Reasons"], ["certs", "Badges"], ["jump", "Jump links"], ["ba", "Before / after"]];
-const listName = (container) => { const c = " " + (container.className || "") + " "; const m = LIST_NAMES.find(([k]) => c.includes(" " + k + " ")); return m ? m[1] : "Items"; };
+const LIST_NAMES = [["links", "Menu links"], ["dd-menu", "Specialty menu"], ["foot", "Footer columns"], ["foot-nap", "Contact lines"], ["legal", "Bottom line"], ["flow", "Steps"], ["faq", "Questions"], ["statband", "Numbers"], ["checks", "Checklist"], ["client-row", "Clients"], ["svc-grid", "Service cards"], ["rv-grid", "Reviews"], ["icon-grid", "Tiles"], ["related-row", "Links"], ["pics", "Photos"], ["marquee-track", "Moving text"], ["why-list", "Reasons"], ["certs", "Badges"], ["jump", "Jump links"], ["ba", "Before / after"]];
+const listName = (container) => {
+  const c = " " + (container.className || "") + " "; const m = LIST_NAMES.find(([k]) => c.includes(" " + k + " "));
+  if (m) return m[1];
+  const head = container.previousElementSibling; // e.g. a footer column: "Services" heading over its links
+  if (container.tagName === "UL" && head && /^H[2-6]$/.test(head.tagName)) return clip(head.textContent, 24) + " links";
+  return "Items";
+};
+// values from Site settings that texts can show (and keep up to date)
+const TOKEN_NAMES = { phone: "Phone", email: "Email", street: "Street address", streetShort: "Street (short)", postal: "Postal code", fax: "Fax", city: "City", hours: "Hours", fromPrice: "Lowest lawn sign price" };
+const linkedTokens = (html) => [...new Set((tokenize(html).match(/\{(\w+)\}/g) || []).map((x) => x.slice(1, -1)).filter((k) => TOKEN_NAMES[k]))];
 
 // ---------- backend: local files (decap-server) or DecapBridge -> GitHub ----------
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -224,11 +234,11 @@ function pageUrl(key) { const p = PAGES.find((x) => x[0] === key); if (!p || p[1
 async function render() {
   const y = win ? win.scrollY : 0;
   if (!raw[page]) {
-    const r = await fetch(`/admin/raw/${page}.html?v=${Date.now()}`, { cache: "no-store" });
+    const r = await fetch(`/admin/raw/${page === "_shared" ? "home" : page}.html?v=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) { $("#loading").hidden = false; $("#loading").textContent = "This page could not be loaded."; return; }
     raw[page] = await r.text();
   }
-  let html = applyEdits(page, raw[page], data.edits, data.photos, tokens, data.design);
+  let html = applyEdits(page === "_shared" ? "home" : page, raw[page], data.edits, data.photos, tokens, data.design);
   html = html.replace(/<head>/i, `<head><base href="${location.origin}/"><link rel="stylesheet" href="/admin/edit/frame.css">`).replace(/<html([^>]*)>/i, '<html$1 class="xt-editing">');
   frame.onload = () => { setupFrame(); if (y) win.scrollTo(0, y); };
   frame.srcdoc = html;
@@ -246,17 +256,20 @@ function setupFrame() {
   $$("a, img", doc).forEach((a) => a.setAttribute("draggable", "false"));
   $$(".slider[data-album]", main).forEach(renderSlider);
   swapPending(doc);
-  $$(":scope > [data-xb]", main).forEach(decorate);
-  $$("[data-xe]", main).forEach((el) => el.classList.add("xt-editable"));
+  doc.documentElement.classList.toggle("xt-shared-mode", page === "_shared");
+  editBlocks().forEach(decorate);
+  editBlocks().forEach((b) => $$("[data-xe]", b).forEach((el) => el.classList.add("xt-editable")));
   // show everything at once (on the site, these slide in when scrolled to)
   $$(".ba, .car-zones, .spec-grid, .materials, .related-row, .icon-grid, .svc-grid", main).forEach((el) => el.classList.add("seen"));
   $$(".reveal", main).forEach((el) => el.classList.add("in"));
   if (win.xtBlend) win.xtBlend();
   $("#loading").hidden = true;
-  if (panelBlock) { const b = main.querySelector(`:scope > [data-xb="${panelBlock}"]`); if (b) openPanel(b, panelFocus); else closePanel(); }
+  if (panelBlock) refreshPanel();
 }
 function swapPending(root) { for (const img of $$("img", root)) { const p = img.getAttribute("src"); if (pendingImages[p]) { img.dataset.xpath = p; img.src = pendingImages[p]; } } }
-const blockOf = (el) => el.closest("main > [data-xb]");
+// blocks that can be edited now: the page's blocks, or (Header & footer) the top bar, menu bar and footer
+const editBlocks = () => (page === "_shared" ? $$("[data-xshared]", doc) : $$("main > [data-xb]", doc));
+const blockOf = (el) => { const b = el.closest("main > [data-xb], [data-xshared]"); return b && (page === "_shared") === b.hasAttribute("data-xshared") ? b : null; };
 
 function onFrameClick(e) {
   const t = e.target;
@@ -265,6 +278,10 @@ function onFrameClick(e) {
   if (t.closest("summary") && !t.closest("[data-xe]")) e.preventDefault();
   const a = t.closest("a, button[type=submit]");
   if (a && !t.closest("[data-xe]")) { e.preventDefault(); e.stopPropagation(); }
+  if (!blockOf(t) && t.closest("main > [data-xb], [data-xshared]")) {
+    e.preventDefault(); e.stopPropagation();
+    return toast(page === "_shared" ? "This is the page itself. Pick the page in the Page list to change it." : "The top bar, menu and footer are the same on every page. To change them, pick “Header & footer (all pages)” in the Page list.");
+  }
   const unit = t.closest("[data-xe]");
   if (unit) { e.preventDefault(); e.stopPropagation(); if (!unit.isContentEditable) startText(unit); return; }
   const blk = blockOf(t); if (!blk) return;
@@ -293,6 +310,9 @@ const ICON = {
 };
 function blockLabel(b) {
   if (b.querySelector(".marquee")) return "Moving band";
+  if (b.classList.contains("topbar")) return "Top bar (blue strip)";
+  if (b.tagName === "HEADER") return "Menu bar (logo and menu)";
+  if (b.tagName === "FOOTER") return "Footer";
   const head = b.querySelector("h1 .h1-main, h1, h2, h3, .eyebrow, [data-xe]");
   return head ? clip(head.textContent, 48) : (b.classList.contains("marquee-bridge") ? "Moving band" : b.dataset.xb);
 }
@@ -306,8 +326,8 @@ function decorate(b) {
     btn(ICON.gear, "Content", () => openPanel(b)),
     btn(ICON.look, "Block look: background, colours, spacing", () => openPanel(b, "look")),
     btn(bs.hidden ? ICON.eye : ICON.eyeOff, bs.hidden ? "Show block" : "Hide block", () => setBlock(b, { hidden: !bs.hidden })),
-    btn(ICON.up, "Move block up", () => moveBlock(b, -1)),
-    btn(ICON.down, "Move block down", () => moveBlock(b, 1))));
+    b.hasAttribute("data-xshared") ? null : btn(ICON.up, "Move block up", () => moveBlock(b, -1)),
+    b.hasAttribute("data-xshared") ? null : btn(ICON.down, "Move block down", () => moveBlock(b, 1))));
   if (bs.hidden) b.prepend(h("div", { class: "xt-ui xt-hiddenbanner" }, "Hidden block: visitors don't see it"));
 }
 function setBlock(b, change) {
@@ -323,6 +343,7 @@ function setBlock(b, change) {
   look.cls.split(" ").filter(Boolean).forEach((c) => b.classList.add(c));
   look.style.split(";").filter(Boolean).forEach((d) => { const [p, v] = d.split(":"); b.style.setProperty(p, v); });
   if (bs.bg !== "split") b.style.background = "";
+  b.classList.toggle("xb-sticky", !!bs.sticky);
   if (win.xtBlend) win.xtBlend();
   decorate(b); touch();
 }
@@ -392,7 +413,7 @@ let itemBar = null, barItem = null, barTimer;
 function onItemHover(e) {
   if (editing) return;
   if (e.target.closest(".xt-itembar")) { clearTimeout(barTimer); return; }
-  const it = e.target.closest("[data-xli]");
+  const it = blockOf(e.target) && e.target.closest("[data-xli]");
   if (!it) { clearTimeout(barTimer); barTimer = setTimeout(() => { itemBar?.remove(); itemBar = null; barItem = null; }, 400); return; }
   clearTimeout(barTimer);
   if (it === barItem) return;
@@ -500,6 +521,8 @@ function stopText() {
   el.contentEditable = "false"; el.classList.remove("xt-active");
   el.removeEventListener("input", onInput); el.removeEventListener("keydown", onKey); el.removeEventListener("paste", onPaste);
   editing = null; tbar?.remove(); tbar = null; tip.hide();
+  const lost = linkedTokens(el.dataset.xorig || "").filter((k) => !linkedTokens(el.innerHTML).includes(k));
+  if (lost.length) toast(`⚠ This text no longer shows the ${lost.map((k) => TOKEN_NAMES[k].toLowerCase()).join(" and ")} from Settings, so a later change in Settings will not reach it. Undo (Ctrl+Z) links it again.`, 9000);
 }
 document.addEventListener("mousedown", (e) => { if (!e.target.closest("dialog, #panel")) stopText(); });
 function showTextBar() {
@@ -605,9 +628,9 @@ const FIELD_NAMES = (el) => {
   if (t === "P") return "Text";
   return "Text";
 };
-const ONE = { Steps: "step", Questions: "question", Numbers: "number", Checklist: "line", Clients: "client", "Service cards": "card", Reviews: "review", Tiles: "tile", Links: "link", Photos: "photo", "Moving text": "word", Reasons: "reason", Badges: "badge", "Jump links": "link", Items: "item" };
+const ONE = { "Menu links": "link", "Specialty menu": "link", "Footer columns": "column", "Contact lines": "line", "Bottom line": "part", Steps: "step", Questions: "question", Numbers: "number", Checklist: "line", Clients: "client", "Service cards": "card", Reviews: "review", Tiles: "tile", Links: "link", Photos: "photo", "Moving text": "word", Reasons: "reason", Badges: "badge", "Jump links": "link", Items: "item" };
 const IMG_LINK = /\.(jpe?g|png|webp|gif|avif)$/i;
-const imgLabel = (img) => img.classList.contains("cmp-b") ? "Before photo" : img.classList.contains("cmp-a") ? "After photo" : "Photo";
+const imgLabel = (img) => img.classList.contains("logo") ? "Logo" : img.classList.contains("cmp-b") ? "Before photo" : img.classList.contains("cmp-a") ? "After photo" : "Photo";
 
 function group(title, ...kids) { return h("section", { class: "pn-sec" }, h("h3", {}, title), ...kids); }
 function hoverLink(field, el) {
@@ -620,7 +643,7 @@ function closePanel() {
 }
 function refreshPanel() {
   if (!panelBlock || !doc) return;
-  const b = doc.querySelector(`main > [data-xb="${panelBlock}"]`);
+  const b = editBlocks().find((x) => x.dataset.xb === panelBlock);
   if (!b) return closePanel();
   const y = panel.querySelector(".pn-body")?.scrollTop || 0;
   const open = $$(".pn-card.open", panel).map((c) => c.dataset.key);
@@ -664,8 +687,9 @@ function contentPane(b) {
   const imgs = $$("img[data-xi]", b).filter((x) => !inList(x) && !inSlider(x));
   if (imgs.length) wrap.append(group("Photos", h("p", { class: "pn-hint" }, "Swap a photo for one from the photo library (its description comes along) or upload a new one."), imgs.map(photoCard)));
   for (const sl of $$(".slider[data-album]", b)) wrap.append(sliderSection(sl));
-  const containers = [...new Set($$("[data-xli]", b).filter((it) => !it.parentElement.closest("[data-xli]")).map((it) => it.parentElement))];
-  for (const c of containers) wrap.append(listGroup(c));
+  const firsts = new Map(); // one group per list (a container can hold two lists, e.g. the menu around "Specialty")
+  for (const it of $$("[data-xli]", b)) if (!it.parentElement.closest("[data-xli]") && !firsts.has(it.dataset.xli)) firsts.set(it.dataset.xli, it);
+  for (const it of firsts.values()) wrap.append(listGroup(it.parentElement, it.dataset.xli));
   const srcs = [...new Set($$("[data-src]", b).map((x) => x.dataset.src))].filter((s) => SETTINGS_LINKS[s]);
   if (srcs.length) wrap.append(group("From Site settings", h("p", { class: "pn-hint" }, "Some parts of this block come from Site settings, so they stay the same on every page that shows them."),
     h("div", { class: "pn-actions" }, srcs.map((s) => h("a", { class: "tb-btn small", href: SETTINGS_LINKS[s][1] }, "Edit " + SETTINGS_LINKS[s][0] + " →")))));
@@ -684,25 +708,41 @@ function textInput(el, label) {
   ed.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ")); });
   ed.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
   ed.addEventListener("focus", () => { $$(".pn-fmt", panel).forEach((x) => { if (x !== bar) x.hidden = true; }); showBar(); el.scrollIntoView({ block: "center", behavior: "smooth" }); });
-  const field = h("div", { class: `pn-field${el.classList.contains("xt-hid") ? " is-hidden" : ""}` }, h("label", {}, label || FIELD_NAMES(el)), ed, bar);
+  const had = linkedTokens(el.dataset.xorig);
+  const links = h("div", { class: "pn-links" });
+  const warn = h("p", { class: "pn-warn", hidden: true });
+  const showLinks = () => {
+    const now = linkedTokens(el.innerHTML), lost = had.filter((k) => !now.includes(k));
+    links.innerHTML = "";
+    if (now.length) links.append(h("small", {}, "From Settings: " + now.map((k) => TOKEN_NAMES[k]).join(", ") + " (updates by itself)"));
+    warn.hidden = !lost.length;
+    warn.textContent = lost.length ? `⚠ This text no longer shows the ${lost.map((k) => TOKEN_NAMES[k].toLowerCase()).join(" and ")} from Settings. If it changes in Settings later, this text will NOT change. To link it again, use “Insert from Settings”, or Undo.` : "";
+  };
+  const ins = h("select", { class: "pn-ins", title: "Put a value from Site settings here. It stays linked: when it changes in Settings, this text changes too.", onchange: (e) => {
+    const k = e.target.value; e.target.value = ""; if (!k) return;
+    ed.focus(); document.execCommand("insertText", false, String(tokens[k]));
+  } }, h("option", { value: "" }, "Insert from Settings…"), Object.entries(TOKEN_NAMES).filter(([k]) => tokens[k]).map(([k, n]) => h("option", { value: k }, `${n}: ${tokens[k]}`)));
+  ed.addEventListener("input", showLinks);
+  showLinks();
+  const field = h("div", { class: `pn-field${el.classList.contains("xt-hid") ? " is-hidden" : ""}` }, h("div", { class: "pn-lblrow" }, h("label", {}, label || FIELD_NAMES(el)), ins), ed, links, warn, bar);
   hoverLink(field, el); cardFor.set(el, field);
   return field;
 }
 
 // one list: steps, questions, numbers, reviews, clients… each item its own card
-function listGroup(container) {
-  const items = $$(":scope > [data-xli]", container);
+function listGroup(container, key) {
+  const items = $$(`:scope > [data-xli="${key}"]`, container);
   const name = listName(container), one = ONE[name] || "item";
   const r0 = items[0].getBoundingClientRect(), r1 = items[1] && items[1].getBoundingClientRect();
   const across = !!r1 && Math.abs(r1.top - r0.top) < 8;
   const cards = h("div", { class: "pn-cards" });
   items.forEach((it, i) => cards.append(itemCard(it, i, items.length, one, across, container)));
   sortable(cards, (from, to) => {
-    const its = $$(":scope > [data-xli]", container), m = its[from], ref = its[to];
+    const its = $$(`:scope > [data-xli="${key}"]`, container), m = its[from], ref = its[to];
     if (from < to) ref.after(m); else ref.before(m);
     commitList(m); refreshPanel();
   });
-  const add = () => { const last = $$(":scope > [data-xli]", container).pop(); itemOp(last, "copy"); const c = $$(".pn-card", cards.closest(".pn-sec") ? panel : panel); setTimeout(() => { const nc = $$(`.pn-card[data-list="${last.dataset.xli}"]`, panel).pop(); nc?.classList.add("open"); nc?.scrollIntoView({ block: "center" }); }, 40); };
+  const add = () => { const last = $$(`:scope > [data-xli="${key}"]`, container).pop(); itemOp(last, "copy"); const c = $$(".pn-card", cards.closest(".pn-sec") ? panel : panel); setTimeout(() => { const nc = $$(`.pn-card[data-list="${last.dataset.xli}"]`, panel).pop(); nc?.classList.add("open"); nc?.scrollIntoView({ block: "center" }); }, 40); };
   return group(`${name} (${items.length})`,
     h("p", { class: "pn-hint" }, `Each ${one} is a card: open it to change it. Drag ⠿ or use the arrows to change the order. On the page, point at a ${one} for the same tools.`),
     cards,
@@ -848,9 +888,18 @@ function photoCard(img) {
     h("div", {}, h("b", {}, imgLabel(img)), h("small", {}, img.alt || "(no description)"),
       h("div", { class: "pn-actions" },
         h("button", { type: "button", class: "tb-btn small", onclick: () => pickPhotos({ single: true }, ([id]) => { setImage(img, id); refreshPanel(); }) }, "Choose from library"),
+        img.classList.contains("logo")
+          ? h("button", { type: "button", class: "tb-btn small", title: "PNG with a see-through background or SVG works best", onclick: () => uploadIcon((icon) => { setLogoImage(img, icon); refreshPanel(); }, 800) }, "Upload a logo")
+          : h("button", { type: "button", class: "tb-btn small", onclick: () => uploadPhotos(([id]) => { setImage(img, id); refreshPanel(); }, true) }, "Upload new"),
         !inside && k && (pe().images || {})[k] ? h("button", { type: "button", class: "tb-btn small", onclick: () => { delete part("images")[k]; touch(); render(); } }, "↺ Original") : null)));
   hoverLink(cell, img); cardFor.set(img, cell);
   return cell;
+}
+function setLogoImage(img, icon) {
+  img.src = icon.src; if (icon.path) img.dataset.xpath = icon.path;
+  img.removeAttribute("srcset");
+  if (outerItem(img)) return commitList(img);
+  part("images")[img.dataset.xi] = { src: icon.path || icon.src, alt: img.alt }; touch();
 }
 function setImage(img, id) {
   const p = data.photos.items[id]; if (!p) return;
@@ -925,12 +974,17 @@ function lookPane(b) {
       c(band ? "Band colour" : "Accent colour (small labels, highlighted words, numbers)", "accent"),
       c(band ? "Stars between the words, edge line" : "Line colour (lines next to small labels)", "line"),
       h("p", { class: "pn-hint" }, "Palette colours keep the site consistent. Other… lets you pick any colour.")),
+    b.classList.contains("topbar") ? group("When the page scrolls",
+      h("div", { class: "pn-actions" },
+        h("button", { type: "button", class: `xt-tb${bs.sticky ? "" : " on"}`, onclick: () => set({ sticky: false }) }, "Scrolls away (as now)"),
+        h("button", { type: "button", class: `xt-tb${bs.sticky ? " on" : ""}`, onclick: () => set({ sticky: true }) }, "Always visible")),
+      h("p", { class: "pn-hint" }, "Always visible: the blue strip stays at the top of the screen above the menu while visitors scroll.")) : null,
     group("Spacing", space("Space above", "spaceTop"), space("Space below", "spaceBottom")),
     group("Whole block",
       h("div", { class: "pn-actions" },
         h("button", { type: "button", class: "tb-btn small", onclick: () => set({ hidden: !bs.hidden }) }, bs.hidden ? "Show the block" : "Hide the block"),
-        h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
-        h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
+        b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
+        b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
         h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "" }) }, "↺ Original look"))));
 }
 

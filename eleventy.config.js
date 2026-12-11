@@ -52,7 +52,7 @@ export default function (eleventyConfig) {
     const site = read("site.json"), lawn = read("lawnSigns.json");
     const all = lawn.sizes.flatMap((x) => Object.values(x.single).map(Number)).filter((n) => n > 0);
     const tokens = { phone: site.phone, tel: "tel:+1" + String(site.phone).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), email: site.email,
-      street: site.street, streetShort: site.streetShort, postal: site.postal, fax: site.fax, fromPrice: "$" + Math.min(...all).toFixed(2) };
+      street: site.street, streetShort: site.streetShort, postal: site.postal, fax: site.fax, city: site.city, hours: site.hoursShort, fromPrice: "$" + Math.min(...all).toFixed(2) };
     const page = this.page.fileSlug === "" || this.page.fileSlug === "index" ? "home" : this.page.fileSlug;
     // the page as the templates wrote it, before the editor's changes: the site editor starts from this copy
     const path = await import("node:path");

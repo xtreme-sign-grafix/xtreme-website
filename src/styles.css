@@ -909,6 +909,9 @@ html:not(.xt-editing) .xt-hid{display:none!important}
 .xb-ln :where(hr){border-color:var(--xb-ln)}
 .xb-ln .eyebrow::before{background:var(--xb-ln)}
 .xb-ln .marquee{box-shadow:0 0 0 3px var(--xb-ln)}
+/* top bar that stays on screen (site editor: Header & footer -> top bar -> Block look) */
+.topbar.xb-sticky{position:sticky;top:0;z-index:51}
+.topbar.xb-sticky + header.nav{top:var(--tb-h,36px)}
 .btn-white{background:#fff;color:var(--ink)}
 .btn-white:hover{background:var(--hi);color:var(--hi-ink)}
 .btn-custom{background:var(--b-bg,transparent);color:var(--b-fg,currentColor);border-color:var(--b-bg,currentColor)}

@@ -1,5 +1,5 @@
 /* Site editor tools drawn on top of the page inside the frame (added by the site editor at /admin/). */
-.xt-editing [data-xb]{position:relative;outline:1px dashed transparent;outline-offset:-1px;transition:outline-color .15s}
+.xt-editing [data-xb]{outline:1px dashed transparent;outline-offset:-1px;transition:outline-color .15s}
 .xt-editing [data-xb]:hover{outline-color:rgba(35,189,246,.55)}
 .xt-blockbar{position:absolute;left:4px;top:4px;z-index:50;display:flex;flex-direction:column;gap:4px;padding:4px;background:#000;border:1px solid #333;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);font:600 13px/1 system-ui,sans-serif;opacity:0;transition:opacity .15s}
 [data-xb]:hover > .xt-blockbar,.xt-blockbar:focus-within{opacity:1}
@@ -39,3 +39,9 @@
 .xt-editing .marquee:hover .marquee-track{animation-play-state:paused}
 .xt-editing .marquee-bridge{pointer-events:auto}
 .xt-editing [data-xcopy]{cursor:pointer}
+
+/* blocks hold their tool bar; the sticky menu bar and a sticky top bar keep sticking */
+.xt-editing [data-xb]:not(header):not(.xb-sticky){position:relative}
+/* Header & footer mode: the page itself is dimmed */
+.xt-shared-mode main{opacity:.4}
+.xt-shared-mode [data-xshared]{outline:1px dashed rgba(35,189,246,.35);outline-offset:-1px}

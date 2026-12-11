@@ -24,8 +24,10 @@ backend:
 logo_url: /logo.png
 editor:
   preview: false
-media_folder: "src/images/uploads"
-public_folder: "images/uploads"
+# Media = the picture files of the site (src/images). Settings fields with a photo pick from here.
+# The photo library with customers, descriptions and albums is the site editor's Photos tab (/admin/ -> Photos).
+media_folder: "src/images"
+public_folder: "images"
 
 collections:
   - name: "settings"
@@ -62,7 +64,7 @@ collections:
         label: "About page"
         file: "src/_data/about.json"
         fields:
-          - { label: "Big photo at the top", name: "heroImage", widget: "image", media_folder: "/src/images/uploads", public_folder: "images/uploads", hint: "A photo of the shop or the team at work looks best. Landscape, at least 1600 px wide." }
+          - { label: "Big photo at the top", name: "heroImage", widget: "image", hint: "A photo of the shop or the team at work looks best. Landscape, at least 1600 px wide." }
           - { label: "What's in the big photo (for Google and screen readers)", name: "heroAlt", widget: "string" }
           - { label: "Small caption on the big photo", name: "heroCaption", widget: "string", hint: "e.g. Inside the shop" }
           - { label: "Intro line under the heading", name: "lede", widget: "text" }
