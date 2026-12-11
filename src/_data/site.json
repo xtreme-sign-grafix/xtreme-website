@@ -3,10 +3,9 @@
   "url": "https://xtremesign.ca",
   "phone": "204-654-5084",
   "email": "info@xtremesign.ca",
-  "fax": "204-338-7735",
   "street": "1644 Church Avenue",
   "streetShort": "1644 Church Ave",
-  "city": "Winnipeg",
+  "city": "Calgary",
   "province": "MB",
   "postal": "R2X 1G8",
   "hoursShort": "Mon–Fri 8:00–4:30",
@@ -16,5 +15,6 @@
   "instagram": "https://www.instagram.com/xtreme_carwrapping/",
   "facebook": "https://www.facebook.com/Xtreme-Sign-Grafix-354327031261303/",
   "quoteFormKey": "6b34a300-7589-463b-9c2d-a05742709793",
-  "hideFromGoogle": true
+  "hideFromGoogle": true,
+  "fax": "204-338-7735"
 }
