@@ -1,12 +1,12 @@
 # Admin panel (Decap CMS).
 # Online:  https://<site address>/admin/  -> log in with email + password (DecapBridge). Every save is
-#          committed to GitHub (xtremesign/xtreme-website) and Netlify rebuilds the site in about a minute.
+#          committed to GitHub (xtreme-sign-grafix/xtreme-website) and the host rebuilds the site in about a minute.
 #          Invite people in the DecapBridge dashboard, "Manage collaborators".
 # On this computer (START WEBSITE + ADMIN.cmd): local_backend saves straight into the files, no login.
 local_backend: true
 backend:
   name: git-gateway
-  repo: xtremesign/xtreme-website
+  repo: xtreme-sign-grafix/xtreme-website
   branch: main
   identity_url: https://auth.decapbridge.com/sites/57bca1bb-0356-48e5-ab41-28c60d176ef5
   gateway_url: https://gateway.decapbridge.com

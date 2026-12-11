@@ -7,3 +7,6 @@ upload/
 4 website/
 _old-static/
 *.zip
+
+# local copy for viewing without a server (double-click OPEN LOCAL VERSION.cmd)
+Local version/
