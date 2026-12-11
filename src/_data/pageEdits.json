@@ -1,5 +1,14 @@
 {
   "pages": {
-    "home": {}
+    "home": {
+      "blocks": {
+        "b1wkk6r6": {
+          "bg": "ink",
+          "spaceTop": "XL",
+          "spaceBottom": "XL"
+        }
+      }
+    },
+    "vehicles": {}
   }
 }
