@@ -986,15 +986,17 @@ function lookPane(b) {
         h("div", { class: "pn-row" }, h("small", {}, "Auto layout"),
           h("button", { type: "button", class: `xt-tb${bs.fill ? "" : " on"}`, onclick: () => set({ fill: false }) }, "Off"),
           h("button", { type: "button", class: `xt-tb${bs.fill ? " on" : ""}`, onclick: () => set({ fill: true }) }, "On")),
+        bs.fill ? h("div", { class: "pn-row" }, h("small", {}, "Photo height"),
+          ...[["", "Auto"], ["S", "S"], ["M", "M"], ["L", "L"], ["XL", "XL"]].map(([k, t]) => h("button", { type: "button", class: `xt-tb${(bs.grow || "") === k ? " on" : ""}`, onclick: () => set({ grow: k }) }, t))) : null,
         h("p", { class: "pn-hint" }, bs.fill
-          ? "On: the extra Space above and below goes into the photo, which grows taller. The text spreads to match it: the top line moves up to the top of the photo, the buttons down to its bottom. Phones keep the normal layout."
-          : "Off: Space above and below only adds empty room around the block. Turn On to let the photo grow into that room and the text spread to match it.")) : null),
+          ? "On: the photo and the text are the same height. The text stays together at the top, level with the photo, and the buttons go to the photo's bottom. Photo height makes the photo taller (Auto = as tall as the text). Space above and below still set the margins. Phones keep the normal layout."
+          : "Off: the photo keeps its normal size. Turn On to make it taller and line the text up with it.")) : null),
     group("Whole block",
       h("div", { class: "pn-actions" },
         h("button", { type: "button", class: "tb-btn small", onclick: () => set({ hidden: !bs.hidden }) }, bs.hidden ? "Show the block" : "Hide the block"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
-        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "", fill: false }) }, "↺ Original look"))));
+        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "", fill: false, grow: "" }) }, "↺ Original look"))));
 }
 
 // ---------- icons ----------

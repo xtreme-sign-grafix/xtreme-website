@@ -232,6 +232,11 @@ function xtBlend(){
     const p=el.previousElementSibling,n=el.nextElementSibling;
     el.style.background='linear-gradient('+(p?bg(p):bg(el.parentElement))+' 50%,'+(n?bg(n):bg(el.parentElement))+' 50%)';
   });
+  // the moving band's own space: each half looks like the neighbouring block (its colour, or see-through if it has none)
+  const own=el=>{if(!el)return 'transparent';const c=getComputedStyle(el).backgroundColor;return c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c)?c:'transparent'};
+  document.querySelectorAll('.marquee-bridge:not(.xb-split):not(.xb-bg)').forEach(el=>{
+    el.style.background='linear-gradient('+own(el.previousElementSibling)+' 50%,'+own(el.nextElementSibling)+' 50%)';
+  });
 }
 xtBlend();window.xtBlend=xtBlend;
 
