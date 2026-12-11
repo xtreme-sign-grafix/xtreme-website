@@ -1,0 +1,37 @@
+{
+  "note": "Design presets for the visual editor (/admin/edit/). Each preset has a CSS class in styles.css (section VISUAL EDITOR PRESETS). Hints show when you hover a choice in the editor.",
+  "sizes": {
+    "heading": [
+      { "key": "S", "px": "24–28", "en": "Small heading: card titles, small sub-headings inside a block.", "ru": "Маленький заголовок: названия карточек, подзаголовки внутри блока." },
+      { "key": "M", "px": "32–44", "en": "Section heading (like \"Everything we do.\"). The usual choice for a block title.", "ru": "Заголовок раздела (как «Everything we do.»). Обычный выбор для заголовка блока." },
+      { "key": "L", "px": "36–48", "en": "Page title on inner pages (Vehicles, Printing…). One per page.", "ru": "Заголовок страницы на внутренних страницах (Vehicles, Printing…). Один на страницу." },
+      { "key": "XL", "px": "34–62", "en": "The biggest text on the site: only the main home page title. Don't use it anywhere else.", "ru": "Самый крупный текст сайта: только главный заголовок на главной. Больше нигде не использовать." }
+    ],
+    "text": [
+      { "key": "S", "px": "13–14", "en": "Small print: captions, notes, labels above headings.", "ru": "Мелкий текст: подписи, примечания, надписи над заголовками." },
+      { "key": "M", "px": "16–17", "en": "Normal paragraph text. Use this for most text.", "ru": "Обычный текст абзаца. Используйте для большинства текста." },
+      { "key": "L", "px": "17–19", "en": "Intro line under a big heading (one or two sentences).", "ru": "Вводная строка под большим заголовком (одно-два предложения)." },
+      { "key": "XL", "px": "20–24", "en": "Highlighted statement or short quote. Use rarely.", "ru": "Выделенная фраза или короткая цитата. Использовать редко." }
+    ]
+  },
+  "colors": [
+    { "key": "white", "hex": "#ffffff", "en": "White: main text on the dark background (headings, important text).", "ru": "Белый: основной текст на тёмном фоне (заголовки, важный текст)." },
+    { "key": "soft", "hex": "#cacad0", "en": "Soft grey: normal paragraph text on dark, easier on the eyes than white.", "ru": "Светло-серый: обычный текст абзацев на тёмном фоне, мягче белого." },
+    { "key": "muted", "hex": "#a2a2a9", "en": "Muted grey: secondary text, captions, small notes.", "ru": "Приглушённый серый: второстепенный текст, подписи, примечания." },
+    { "key": "cyan", "hex": "#23BDF6", "en": "Brand cyan (accent): grabs attention. Highlighted words, labels, the main button. Use sparingly.", "ru": "Фирменный голубой (акцент): привлекает внимание. Выделенные слова, надписи, главная кнопка. Использовать понемногу." },
+    { "key": "indigo", "hex": "#344295", "en": "Brand blue (indigo): accents on LIGHT backgrounds, links and labels on white.", "ru": "Фирменный синий (индиго): акценты на СВЕТЛОМ фоне, ссылки и надписи на белом." },
+    { "key": "navy", "hex": "#242048", "en": "Brand navy: text on cyan or light backgrounds.", "ru": "Фирменный тёмно-синий: текст на голубом или светлом фоне." },
+    { "key": "ink", "hex": "#050506", "en": "Site black: text on light backgrounds.", "ru": "Чёрный сайта: текст на светлом фоне." }
+  ],
+  "customColorWarning": {
+    "en": "The site uses a fixed brand palette. Extra colours make pages look patchy and can be hard to read. Please pick one of the ready colours unless you really need this one.",
+    "ru": "У сайта есть фирменная палитра. Лишние цвета делают страницы пёстрыми и бывают плохо читаемы. Пожалуйста, выбирайте из готовых цветов, если этот цвет не нужен по-настоящему."
+  },
+  "spacing": [
+    { "key": "0", "en": "None: the block touches the one next to it.", "ru": "Нет: блок вплотную к соседнему." },
+    { "key": "S", "en": "Small (about 24 px): for blocks that belong together.", "ru": "Маленький (около 24 px): для блоков, которые идут одной группой." },
+    { "key": "M", "en": "Normal (about 48–64 px). The usual choice.", "ru": "Обычный (около 48–64 px). Стандартный выбор." },
+    { "key": "L", "en": "Large (about 96 px): to separate a new topic.", "ru": "Большой (около 96 px): чтобы отделить новую тему." },
+    { "key": "XL", "en": "Extra large (about 140 px): rare, for a dramatic pause.", "ru": "Очень большой (около 140 px): редко, для заметной паузы." }
+  ]
+}

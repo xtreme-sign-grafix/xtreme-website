@@ -1,0 +1,5 @@
+{#- Helpers shared by the editable blocks (also used by the visual editor in the browser).
+    A text field is { html, size (S/M/L/XL or empty = block default), color (preset key, "custom" or empty), custom (#hex), hidden }. -#}
+{%- macro tc(f, kind) -%}{% if f.size %} fs-{{ kind }}-{{ f.size | lower }}{% endif %}{% if f.color %} c-{{ f.color }}{% endif %}{% if f.hidden %} xt-field-hidden{% endif %}{%- endmacro -%}
+{%- macro st(f) -%}{% if f.color == "custom" and f.custom %} style="color:{{ f.custom }}"{% endif %}{%- endmacro -%}
+{%- macro sp(b) -%}{% if b.spaceTop %} pt-{{ b.spaceTop | lower }}{% endif %}{% if b.spaceBottom %} pb-{{ b.spaceBottom | lower }}{% endif %}{% if b.hidden %} xt-block-hidden{% endif %}{%- endmacro -%}

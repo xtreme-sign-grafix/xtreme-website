@@ -8,6 +8,8 @@ Website of Xtreme Sign & Grafix, Winnipeg. Pages are built with [Eleventy](https
 2. Change what you need and click **Publish → Publish now**.
 3. The change is saved to this GitHub repository (github.com/xtreme-sign-grafix/xtreme-website) and the web host rebuilds the site in about a minute.
 
+**Visual editor (new, home page top block so far):** open `https://<site address>/admin/edit/` (same login). The page opens with tools on it: click a text to retype it and pick a size, colour or accent; hover a block for **Content** (all texts, buttons and photos in one window), **Spacing** and **Hide**; then **Publish**. Sizes, colours and spacings come from `src/_data/design.json`, each with a note on when to use it. On this computer it works at http://localhost:8080/admin/edit/ and saves into the files.
+
 Admin sections:
 
 - **Contact & business info**: phone, email, address, hours, social links (updates every page and Google's business markup), and the **Hide the site from Google** switch.

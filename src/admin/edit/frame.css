@@ -1,0 +1,29 @@
+/* Visual editor tools drawn on top of the page inside the frame (only loaded by /admin/edit/). */
+.xt-editing [data-block]{position:relative;outline:1px dashed transparent;outline-offset:-1px;transition:outline-color .15s}
+.xt-editing [data-block]:hover{outline-color:rgba(35,189,246,.55)}
+.xt-blockbar{position:absolute;left:4px;top:4px;z-index:50;display:flex;flex-direction:column;gap:4px;padding:4px;background:#000;border:1px solid #333;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.5);font:600 13px/1 system-ui,sans-serif;opacity:0;transition:opacity .15s}
+[data-block]:hover > .xt-blockbar,.xt-blockbar:focus-within{opacity:1}
+.xt-bname{display:none}
+.xt-blockbar button{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:6px;background:#1c1c22;color:#fff;cursor:pointer;font:inherit}
+.xt-blockbar button span{position:absolute;left:42px;top:50%;transform:translateY(-50%);padding:6px 9px;border-radius:6px;background:#23BDF6;color:#242048;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.xt-blockbar button:hover span{opacity:1}
+.xt-blockbar button:hover{background:#23BDF6;color:#242048}
+.xt-hiddenbanner{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.55) 0 14px,rgba(0,0,0,.7) 14px 28px);color:#ffd166;font:700 15px system-ui,sans-serif;letter-spacing:.04em;pointer-events:none}
+.xt-editable{cursor:text;outline:1px dashed transparent;outline-offset:4px;border-radius:2px}
+.xt-editable:hover{outline-color:rgba(35,189,246,.8)}
+.xt-editable.xt-active{outline:2px solid #23BDF6;outline-offset:4px;cursor:text}
+.xt-field-hidden{opacity:.3!important;outline:1px dashed #ffd166!important}
+[data-btn],[data-slide]{cursor:pointer}
+.xt-textbar,.xt-spacepop{position:absolute;z-index:1000;display:flex;flex-wrap:wrap;gap:8px;max-width:min(760px,calc(100vw - 16px));padding:8px;background:#0b0b0d;border:1px solid #333;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.6);font:13px/1 system-ui,sans-serif;color:#fff;text-transform:none;letter-spacing:0;font-stretch:100%}
+.xt-spacepop{flex-direction:column}
+.xt-grp{display:flex;align-items:center;gap:4px;padding-right:8px;border-right:1px solid #2c2c33}
+.xt-grp:last-child{border-right:0;padding-right:0}
+.xt-grp small{color:#a2a2a9;font-size:11px;margin-right:4px;min-width:30px}
+.xt-tb{min-width:30px;height:30px;padding:0 8px;border:1px solid #2c2c33;border-radius:6px;background:#1c1c22;color:#fff;cursor:pointer;font:600 12.5px system-ui,sans-serif}
+.xt-tb:hover{border-color:#777}
+.xt-tb.on{border-color:#23BDF6;box-shadow:0 0 0 1px #23BDF6 inset}
+.xt-tb.xt-sw{width:26px;min-width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #444}
+.xt-tb.xt-sw.on{border-color:#fff;box-shadow:0 0 0 2px #23BDF6}
+.xt-hl{color:#23BDF6;font-weight:800}
+.xt-ol{color:transparent;-webkit-text-stroke:1px #fff;font-weight:900}
+.xt-tip{position:absolute;z-index:1001;max-width:300px;padding:8px 10px;background:#fff;color:#111;border-radius:6px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;text-transform:none;letter-spacing:0}

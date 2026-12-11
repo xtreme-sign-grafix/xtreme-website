@@ -97,6 +97,7 @@ nav.links .dd-menu a:hover{background:var(--ink-3);color:#fff}
 .hero h1{font-size:clamp(34px,4.1vw,62px);margin-top:16px;line-height:.96}
 .hero h1 .hl{color:var(--hi)}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px #fff}
+.hero h1 .h1-main{display:block}
 .hero p.lede{max-width:520px;font-size:clamp(16px,1.5vw,18px);color:#cacad0;margin:18px 0 24px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
 .brand-line{font-weight:800;font-stretch:115%;font-size:clamp(18px,1.8vw,24px);letter-spacing:.02em;margin-bottom:10px;background:linear-gradient(90deg,#fff 0%,#dcdce0 40%,var(--brand-sky) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -873,3 +874,21 @@ table.zones td:first-child{font-weight:700;white-space:nowrap}
 .cmp-hint{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);display:flex;align-items:center;gap:8px}
 .cmp-hint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:640px){.cmp-knob{width:48px;height:48px;margin:-24px 0 0 -24px}.cmp-tabs{width:100%}.cmp-tabs button{flex:1;padding:10px 8px}}
+
+/* ===== VISUAL EDITOR PRESETS (see src/_data/design.json for what each one is for) =====
+   Classes are added by the block templates when a size, colour or spacing is chosen in /admin/edit/.
+   !important because a chosen preset must win over the block's own default look. */
+.fs-h-s{font-size:clamp(24px,2.2vw,28px)!important}
+.fs-h-m{font-size:clamp(32px,3.6vw,44px)!important}
+.fs-h-l{font-size:clamp(36px,4vw,48px)!important}
+.fs-h-xl{font-size:clamp(34px,4.1vw,62px)!important}
+.fs-t-s{font-size:clamp(13px,1vw,14px)!important}
+.fs-t-m{font-size:clamp(16px,1.2vw,17px)!important}
+.fs-t-l{font-size:clamp(17px,1.5vw,19px)!important}
+.fs-t-xl{font-size:clamp(20px,2vw,24px)!important}
+.c-white,.c-soft,.c-muted,.c-cyan,.c-indigo,.c-navy,.c-ink,.c-custom{background:none!important;-webkit-text-fill-color:currentColor!important}
+.c-white{color:#fff!important}.c-soft{color:#cacad0!important}.c-muted{color:#a2a2a9!important}
+.c-cyan{color:var(--brand-cyan)!important}.c-indigo{color:var(--brand-indigo)!important}
+.c-navy{color:var(--brand-navy)!important}.c-ink{color:var(--ink)!important}
+.pt-0{padding-top:0!important}.pt-s{padding-top:24px!important}.pt-m{padding-top:clamp(40px,5vw,64px)!important}.pt-l{padding-top:clamp(64px,8vw,96px)!important}.pt-xl{padding-top:clamp(88px,11vw,140px)!important}
+.pb-0{padding-bottom:0!important}.pb-s{padding-bottom:24px!important}.pb-m{padding-bottom:clamp(40px,5vw,64px)!important}.pb-l{padding-bottom:clamp(64px,8vw,96px)!important}.pb-xl{padding-bottom:clamp(88px,11vw,140px)!important}

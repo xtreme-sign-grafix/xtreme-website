@@ -1,0 +1,27 @@
+{#- HOME: first block (big title, two buttons, featured project slider).
+    Content: src/_data/home.json -> hero (edit it in /admin/edit/). Photos: sliders.json -> home. -#}
+{%- from "blocks/_ui.njk" import tc, st, sp -%}
+{%- set b = home.hero -%}
+{%- if not b.hidden or editing %}
+<section class="hero{{ sp(b) }}" data-block="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {%- if not b.brand.hidden or editing %}
+      <p class="brand-line{{ tc(b.brand, 't') }}"{{ st(b.brand) | safe }} data-f="brand">{{ b.brand.html | safe }}</p>
+      {%- endif %}
+      <h1 class="display">{% if not b.eyebrow.hidden or editing %}<span class="eyebrow{{ tc(b.eyebrow, 't') }}"{{ st(b.eyebrow) | safe }} data-f="eyebrow">{{ b.eyebrow.html | safe }}</span><span class="sr">: </span>{% endif %}<span class="h1-main{{ tc(b.title, 'h') }}"{{ st(b.title) | safe }} data-f="title">{{ b.title.html | safe }}</span></h1>
+      {%- if not b.lede.hidden or editing %}
+      <p class="lede{{ tc(b.lede, 't') }}"{{ st(b.lede) | safe }} data-f="lede">{{ b.lede.html | safe }}</p>
+      {%- endif %}
+      <div class="hero-ctas" data-f="buttons">
+        {%- for btn in b.buttons %}{% if not btn.hidden or editing %}
+        <a href="{{ btn.link }}" class="btn {{ 'btn-hi' if btn.style == 'primary' else 'btn-ghost' }}{% if btn.hidden %} xt-field-hidden{% endif %}" data-btn="{{ loop.index0 }}">{{ btn.text }}{% if btn.style == 'primary' %}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% endif %}</a>
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+    {%- set slides = sliders[b.slider or "home"] %}{% set label = b.sliderLabel or "Featured projects" %}{% set extraClass = "" %}
+    {% include "slider.njk" %}
+  </div>
+</section>
+{%- endif %}

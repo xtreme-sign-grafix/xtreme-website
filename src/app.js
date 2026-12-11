@@ -101,7 +101,7 @@ document.querySelectorAll('.price-tabs').forEach(tabs=>{
 });
 
 // hero slider: autoplay, dots, arrows, swipe; pauses on hover/focus and when the tab is hidden
-document.querySelectorAll('.slider').forEach(sl=>{
+function initSlider(sl){
   const slides=[...sl.querySelectorAll('.slide')],dots=sl.querySelector('.sl-dots'),bar=sl.querySelector('.sl-bar i');
   if(slides.length<2)return slides[0]?.classList.add('on');
   const DUR=5500,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,6 +120,7 @@ document.querySelectorAll('.slider').forEach(sl=>{
     left=DUR;t0=performance.now();
   }
   function tick(now){
+    if(!sl.isConnected)return; // block was redrawn by the visual editor
     if(!paused){const p=1-Math.max(0,left-(now-t0))/DUR;if(bar)bar.style.width=(p*100)+'%';if(p>=1)go(i+1);}
     raf=requestAnimationFrame(tick);
   }
@@ -136,7 +137,10 @@ document.querySelectorAll('.slider').forEach(sl=>{
   sl.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){go(e.clientX<x0?i+1:i-1);sl.dataset.swiped=1}x0=null});
   sl.addEventListener('click',e=>{if(sl.dataset.swiped){e.preventDefault();e.stopImmediatePropagation();delete sl.dataset.swiped}},true);
   go(0);raf=requestAnimationFrame(tick);
-});
+}
+document.querySelectorAll('.slider').forEach(initSlider);
+// the visual editor (/admin/edit/) redraws a block and calls this to start its slider again
+window.xtInit=root=>root.querySelectorAll('.slider').forEach(initSlider);
 
 // work lightbox (without JS the link just opens the photo)
 const lb=document.getElementById('lb');

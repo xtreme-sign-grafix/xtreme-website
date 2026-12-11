@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visual editor · Xtreme Sign &amp; Grafix</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/admin/edit/editor.css">
+</head>
+<body>
+<!-- Visual editor: shows the real page in a frame with editing tools on top.
+     Saves through the same login as the classic admin (DecapBridge -> GitHub), or into the files
+     on this computer when it runs on localhost (START WEBSITE + ADMIN.cmd). -->
+<header class="topbar">
+  <div class="tb-left">
+    <img src="/favicon.png" alt="" width="26" height="26">
+    <b data-t="title">Visual editor</b>
+    <label class="page-pick"><span data-t="page">Page</span>
+      <select id="page"><option value="/">Home</option><option disabled data-t="morePages">More pages coming soon</option></select>
+    </label>
+  </div>
+  <div class="tb-right">
+    <span id="status" class="status"></span>
+    <button id="publish" class="tb-btn tb-primary" disabled data-t="publish">Publish</button>
+    <a class="tb-btn" href="/" target="_blank" rel="noopener" data-t="viewSite">View site</a>
+    <a class="tb-btn" href="/admin/" data-t="classic">Classic admin</a>
+    <button id="lang" class="tb-btn" title="English / Русский">RU</button>
+    <span id="who" class="who"></span>
+  </div>
+</header>
+<main class="stage">
+  <iframe id="frame" title="Page preview"></iframe>
+  <div id="loading" class="loading" data-t="loading">Loading…</div>
+</main>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-box">
+    <img src="/logo.png" alt="Xtreme Sign &amp; Grafix" width="220">
+    <h1 data-t="signIn">Sign in</h1>
+    <p data-t="signInNote">Same email and password as the admin panel.</p>
+    <label><span data-t="email">Email</span><input name="email" type="email" autocomplete="username" required></label>
+    <label><span data-t="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="tb-btn tb-primary" type="submit" data-t="signIn">Sign in</button>
+    <p class="login-err" id="login-err" hidden></p>
+    <p class="login-alt"><a href="/admin/" data-t="signInClassic">Or sign in through the classic admin, then come back to this page.</a></p>
+  </form>
+</div>
+
+<dialog id="dlg" class="dlg"></dialog>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/admin/edit/nunjucks.min.js"></script>
+<script src="/admin/edit/editor.js"></script>
+</body>
+</html>

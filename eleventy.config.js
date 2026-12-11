@@ -11,6 +11,13 @@ export default function (eleventyConfig) {
   // The admin panel (/admin/) is published with the site so it can be used online after login.
   // On this computer it saves straight into the files (local_backend in admin/config.yml).
   eleventyConfig.addPassthroughCopy("src/admin");
+  // Visual editor (/admin/edit/): it draws blocks in the browser with the same templates and the same
+  // template engine (Nunjucks) as the build, so what you see while editing is what gets published.
+  eleventyConfig.addPassthroughCopy({
+    "src/_includes/blocks": "admin/edit/tpl/blocks",
+    "src/_includes/slider.njk": "admin/edit/tpl/slider.njk",
+    "node_modules/nunjucks/browser/nunjucks.min.js": "admin/edit/nunjucks.min.js",
+  });
 
   // Photos uploaded through the admin panel (often straight off a phone, 3–8 MB) are shrunk
   // in place before each build: longest side 1600 px, normal JPEG quality. Small files are left alone.
