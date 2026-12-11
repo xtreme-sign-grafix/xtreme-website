@@ -158,16 +158,29 @@ if(lb){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// quote form -> opens email (no backend yet)
-document.getElementById('qf')?.addEventListener('submit',e=>{
+// quote form: with a Web3Forms key (data-key, set in the admin) it emails info@xtremesign.ca directly;
+// without one it opens the visitor's email app with everything filled in
+document.getElementById('qf')?.addEventListener('submit',async e=>{
   e.preventDefault();
-  const f=e.target,d=new FormData(f);
-  if(!f.n.value||!f.e.value){f.querySelector(':invalid')?.focus();return}
+  const f=e.target,d=new FormData(f),ok=document.getElementById('ok'),err=document.getElementById('qf-err'),btn=f.querySelector('button[type=submit]');
+  if(!f.n.value||!f.e.value||!f.e.checkValidity()){(f.querySelector(':invalid')||f.n).focus();return}
   const other=(d.get('other')||'').trim();
   const svcs=d.getAll('svc').map(s=>s==='Other'&&other?'Other: '+other:s).join(', ')||'—';
+  const subject='Quote request — '+d.get('name')+(d.get('company')?' ('+d.get('company')+')':'');
   const body=`Name: ${d.get('name')}\nCompany: ${d.get('company')||'—'}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')||'—'}\nServices: ${svcs}\n\n${d.get('details')||''}`;
-  location.href='mailto:info@xtremesign.ca?subject='+encodeURIComponent('Quote request — '+d.get('name'))+'&body='+encodeURIComponent(body);
-  document.getElementById('ok').style.display='block';
+  const mail=()=>{location.href='mailto:info@xtremesign.ca?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+  if(!f.dataset.key){mail();ok.style.display='block';return}
+  err.hidden=true;btn.disabled=true;const label=btn.textContent;btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:f.dataset.key,subject,from_name:'xtremesign.ca quote form',botcheck:f.botcheck.checked,
+        Name:d.get('name'),Company:d.get('company')||'—',email:d.get('email'),Phone:d.get('phone')||'—',Services:svcs,'Project details':d.get('details')||'—'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    f.querySelectorAll('input,textarea').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
+    document.getElementById('other-f').hidden=true;ok.style.display='block';ok.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }catch(x){err.hidden=false}
+  finally{btn.disabled=false;btn.textContent=label}
 });
 const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 

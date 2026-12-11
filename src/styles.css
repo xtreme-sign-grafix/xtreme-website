@@ -434,6 +434,8 @@ form.qf .btn{grid-column:1/-1;justify-content:center;border:0;cursor:pointer;fon
 .form-tip{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#c9c9cf;border-left:3px solid var(--brand-cyan);padding:8px 12px;background:rgba(255,255,255,.03)}.form-tip svg{flex:none;color:var(--brand-cyan);margin-top:1px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .form-ok{grid-column:1/-1;background:var(--hi);color:var(--hi-ink);padding:14px;font-weight:700;display:none}
+.form-err{grid-column:1/-1;border:1px solid #ff6b6b;color:#ffd1d1;padding:12px 14px;font-size:14.5px}.form-err a{color:#fff;text-decoration:underline}
+form.qf .btn[disabled]{opacity:.6;cursor:wait}
 @media(max-width:900px){.quote{grid-template-columns:1fr}}
 @media(max-width:520px){form.qf{grid-template-columns:1fr}.contact-list li{grid-template-columns:1fr;gap:4px}}
 
