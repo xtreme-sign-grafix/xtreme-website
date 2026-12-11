@@ -235,5 +235,22 @@ function xtBlend(){
 }
 xtBlend();window.xtBlend=xtBlend;
 
+// Statistics: Google Analytics loads only after the visitor clicks Accept on the cookie notice.
+// The choice is kept in this browser (localStorage); "Cookie settings" in the footer asks again.
+(()=>{
+  const box=document.getElementById('cookie');if(!box)return;
+  const id=box.dataset.ga,KEY='xt-consent';
+  const start=()=>{
+    if(window.gtag||!/^G-[A-Z0-9]+$/.test(id))return;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config',id);
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+  };
+  const choice=localStorage.getItem(KEY);
+  if(choice==='yes')start();else if(!choice)box.hidden=false;
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-consent]');if(!b)return;localStorage.setItem(KEY,b.dataset.consent);box.hidden=true;if(b.dataset.consent==='yes')start();else if(window.gtag)location.reload()});
+  document.querySelectorAll('.cookie-open').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();box.hidden=false}));
+})();
+
 // a top bar that stays on screen: the menu bar sits right under it
 (()=>{const tb=document.querySelector('.topbar.xb-sticky');if(!tb)return;const set=()=>document.documentElement.style.setProperty('--tb-h',tb.offsetHeight+'px');set();addEventListener('resize',set)})();

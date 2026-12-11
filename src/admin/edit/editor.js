@@ -40,7 +40,7 @@ const PAGES = [
   ["paint-protection-film", "paint-protection-film", "Paint protection film"], ["tractor-trailer-stripes", "tractor-trailer-stripes", "Tractor trailer stripes"],
   ["exteriors", "exteriors", "Exteriors (signs)"], ["interiors", "interiors", "Interiors"], ["printing", "printing", "Printing"],
   ["lawn-signs", "lawn-signs", "Lawn signs"], ["goalie-mask-wraps", "goalie-mask-wraps", "Goalie masks"],
-  ["flatbed-printing", "flatbed-printing", "Flatbed printing"], ["installation", "installation", "Installation"], ["about", "about", "About"],
+  ["flatbed-printing", "flatbed-printing", "Flatbed printing"], ["installation", "installation", "Installation"], ["about", "about", "About"], ["privacy", "privacy", "Privacy & cookies"],
 ];
 const SETTINGS_LINKS = {
   site: ["Contact & business info", "/admin/settings/#/collections/settings/entries/site"],
@@ -234,7 +234,7 @@ function pageUrl(key) { const p = PAGES.find((x) => x[0] === key); if (!p || p[1
 async function render() {
   const y = win ? win.scrollY : 0;
   if (!raw[page]) {
-    const r = await fetch(`/admin/raw/${page === "_shared" ? "home" : page}.html?v=${Date.now()}`, { cache: "no-store" });
+    const r = await fetch(`/admin/raw/${page === "_shared" ? "home" : page}${LOCAL ? ".html" : ""}?v=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) { $("#loading").hidden = false; $("#loading").textContent = "This page could not be loaded."; return; }
     raw[page] = await r.text();
   }

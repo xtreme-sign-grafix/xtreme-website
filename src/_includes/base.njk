@@ -67,7 +67,7 @@
       <div><h5>Company</h5><ul><li><a href="about.html">About us</a></li><li><a href="index.html#why">Why Xtreme</a></li><li><a href="index.html#services">All services</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
       <div><h5>Visit us</h5><address class="foot-nap"><a href="https://www.google.com/maps/search/?api=1&amp;query=Xtreme+Sign+%26+Grafix+1644+Church+Ave+Winnipeg" target="_blank" rel="noopener">{{ site.street }}<br>{{ site.city }}, {{ site.province }} {{ site.postal }}</a><a href="{{ site.phone | tel }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a><span>{{ site.hoursShort }}</span><span class="foot-social"><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a> · <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></span></address></div>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> {{ site.name }}. {{ site.streetShort }}, {{ site.city }}, {{ site.province }}.</span><span>3M Preferred Graphics Installer</span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> {{ site.name }}. {{ site.streetShort }}, {{ site.city }}, {{ site.province }}.</span><span>3M Preferred Graphics Installer · <a href="privacy.html">Privacy &amp; cookies</a>{% if site.analyticsId %} · <a href="#cookies" class="cookie-open">Cookie settings</a>{% endif %}</span></div>
   </div>
 </footer>
 
@@ -76,7 +76,12 @@
   <img alt="">
   <p class="lb-cap"></p>
 </dialog>
-{% block bodyend %}{% endblock %}
+{% if site.analyticsId %}
+<div class="cookie" id="cookie" data-ga="{{ site.analyticsId }}" role="dialog" aria-label="Cookies" hidden>
+  <p>We use cookies to count visits and see which pages help people most (Google Analytics). No ads, and we never sell your data. <a href="privacy.html">Privacy &amp; cookies</a></p>
+  <div class="cookie-btns"><button type="button" class="btn btn-ghost" data-consent="no">No thanks</button><button type="button" class="btn btn-hi" data-consent="yes">Accept</button></div>
+</div>
+{% endif %}{% block bodyend %}{% endblock %}
 <script src="app.js"></script>
 </body>
 </html>

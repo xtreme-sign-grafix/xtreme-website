@@ -1,0 +1,37 @@
+---
+permalink: privacy.html
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Privacy &amp; cookies | Xtreme Sign &amp; Grafix</title>
+<meta name="description" content="What information the Xtreme Sign &amp; Grafix website collects, why, and how to say no to statistics cookies.">
+<link rel="canonical" href="https://xtremesign.ca/privacy">
+{% endblock %}
+{% block main %}
+<main id="top">
+<section class="page-hero">
+  <div class="wrap"><div class="ph-copy">
+    <p class="crumbs"><a href="index.html">Home</a> / Privacy &amp; cookies</p>
+    <h1 class="display"><span class="eyebrow">Plain and short</span><span class="sr">: </span><span class="h1-main">Privacy &amp; cookies.</span></h1>
+    <p class="lede">What this website collects, why, and how to say no.</p>
+  </div></div>
+</section>
+
+<section class="light privacy">
+  <div class="wrap prose">
+    <h2>When you ask for a quote</h2>
+    <p>The quote form sends us what you type (name, email, phone, the details of the job and any notes) so we can answer you. It is delivered to {{ site.email }} through Web3Forms, an email delivery service. We use it only to reply and to do the work you ask for, and we never sell or share it for advertising.</p>
+
+    <h2>Statistics cookies (only if you accept)</h2>
+    <p>If you click <b>Accept</b> on the cookie notice, the site uses Google Analytics to count visits: which pages are opened, how you found us (for example a Google search or Facebook), roughly where visitors are (city or region), and the kind of device and browser. It shows us what helps people and what doesn't. Google stores these statistics for us for up to 14 months. Your IP address is not stored by Google Analytics.</p>
+    <p>If you click <b>No thanks</b>, no statistics cookies are set and nothing is sent to Google Analytics. You can change your mind at any time with <b>Cookie settings</b> at the bottom of every page.</p>
+
+    <h2>Other things the site needs</h2>
+    <p>The site remembers your cookie choice in your browser (not a cookie, and it never leaves your device). Fonts come from Google Fonts. Links to Google Maps, Instagram and Facebook open those sites, which have their own privacy rules.</p>
+
+    <h2>Questions</h2>
+    <p>To see, correct or delete what we have about you, or for any question about privacy, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a href="{{ site.phone | tel }}">{{ site.phone }}</a>. {{ site.name }}, {{ site.street }}, {{ site.city }}, {{ site.province }} {{ site.postal }}.</p>
+  </div>
+</section>
+</main>
+{% endblock %}

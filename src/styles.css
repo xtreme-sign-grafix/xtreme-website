@@ -912,6 +912,20 @@ html:not(.xt-editing) .xt-hid{display:none!important}
 /* top bar that stays on screen (site editor: Header & footer -> top bar -> Block look) */
 .topbar.xb-sticky{position:sticky;top:0;z-index:51}
 .topbar.xb-sticky + header.nav{top:var(--tb-h,36px)}
+/* cookie notice */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:18px 20px;background:#0d0d10;color:#e8e8ea;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.55);font-size:15px}
+.cookie[hidden]{display:none}
+.cookie p{flex:1 1 300px;margin:0;line-height:1.5}
+.cookie a{color:var(--hi)}
+.cookie-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cookie .btn{padding:10px 18px;font-size:14px;font-family:inherit;cursor:pointer}
+.cookie .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+/* privacy page */
+.privacy .prose{max-width:760px;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(48px,7vw,88px)}
+.privacy h2{font-size:clamp(22px,2.2vw,28px);margin:34px 0 10px}
+.privacy h2:first-child{margin-top:0}
+.privacy p{color:var(--muted-dark,#444);line-height:1.65;margin:0 0 14px}
+.privacy a{color:var(--brand-indigo,#344295)}
 .btn-white{background:#fff;color:var(--ink)}
 .btn-white:hover{background:var(--hi);color:var(--hi-ink)}
 .btn-custom{background:var(--b-bg,transparent);color:var(--b-fg,currentColor);border-color:var(--b-bg,currentColor)}

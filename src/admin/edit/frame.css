@@ -28,6 +28,7 @@
 .xt-hl{color:#23BDF6;font-weight:800}
 .xt-ol{color:transparent;-webkit-text-stroke:1px #fff;font-weight:900}
 .xt-tip{position:absolute;z-index:1001;max-width:300px;padding:8px 10px;background:#fff;color:#111;border-radius:6px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;text-transform:none;letter-spacing:0}
+.xt-editing .cookie{display:none!important}
 /* items (steps, questions, cards…): outline and a small tool bar when pointed at */
 .xt-editing [data-xli]:hover{outline:1px dashed rgba(255,209,102,.8);outline-offset:3px}
 .xt-target{outline:3px solid #23BDF6!important;outline-offset:3px;transition:outline-color .1s}
