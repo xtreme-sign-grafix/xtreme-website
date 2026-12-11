@@ -8,10 +8,11 @@
     "build": "node node_modules/@11ty/eleventy/cmd.cjs"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
     "concurrently": "^10.0.7",
-    "decap-server": "^3.11.6",
-    "netlify-cli": "^27.20.1",
-    "sharp": "^0.35.5"
+    "decap-server": "^3.11.6"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "sharp": "^0.35.6"
   }
 }
