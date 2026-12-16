@@ -2,10 +2,10 @@
 permalink: _headers
 eleventyExcludeFromCollections: true
 ---
-# Security headers, read by Netlify (and Cloudflare Pages). Built from src/_headers.njk.
+# Security headers, read by Cloudflare. HTTPS is enforced for the website only, not for mail. and other subdomains. Built from src/_headers.njk.
 # Photos from the old site now live in /images/legacy, so img-src only needs 'self'.
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin

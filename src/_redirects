@@ -13,6 +13,22 @@
 /gallery-quotes.cfm         /#services  301
 /contact.cfm                /#contact  301
 /downloads.cfm              /  301
+/exteriors-window.cfm       /exteriors#windows  301
+/exteriors-backlit.cfm      /exteriors#backlit  301
+/exteriors-custom.cfm       /exteriors#custom  301
+/exteriors-channel.cfm      /exteriors  301
+/exteriors-quote.cfm        /#contact  301
+/exteriors_faq_10.cfm       /exteriors#faq  301
+/exteriors_prf_10.cfm       /exteriors  301
+/gallery-exteriors.cfm      /exteriors  301
+/gallery-interiors.cfm      /interiors  301
+/gallery-quote.cfm          /#contact  301
+/gallery-solid.cfm          /vehicles#colour  301
+/gallery-wrap.cfm           /vehicles#wraps  301
+/career.cfm                 /about  301
+/contact_10.cfm             /#contact  301
+/downloads_10.cfm           /  301
+/downloads/*                /  301
 # Section renamed Dec 2026 (boss): RV stripes -> Tractor trailer stripes
 /rv-stripes.html            /tractor-trailer-stripes  301
 /rv-stripes                 /tractor-trailer-stripes  301
