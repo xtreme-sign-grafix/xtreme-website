@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website manual · Xtreme Sign &amp; Grafix</title>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual.css">
+<!-- This file is public (it is in the public repository and on the website): never put passwords, keys,
+     private emails or names of account owners here. Those go on the private access sheet, kept by the company.
+     After a change run:  node lib/manual-pdf.cjs   (makes xtreme-website-manual.pdf again) -->
+</head>
+<body>
+<div class="dl"><span>Website manual</span><a class="alt" href="/admin/">Back to the editor</a><a href="xtreme-website-manual.pdf" download>Download PDF</a></div>
+
+<section class="pg cover"><div class="bar"></div>
+  <div>
+    <img class="logo" src="../../logo.png" alt="Xtreme Sign &amp; Grafix">
+    <h1>Website<br><em>manual</em></h1>
+    <p>How the website works, where everything is, and how to change it. Written so that someone who has never seen it can take over.</p>
+    <p class="small" style="color:#85858e">December 2026</p>
+  </div>
+  <div class="shots"><img class="a" src="img/site.jpg" alt="Home page of the website"><img class="b" src="img/phone.jpg" alt="The website on a phone"></div>
+</section>
+
+<section class="pg" data-part="Start here" id="start"><div class="edge"></div>
+  <h2>Where do I start?</h2>
+  <p class="lead">You don't need to read everything. Find yourself below and read only those pages.</p>
+  <div class="three" style="margin-bottom:24px">
+    <div class="box"><h3>I own or run the business</h3><p>Read <b>Part 1</b> to see what we have, and <b>Part 3</b> for launch day, handover and who to call.</p></div>
+    <div class="box"><h3>I update the website</h3><p>Read <b>Part 2</b>. You change the site in a web browser by clicking on it. No code.</p></div>
+    <div class="box"><h3>I'm a developer, or I use AI</h3><p>Read <b>Part 4</b>. The code has its own guide that AI tools read by themselves.</p></div>
+  </div>
+  <ol class="toc" id="toc"></ol>
+</section>
+
+<section class="pg" data-part="Part 1 · The big picture" id="glance" data-toc="The website at a glance" data-head="Part 1 · The big picture"><div class="edge"></div>
+  <h2>The website at a glance</h2>
+  <p class="lead">Four addresses matter. Save them as bookmarks.</p>
+  <table>
+    <tr><th style="width:21%">What</th><th style="width:39%">Address</th><th>What it is for</th></tr>
+    <tr><td>The website today</td><td><a href="https://new.xtremesign.ca">new.xtremesign.ca</a></td><td>The new site on its temporary address. Finished work shows up here first.</td></tr>
+    <tr><td>The website after launch</td><td><a href="https://xtremesign.ca">xtremesign.ca</a></td><td>Our real address. Until launch day it still shows the <b>old</b> site (see <a href="#launch">Launch day</a>).</td></tr>
+    <tr><td>Admin panel</td><td><a href="https://new.xtremesign.ca/admin/">new.xtremesign.ca/admin</a><br><span class="small">after launch: xtremesign.ca/admin</span></td><td>Where the site is edited. Needs an email and a password.</td></tr>
+    <tr><td>The files (GitHub)</td><td><a href="https://github.com/xtreme-sign-grafix/xtreme-website">github.com/xtreme-sign-grafix/xtreme-website</a></td><td>Every page, photo and setting, with the full history of changes.</td></tr>
+  </table>
+  <div class="three mt">
+    <div class="box"><h3>Built from scratch</h3><p>The site is our own. It is not on Wix or WordPress, so there are no plugins to update and no theme to renew.</p></div>
+    <div class="box"><h3>Fast and simple</h3><p>Visitors get finished pages. There is no database behind them that could break or be hacked.</p></div>
+    <div class="box"><h3>Everything is kept</h3><p>Each change is saved with its date. Any earlier version can be brought back.</p></div>
+  </div>
+  <div class="box warn mt"><h3>Not launched yet</h3><p>On purpose, Google is told to ignore the new site until it moves to xtremesign.ca. Don't switch that off early: Google would see two copies of our site.</p></div>
+</section>
+
+<section class="pg" data-part="Part 1 · The big picture" id="flow" data-toc="What happens when you press Publish"><div class="edge"></div>
+  <h2>What happens after Publish</h2>
+  <p class="lead">A change goes from the editor to visitors by itself, usually in 2 to 5 minutes.</p>
+  <div class="flow">
+    <div><i>You</i><b>Edit and publish</b>You change a text or a photo in the admin panel and press Publish.</div>
+    <div><i>GitHub</i><b>Saves the change</b>The new version is stored next to all the older ones, with the date.</div>
+    <div><i>Cloudflare</i><b>Builds the site</b>It notices the change, puts the pages together again and sends them to its servers.</div>
+    <div><i>Visitors</i><b>See the new page</b>They get it the next time they open or refresh the page.</div>
+  </div>
+  <div class="two">
+    <div class="box"><h3>I published, but I see the old page</h3><p>Wait five minutes, then refresh with <b>Ctrl + F5</b>. On a phone, close the tab and open the site again. A tab that was already open keeps showing the old page.</p></div>
+    <div class="box"><h3>How do I know it worked?</h3><p>On GitHub, open <b>Commits</b>. A green tick next to your change means Cloudflare built it. A red cross means it didn't, and visitors still see the last good version.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 1 · The big picture" id="services" data-toc="Connected services"><div class="edge"></div>
+  <h2>Connected services</h2>
+  <p class="lead">Each service does one job. Who holds each login is on the private access sheet.</p>
+  <table>
+    <tr><th style="width:17%">Service</th><th style="width:33%">What it does for us</th><th style="width:34%">If it stops working</th><th>Status</th></tr>
+    <tr><td>GitHub</td><td>Stores the website files and their history.</td><td>The site stays online. Nobody can publish changes.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>Cloudflare</td><td>Builds the site and shows it to visitors. Runs in the account of Web Wizards, our web host.</td><td>The site is down. Call Web Wizards.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>DecapBridge</td><td>Email and password login for the admin panel. Passes our changes on to GitHub.</td><td>The site stays online. Nobody can sign in to edit.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>Web3Forms</td><td>Sends the "Request a quote" form to info@xtremesign.ca.</td><td>The form shows an error. Visitors can still call or email.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>Email (@xtremesign.ca)</td><td>Our mailboxes. Separate from the website, on the mail server wwmail.ca.</td><td>Email stops, the site doesn't. Call Web Wizards.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>Google Fonts</td><td>The typeface, Archivo. Free, no account.</td><td>Text shows in a plain font.</td><td><span class="tag">On</span></td></tr>
+    <tr><td>Cloudflare Web Analytics</td><td>Counts visitors without cookies.</td><td>No numbers. The site is fine.</td><td><span class="tag off">Not set up</span></td></tr>
+    <tr><td>Google Analytics</td><td>Detailed statistics. Shows visitors a cookie notice.</td><td>No numbers. The site is fine.</td><td><span class="tag off">Not set up</span></td></tr>
+  </table>
+  <div class="box warn mt"><h3>Never touch the email (MX) records</h3><p>The website and our email share the name xtremesign.ca but are two separate things. When the site moves, only the website address changes. A mistake in the MX records stops all company email.</p></div>
+</section>
+
+<section class="pg" data-part="Part 1 · The big picture" id="pages" data-toc="What is on the site"><div class="edge"></div>
+  <h2>What is on the site</h2>
+  <p class="lead">Fifteen pages. The name in bold is the one you pick in the admin panel.</p>
+  <div class="two">
+    <table>
+      <tr><th style="width:42%">Main pages</th><th>What's there</th></tr>
+      <tr><td>Home</td><td>Top photo slider, service cards, reasons to choose us, how it works, reviews, quote form</td></tr>
+      <tr><td>Vehicle graphics</td><td>Fleet, wraps, decals, colour change, stripes, window film, PPF</td></tr>
+      <tr><td>Exteriors (signs)</td><td>Window graphics, backlit signs, custom signs</td></tr>
+      <tr><td>Interiors</td><td>Walls, frosted film, floors</td></tr>
+      <tr><td>Printing</td><td>Everything we print</td></tr>
+      <tr><td>Installation</td><td>Install-only work</td></tr>
+      <tr><td>About</td><td>The company</td></tr>
+      <tr><td>Privacy &amp; cookies</td><td>Legal page, linked in the footer</td></tr>
+    </table>
+    <table>
+      <tr><th style="width:42%">Specialty menu</th><th>What's there</th></tr>
+      <tr><td>Lawn signs</td><td>Price tables</td></tr>
+      <tr><td>Goalie masks</td><td>Mask wraps, helmet decals</td></tr>
+      <tr><td>Flatbed printing</td><td>Printing on rigid pieces</td></tr>
+      <tr><td>Paint protection film</td><td>3M film and Gtechniq ceramic</td></tr>
+      <tr><td>Tractor trailer stripes</td><td>Semis, RVs, boats</td></tr>
+      <tr><td>Company decals</td><td>Logos and lettering</td></tr>
+      <tr><td>Architectural vinyl</td><td>New finish for cabinets, walls, doors</td></tr>
+      <tr><th colspan="2">On every page</th></tr>
+      <tr><td>Header &amp; footer</td><td>Blue top bar, menu, footer. Change once, it changes everywhere.</td></tr>
+    </table>
+  </div>
+  <p class="small mt">Some things are switched off but kept. Example: the Channel letters block on Exteriors is hidden. It can be shown again in one click (<a href="#hide">Hide a block</a>).</p>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="login" data-toc="Signing in" data-head="Part 2 · Editing the site"><div class="edge"></div>
+  <h2>Signing in</h2>
+  <p class="lead">Use a computer. The editor is made for a wide screen.</p>
+  <div class="shot-l" style="grid-template-columns:1fr 1.55fr">
+    <div class="shot"><img src="img/login.jpg" alt="Sign in screen"></div>
+    <div>
+      <ol class="steps">
+        <li>Open <b>new.xtremesign.ca/admin</b> (after launch: <b>xtremesign.ca/admin</b>).</li>
+        <li>Type your email and password and press <b>Sign in</b>.</li>
+        <li>You land on the Home page with editing tools on top of it.</li>
+      </ol>
+      <div class="box"><h3>Adding a new person</h3><p>Whoever holds our DecapBridge account signs in at <a href="https://decapbridge.com">decapbridge.com</a>, opens our site and chooses <b>Manage collaborators</b>. The new person gets an invitation by email and sets their own password.</p></div>
+      <div class="box"><h3>Someone left the company</h3><p>Remove them in the same list. After that they can't sign in.</p></div>
+      <div class="box warn"><h3>Forgot the password?</h3><p>Ask the person who holds our DecapBridge account to help you set a new one. Nothing on the site is lost. Everyone should have their own login, so nobody shares a password.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="tour" data-toc="The editor, button by button"><div class="edge"></div>
+  <h2>The editor, button by button</h2>
+  <p class="lead">The bar at the top, and the tools that appear on each block.</p>
+  <div class="shot bar"><img src="img/bar.png" alt="The top bar of the editor">
+    <span class="pin" style="left:6.7%;top:-14%">1</span><span class="pin" style="left:11.4%;top:-14%">2</span><span class="pin" style="left:22.2%;top:-14%">3</span><span class="pin" style="left:34%;top:-14%">4</span><span class="pin" style="left:38.7%;top:-14%">5</span><span class="pin" style="left:49%;top:-14%">6</span><span class="pin" style="left:75.9%;top:-14%">7</span><span class="pin" style="left:82.6%;top:-14%">8</span><span class="pin" style="left:89.5%;top:-14%">9</span>
+  </div>
+  <div class="shot-l" style="margin-top:20px;grid-template-columns:1.45fr 1fr">
+    <div class="shot"><img src="img/editor.jpg" alt="The Home page in the editor"><span class="pin" style="left:5.2%;top:13%">10</span></div>
+    <ol class="key">
+      <li><b>Pages</b>: the real site, with tools on it.</li>
+      <li><b>Photos</b>: all our photos and albums.</li>
+      <li><b>Stats</b>: opens visitor statistics, once set up.</li>
+      <li><b>Settings</b>: phone, address, hours, prices.</li>
+      <li><b>Help</b>: this manual.</li>
+      <li>Choose which page to edit.</li>
+      <li><b>Undo</b> and <b>Redo</b>, every step.</li>
+      <li><b>Publish</b>: sends your changes to the live site. Until then, only you see them.</li>
+      <li><b>View site</b>: the site as visitors see it.</li>
+      <li><b>Block tools</b>: point at a block to see them. From the top: Content, Block look, Hide, Under construction, Move up, Move down.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="text" data-toc="Change a text"><div class="edge"></div>
+  <h2>Change a text</h2>
+  <p class="lead">Click the words on the page and type. That's it.</p>
+  <div class="shot-l">
+    <div class="shot"><img src="img/text.jpg" alt="Editing a text">
+      <span class="pin" style="left:64%;top:82%">1</span><span class="pin" style="left:20%;top:53%">2</span><span class="pin" style="left:39%;top:53%">3</span><span class="pin" style="left:40%;top:70%">4</span></div>
+    <ol class="key">
+      <li>The text you are editing has a blue frame. Click anywhere else when you are done.</li>
+      <li><b>Size</b>: S, M, L, XL. <b>Auto</b> is the normal size, and the usual choice.</li>
+      <li><b>Colour</b>: our brand colours. <b>Other…</b> allows any colour, but the site looks best without it.</li>
+      <li>Select some words first, then: bold, blue words, outlined words, make a link, remove styling. <b>Hide</b> takes this text off the page. <b>↺</b> brings back the original.</li>
+    </ol>
+  </div>
+  <div class="two mt">
+    <div class="box"><h3>Phone, email, address, hours, prices</h3><p>Don't retype these on a page. Change them once in <b>Settings</b> and they update everywhere. The editor marks such texts with "From Settings".</p></div>
+    <div class="box"><h3>Good website text</h3><p>Short. One idea in a sentence. Say what the customer gets. Read it once on your phone after publishing.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="content" data-toc="Change photos and buttons"><div class="edge"></div>
+  <h2>Change photos and buttons</h2>
+  <p class="lead">Point at a block and press the top tool, <b>Content</b>. Everything inside the block opens on the right.</p>
+  <div class="shot-l">
+    <div class="shot"><img src="img/content.jpg" alt="The content panel">
+      <span class="pin" style="left:5.6%;top:21%">1</span><span class="pin" style="left:70%;top:22%">2</span><span class="pin" style="left:70%;top:52.4%">3</span><span class="pin" style="left:70%;top:80%">4</span></div>
+    <ol class="key">
+      <li><b>Content</b> opens the panel.</li>
+      <li><b>Heading &amp; texts</b>: every text of the block in one list.</li>
+      <li><b>From Settings</b>: part of this text follows the Settings by itself.</li>
+      <li><b>Buttons</b>: the words, where it goes, the look. Move, hide or delete with the small buttons.</li>
+    </ol>
+  </div>
+  <div class="two mt">
+    <div class="box"><h3>Swap a photo</h3><p>Click the photo on the page, or find it in the panel. Then <b>Choose from library</b> for one we already have, or <b>Upload new</b>. Big phone photos are made smaller for you.</p></div>
+    <div class="box"><h3>Where can a button go?</h3><p>A page: <code>vehicles.html</code>. A part of a page: <code>exteriors.html#windows</code>. The quote form: <code>index.html#contact</code>. A phone call: <code>tel:2046545084</code>.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="cards" data-toc="Cards, lists and questions"><div class="edge"></div>
+  <h2>Cards, lists and questions</h2>
+  <p class="lead">Service cards, steps, reviews, questions, checklists and menu links all work the same way.</p>
+  <div class="shot-l">
+    <div class="shot"><img src="img/cards.jpg" alt="Editing service cards">
+      <span class="pin" style="left:46.5%;top:20%">1</span><span class="pin" style="left:81.3%;top:31%">2</span><span class="pin" style="left:70.8%;top:44.8%">3</span><span class="pin" style="left:70.8%;top:64.8%">4</span><span class="pin" style="left:70.8%;top:80.6%">5</span></div>
+    <ol class="key">
+      <li>Point at a card: its own small toolbar appears.</li>
+      <li>Move, duplicate, <b>hide</b>, <b>soon</b> (under construction), delete.</li>
+      <li>The title and text of the card.</li>
+      <li><b>Opens (link)</b>: the page this card leads to.</li>
+      <li>The photo of the card.</li>
+    </ol>
+  </div>
+  <div class="two mt">
+    <div class="box"><h3>Add a new card</h3><ol><li>Find a card that looks like the one you want.</li><li>Press <b>Duplicate</b> (two small squares).</li><li>Change the copy: title, text, photo, link.</li><li>Move it into place with the arrows.</li></ol></div>
+    <div class="box"><h3>Hide, don't delete</h3><p>If a service may come back, hide the card. Hidden cards stay in the editor, dimmed, and can be shown again at any time.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="hide" data-toc="Hide a block or mark it Under construction"><div class="edge"></div>
+  <h2>Hide it, or "Under construction"</h2>
+  <p class="lead">Open <b>Block look</b> and choose what visitors see. Nothing is lost, you can switch back any time.</p>
+  <div class="two">
+    <div>
+      <div class="shot"><img src="img/soon.jpg" alt="A block marked Under construction"><span class="pin" style="left:71%;top:24%">1</span><span class="pin" style="left:71%;top:36%">2</span></div>
+      <div class="box"><h3>Under construction</h3><p>Visitors see the heading, a short note and a quote button instead of the block. Choose it at <b>1</b>, type your own note at <b>2</b> or keep the standard one. Good when photos or prices are not ready yet.</p></div>
+    </div>
+    <div>
+      <div class="shot"><img src="img/hidden.jpg" alt="A hidden block in the editor"></div>
+      <div class="box"><h3>Nothing (hidden)</h3><p>The block disappears from the site and from Google. In the editor it stays, with stripes over it, so you can bring it back. Links to it at the top of the page disappear too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="look" data-toc="Colours, spacing and order"><div class="edge"></div>
+  <h2>Colours, spacing and order</h2>
+  <p class="lead">All of it is under <b>Block look</b>, the second tool on a block.</p>
+  <div class="shot-l" style="grid-template-columns:290px 1fr">
+    <div class="shot"><img src="img/look.jpg" alt="The Block look panel"></div>
+    <div>
+      <table>
+        <tr><th style="width:27%">Setting</th><th>What it does</th></tr>
+        <tr><td>Background</td><td>The colour behind the block. <b>Blend</b> takes the top half from the block above and the bottom half from the block below.</td></tr>
+        <tr><td>Colours</td><td>Text, accent (small labels, blue words) and the small lines.</td></tr>
+        <tr><td>Space above, below</td><td>Empty room around the block: 0, S, M, L, XL.</td></tr>
+        <tr><td>Auto layout</td><td>For blocks with a photo slider next to text. <b>On</b>: the photo and the text are the same height. <b>Photo height</b> makes the photo bigger.</td></tr>
+        <tr><td>When the page scrolls</td><td>Only for the blue top bar: it scrolls away, or stays on screen.</td></tr>
+        <tr><td>Move up, Move down</td><td>The order of the blocks on the page.</td></tr>
+        <tr><td>↺ Original look</td><td>Puts the colours and spacing back as they were designed.</td></tr>
+      </table>
+      <div class="box mt"><h3>When in doubt, leave it on Auto</h3><p><b>Auto</b> is how the page was designed, and it works on phones too. If something starts to look strange, press <b>↺ Original look</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="photos" data-toc="The photo library"><div class="edge"></div>
+  <h2>The photo library</h2>
+  <p class="lead">Every photo lives here once. Change it here and it changes everywhere it is used.</p>
+  <div class="shot-l">
+    <div class="shot"><img src="img/photos.jpg" alt="The photo library">
+      <span class="pin" style="left:99%;top:11%">1</span><span class="pin" style="left:0.5%;top:21.5%">2</span><span class="pin" style="left:0.5%;top:64.5%">3</span><span class="pin" style="left:0.5%;top:79%">4</span><span class="pin" style="left:0.5%;top:90%">5</span></div>
+    <ol class="key">
+      <li><b>Upload photos</b>: one or many at a time.</li>
+      <li><b>Albums</b> feed the moving photo sliders. The "Vehicles" album is the slider on the Vehicles page.</li>
+      <li><b>Customer, what we did, description.</b> The first two show on the photo. The description is for Google and for blind visitors.</li>
+      <li><b>Add a before photo</b>: sliders then show before and after. <b>Replace the picture</b> keeps the texts.</li>
+      <li><b>Album buttons</b>: press to put the photo in an album or take it out.</li>
+    </ol>
+  </div>
+  <div class="two mt">
+    <div class="box"><h3>Put a new job on the site</h3><ol><li>Upload the photo.</li><li>Fill in the customer, the work, the description.</li><li>Press the albums where it belongs, then <b>Publish</b>.</li></ol></div>
+    <div class="box"><h3>A good photo</h3><p>Landscape. The whole vehicle or sign in the picture. Daylight, clean background. No faces without permission. Check that the customer is fine with being shown.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="settings" data-toc="Phone, hours, address and prices"><div class="edge"></div>
+  <h2>Phone, hours, address and prices</h2>
+  <p class="lead">These live in <b>Settings</b>. Change them once and every page follows.</p>
+  <div class="two">
+    <div><div class="shot"><img src="img/contact.jpg" alt="Contact settings"></div></div>
+    <div><div class="shot"><img src="img/prices.jpg" alt="Lawn sign prices"></div></div>
+  </div>
+  <div class="three mt">
+    <div class="box"><h3>Contact &amp; business info</h3><p>Phone, email, address, hours, Instagram and Facebook. Also the quote form key, the statistics codes and <b>Hide the site from Google</b>.</p></div>
+    <div class="box"><h3>Lawn sign prices</h3><p>Click a size to open its prices. The "From $… per sign" labels follow the cheapest price by themselves.</p></div>
+    <div class="box"><h3>About page</h3><p>The big photo, the intro line and the founding year.</p></div>
+  </div>
+  <p class="small mt">This part looks different because it is a separate tool (Decap CMS). It has its own Publish button at the top. To go back, use the blue button at the bottom left. Publish or finish your work in the page editor before you open Settings.</p>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="undo" data-toc="Undo a mistake"><div class="edge"></div>
+  <h2>Undo a mistake</h2>
+  <p class="lead">It is hard to break this site for good. Every published version is kept.</p>
+  <div class="three">
+    <div class="box"><h3>Not published yet</h3><p>Press <b>Undo</b> (Ctrl + Z) step by step. Or close the tab: unpublished changes are forgotten.</p></div>
+    <div class="box"><h3>Published, small thing</h3><p>Fix it the same way you made it, then publish again. Every text has <b>↺</b> to bring back the original, every block has <b>↺ Original look</b>.</p></div>
+    <div class="box"><h3>Published, big mess</h3><p>Go back to an older version on GitHub, as shown below. Or ask a developer or AI: "Undo the last change on the website."</p></div>
+  </div>
+  <div class="shot-l mt" style="grid-template-columns:1.1fr 1fr">
+    <div class="shot"><img src="img/history.jpg" alt="History of changes on GitHub"></div>
+    <div>
+      <h3 style="margin-bottom:10px">Bring back an older version of the page edits</h3>
+      <ol class="steps">
+        <li>On GitHub open the file <code>src/_data/pageEdits.json</code> and press <b>History</b>.</li>
+        <li>Open the last version that was good, view the file, and copy all of it.</li>
+        <li>Go back to the current file, press the pencil, replace everything with the copy, and press <b>Commit changes</b>.</li>
+        <li>Wait five minutes and check the site.</li>
+      </ol>
+      <p class="small">Photos and albums are in <code>photos.json</code>, contact details in <code>site.json</code>, prices in <code>lawnSigns.json</code>, all in the same folder. You need a GitHub login that can edit our repository.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="iwant" data-toc="“I want to…” quick list"><div class="edge"></div>
+  <h2>"I want to…"</h2>
+  <p class="lead">The quick list. Print this page and keep it near the computer.</p>
+  <div class="two">
+    <table>
+      <tr><th style="width:47%">I want to…</th><th>Go to</th></tr>
+      <tr><td>Change the phone or hours</td><td>Settings → Contact &amp; business info</td></tr>
+      <tr><td>Change lawn sign prices</td><td>Settings → Lawn sign prices</td></tr>
+      <tr><td>Fix a typo</td><td>Pages → pick the page → click the text</td></tr>
+      <tr><td>Show a new job</td><td>Photos → Upload → choose albums</td></tr>
+      <tr><td>Change the order of photos in a slider</td><td>Photos → pick the album in the list at the top → move them</td></tr>
+      <tr><td>Change a service card</td><td>Pages → Home → point at the card → Edit</td></tr>
+      <tr><td>Add a question and answer</td><td>Pages → Content of the questions block → duplicate one</td></tr>
+      <tr><td>Change the menu or footer</td><td>Pages → Header &amp; footer (all pages)</td></tr>
+    </table>
+    <table>
+      <tr><th style="width:47%">I want to…</th><th>Go to</th></tr>
+      <tr><td>Stop offering a service</td><td>Hide its card on Home, its menu link, and its block or page text</td></tr>
+      <tr><td>Say "coming soon"</td><td>Block look → Under construction</td></tr>
+      <tr><td>Add a review</td><td>Pages → Home → reviews block → duplicate one. Real reviews only.</td></tr>
+      <tr><td>Change the moving blue band</td><td>Pages → Home → Content of the band</td></tr>
+      <tr><td>Give someone access</td><td><a href="#login">Signing in</a> → Adding a new person</td></tr>
+      <tr><td>Undo something</td><td><a href="#undo">Undo a mistake</a></td></tr>
+      <tr><td>Add a whole new page</td><td>Needs a developer or AI: <a href="#ai">Working with AI</a></td></tr>
+      <tr><td>Change how the site is built or add a new feature</td><td>Same: <a href="#ai">Working with AI</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 2 · Editing the site" id="rules" data-toc="Rules and common problems"><div class="edge"></div>
+  <h2>Rules and common problems</h2>
+  <div class="shot-l mt" style="grid-template-columns:1fr 1.55fr">
+    <div class="box dark"><h3>Six simple rules</h3>
+      <ol><li>Publish, then look at the page, also on a phone.</li><li>One person edits at a time.</li><li>Hide instead of delete.</li><li>Don't write prices, warranties or numbers you haven't checked.</li><li>Use our own photos, not pictures from Google.</li><li>Keep each login personal. Never put a password on the website, in GitHub or in an AI chat.</li></ol></div>
+    <table>
+      <tr><th style="width:36%">Problem</th><th>What to do</th></tr>
+      <tr><td>I don't see my change</td><td>Wait 5 minutes, then Ctrl + F5. Check that the editor says "Everything published".</td></tr>
+      <tr><td>The Publish button is grey</td><td>There is nothing new to publish.</td></tr>
+      <tr><td>"Someone else changed…"</td><td>Another person published while you were working. If you continue, you overwrite their change. Press Cancel, note down your edits, reload the page and do them again.</td></tr>
+      <tr><td>"Publishing failed"</td><td>Check the internet, then sign out and in again. If it fails for everybody, see <a href="#broken">When something breaks</a>.</td></tr>
+      <tr><td>A yellow note says DRAFT or "to be confirmed"</td><td>That text waits for an answer from the shop. Confirm the facts, then hide the yellow note.</td></tr>
+      <tr><td>The quote form doesn't arrive</td><td>Look in the spam folder of info@xtremesign.ca. Then see <a href="#quotes">Quote requests</a>.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 3 · Running the site" id="quotes" data-toc="Quote requests and email" data-head="Part 3 · Running the site"><div class="edge"></div>
+  <h2>Quote requests and email</h2>
+  <p class="lead">The form on the Home page is how the site brings in work. Test it once a month.</p>
+  <div class="shot-l">
+    <div class="shot"><img src="img/quote.jpg" alt="The quote form"></div>
+    <div>
+      <ol class="steps">
+        <li>A visitor fills in the form and picks the services they need.</li>
+        <li><b>Web3Forms</b> turns it into an email to <b>info@xtremesign.ca</b>.</li>
+        <li>You answer that email like any other.</li>
+      </ol>
+      <div class="box"><h3>Monthly test</h3><p>Send yourself a request called "TEST". It should arrive in a few minutes. If it doesn't, look in spam.</p></div>
+    </div>
+  </div>
+  <div class="two mt">
+    <div class="box"><h3>Send requests to another mailbox</h3><p>On <a href="https://web3forms.com">web3forms.com</a> create a new access key for that mailbox. Paste it into Settings → Contact &amp; business info → <b>Quote form key</b>, and publish.</p></div>
+    <div class="box"><h3>If the key is empty</h3><p>The form still works: it opens the visitor's own email program with everything filled in. Fewer people finish it that way, so keep the key in place.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 3 · Running the site" id="stats" data-toc="Visitor statistics"><div class="edge"></div>
+  <h2>Visitor statistics</h2>
+  <p class="lead">Both kinds are built in but not switched on yet. Use one or both.</p>
+  <div class="two">
+    <div class="box"><h3>Cloudflare Web Analytics <span class="tag">Start with this one</span></h3><p>Visits, popular pages, countries, devices and where visitors come from. No cookies, so visitors see no notice.</p>
+      <ol class="mt"><li>In Cloudflare open <b>Web Analytics</b> and add our site. Web Wizards can do it, or use a free account of our own.</li><li>Copy the token from the code it shows.</li><li>Paste it into Settings → Contact &amp; business info → <b>Visitor statistics without cookies</b>, and publish.</li></ol></div>
+    <div class="box"><h3>Google Analytics</h3><p>More detail, such as cities and Google Ads results. Visitors see a cookie notice, and only those who press Accept are counted.</p>
+      <ol class="mt"><li>On <a href="https://analytics.google.com">analytics.google.com</a> create a property for the website. Use a company Google account, not a personal one.</li><li>Copy the ID that starts with <b>G-</b>.</li><li>Paste it into Settings → Contact &amp; business info → <b>Google Analytics ID</b>, and publish.</li></ol></div>
+  </div>
+  <div class="three mt">
+    <div class="box"><h3>How many visits?</h3><p>Look at the month, not the day. Compare with the month before.</p></div>
+    <div class="box"><h3>Which pages?</h3><p>Popular pages deserve the best photos and the clearest text.</p></div>
+    <div class="box"><h3>Where from?</h3><p>Google, Facebook, Instagram or typed in directly. This shows which effort pays off.</p></div>
+  </div>
+  <p class="small mt">The two <b>Stats</b> buttons in the admin panel only open these websites. You sign in there with the account that owns the statistics.</p>
+</section>
+
+<section class="pg" data-part="Part 3 · Running the site" id="launch" data-toc="Launch day: moving to xtremesign.ca"><div class="edge"></div>
+  <h2>Launch day</h2>
+  <p class="lead">Moving from new.xtremesign.ca to our real address. Do it in this order, on a quiet weekday morning.</p>
+  <div class="two">
+    <div>
+      <h3>Before</h3>
+      <ul class="check">
+        <li>The boss has looked through every page and said yes.</li>
+        <li>No yellow "to be confirmed" notes are left (Flatbed printing, Paint protection film).</li>
+        <li>A test quote request arrived at info@xtremesign.ca.</li>
+        <li>Web Wizards know the day.</li>
+      </ul>
+      <h3 class="mt">On the day</h3>
+      <ul class="check">
+        <li>Web Wizards point <b>xtremesign.ca</b> and <b>www.xtremesign.ca</b> to the new site. They don't touch the email (MX) records.</li>
+        <li>DecapBridge: change the login address of the site to <code>https://xtremesign.ca/admin/index.html</code>.</li>
+        <li>Settings → Contact &amp; business info → <b>Hide the site from Google: OFF</b>. Publish.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Right after</h3>
+      <ul class="check">
+        <li>Open xtremesign.ca on a computer and on a phone that is not on our Wi-Fi.</li>
+        <li>Send an email to info@xtremesign.ca and answer it: email still works.</li>
+        <li>Send a test quote request.</li>
+        <li>Sign in to xtremesign.ca/admin and publish a small change.</li>
+      </ul>
+      <h3 class="mt">In the first week</h3>
+      <ul class="check">
+        <li>Add the site to <a href="https://search.google.com/search-console">Google Search Console</a> and send it the address <code>https://xtremesign.ca/sitemap.xml</code>.</li>
+        <li>Check that our Google Business Profile links to xtremesign.ca.</li>
+        <li>Switch on the statistics.</li>
+      </ul>
+      <div class="box mt"><h3>Old links keep working</h3><p>Addresses from the old site lead to the matching new pages by themselves. Google may need a few weeks to show the new ones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 3 · Running the site" id="handover" data-toc="Handing the website to someone else"><div class="edge"></div>
+  <h2>Handing the website over</h2>
+  <p class="lead">When the person who looks after the site leaves, go through this list <b>before</b> their last day.</p>
+  <div class="two">
+    <ul class="check">
+      <li><b>Access sheet.</b> Fill it in completely. It says who holds each account and where the passwords are kept.</li>
+      <li><b>GitHub.</b> In the organization <code>xtreme-sign-grafix</code> → People, give the new person the role <b>Owner</b>. Always have two owners.</li>
+      <li><b>DecapBridge.</b> Hand over the account, or make sure the new person can sign in to it. Invite them as an editor of the site.</li>
+      <li><b>The GitHub key inside DecapBridge.</b> DecapBridge saves our changes with a GitHub access token. If it belongs to the person who leaves, make a new one from an account that stays.</li>
+      <li><b>Web Wizards.</b> Tell them who the new contact is.</li>
+      <li><b>Google, Web3Forms, social media.</b> The company owns these accounts, not a person.</li>
+    </ul>
+    <div>
+      <ul class="check">
+        <li><b>The project folder on the office computer.</b> Copy the whole folder to a company drive. The original photos and logo files in <code>4 website</code> are <b>only there</b>. They are not on GitHub.</li>
+        <li><b>Remove the old access</b> in GitHub and DecapBridge on the last day. Change shared passwords.</li>
+        <li><b>Try it.</b> The new person signs in, changes one word, publishes, and sees it live.</li>
+      </ul>
+      <div class="box dark mt"><h3>The private access sheet</h3><p>A separate two-page PDF, kept by the company and not published anywhere. It lists the accounts, who owns them and when things must be renewed. It says <b>where</b> passwords are stored, not what they are.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 3 · Running the site" id="broken" data-toc="When something breaks"><div class="edge"></div>
+  <h2>When something breaks</h2>
+  <p class="lead">Find the line that fits and start there.</p>
+  <table>
+    <tr><th style="width:27%">What you see</th><th style="width:30%">Most likely</th><th>What to do</th></tr>
+    <tr><td>The whole site is down</td><td>Hosting or domain</td><td>Try it on a phone without Wi-Fi first. If it's down there too, call Web Wizards.</td></tr>
+    <tr><td>Email is down</td><td>Mail server, not the website</td><td>Call Web Wizards.</td></tr>
+    <tr><td>Nobody can sign in to the admin</td><td>DecapBridge</td><td>Check whether decapbridge.com opens. Wait an hour. The site itself is not affected.</td></tr>
+    <tr><td>Everybody gets "Publishing failed"</td><td>The GitHub token in DecapBridge ran out or was removed</td><td>In GitHub make a new access token for our repository (Contents: read and write). Paste it into the site's settings in DecapBridge. Never send the token by email or chat.</td></tr>
+    <tr><td>Published, but the site doesn't change</td><td>Cloudflare could not build it</td><td>GitHub → Commits: a red cross? Click it to see the message. Undo the last change, or give the message to a developer or AI.</td></tr>
+    <tr><td>One page looks wrong</td><td>The last edit on that page</td><td><a href="#undo">Undo a mistake</a></td></tr>
+    <tr><td>Quote requests don't arrive</td><td>Spam folder, or the form key</td><td><a href="#quotes">Quote requests and email</a></td></tr>
+  </table>
+  <div class="two mt">
+    <div class="box"><h3>Twice a year, ten minutes</h3><p>Check the phone, hours and prices. Remove people who left from DecapBridge and GitHub. Check on the access sheet when the domain and the GitHub token must be renewed. Copy the project folder to a company drive.</p></div>
+    <div class="box"><h3>What can wait</h3><p>If the site is online and only editing is broken, customers notice nothing. You have time to sort it out calmly.</p></div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 4 · For developers and AI" id="ai" data-toc="Working with AI" data-head="Part 4 · For developers and AI"><div class="edge"></div>
+  <h2>Working with AI</h2>
+  <p class="lead">This site was built with Claude. Any AI coding tool that can open a GitHub repository can carry on.</p>
+  <div class="two" style="grid-template-columns:1fr 1.2fr">
+    <div>
+      <ol class="steps">
+        <li>Get access to our repository on GitHub. An owner of the organization can invite you.</li>
+        <li>Open an AI coding tool, for example <b>Claude Code</b>, and connect it to GitHub.</li>
+        <li>Choose the repository <code>xtreme-website</code> in the organization <code>xtreme-sign-grafix</code>.</li>
+        <li>Paste the prompt from this page and write what you want. Plain words are fine, in any language.</li>
+        <li>Ask to <b>see the result</b> before it is published.</li>
+      </ol>
+      <div class="box"><h3>It already knows the site</h3><p>The repository has a guide for AI, <code>AGENTS.md</code>: how the site works, what not to touch, how to test. Claude Code and many other tools read it by themselves.</p></div>
+    </div>
+    <div>
+      <h3>Copy this prompt</h3>
+<pre>You are taking over the website of Xtreme Sign &amp; Grafix,
+a sign and vehicle wrap shop in Winnipeg.
+
+First read AGENTS.md and README.md in this repository.
+They explain how the site is built, how the admin panel
+stores its changes, and what must not be broken.
+
+Then tell me in simple words what you understood.
+Change nothing yet.
+
+I am not a developer. Explain things simply, show me the
+result before you publish, and don't invent facts, prices,
+warranties or reviews. Ask me instead.
+
+What I want to do:
+<i>[ write it here, for example: "add a page about
+banners" or "the menu looks wrong on my phone" ]</i></pre>
+      <div class="box warn"><h3>Never give an AI a password or a token</h3><p>It doesn't need them. If a tool asks you to sign in somewhere, do that yourself in the window of that website.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 4 · For developers and AI" id="local" data-toc="Working on a computer"><div class="edge"></div>
+  <h2>Working on a computer</h2>
+  <p class="lead">Only needed for bigger changes: new pages, new features, design. Everyday edits are done online.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:10px">Set up a new computer (Windows)</h3>
+      <ol class="steps">
+        <li>Install <a href="https://git-scm.com">Git</a> and <a href="https://nodejs.org">Node.js</a> (the LTS version).</li>
+        <li>Download the project:<br><code>git clone https://github.com/xtreme-sign-grafix/xtreme-website.git</code></li>
+        <li>Double-click <b>START WEBSITE + ADMIN.cmd</b>. The first time it also installs the tools.</li>
+        <li>The site opens at <code>localhost:8080</code>, the admin at <code>localhost:8080/admin/</code>. No login is needed here.</li>
+      </ol>
+      <div class="box"><h3>Good to know</h3><p>Here, <b>Publish</b> saves into the files on this computer only. To put it online, run <b>UPDATE PREVIEW ONLINE.cmd</b>.</p></div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:45%">Double-click</th><th>What it does</th></tr>
+        <tr><td>START WEBSITE + ADMIN</td><td>Gets the latest version and starts the site and admin on this computer. Keep the black window open.</td></tr>
+        <tr><td>UPDATE PREVIEW ONLINE</td><td>Sends your changes to GitHub. The live site follows in a few minutes.</td></tr>
+        <tr><td>OPEN LOCAL VERSION</td><td>Makes a copy you can look at without a server.</td></tr>
+        <tr><td>BUILD FOR UPLOAD</td><td>Makes the finished site in the folder <code>upload</code>, for moving to any other web host.</td></tr>
+      </table>
+      <div class="box mt"><h3>Not tied to one company</h3><p>The finished site is plain HTML files. If we ever leave Cloudflare or Web Wizards, any web host can show it. Nothing has to be rebuilt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 4 · For developers and AI" id="code" data-toc="Where everything is in the code"><div class="edge"></div>
+  <h2>Where everything is in the code</h2>
+  <p class="lead">Static site made with Eleventy 3 (Nunjucks templates, plain CSS and JavaScript). Own page editor plus Decap CMS.</p>
+  <div class="two">
+    <table>
+      <tr><th style="width:46%">Path</th><th>What it is</th></tr>
+      <tr><td><code>src/*.njk</code></td><td>The pages</td></tr>
+      <tr><td><code>src/_includes/</code></td><td>Shared layout, menu, footer, slider</td></tr>
+      <tr><td><code>src/styles.css</code>, <code>app.js</code></td><td>Design and behaviour</td></tr>
+      <tr><td><code>src/images/</code></td><td>Photos</td></tr>
+      <tr><td><code>src/_data/pageEdits.json</code></td><td>Everything changed in the page editor</td></tr>
+      <tr><td><code>src/_data/photos.json</code></td><td>Photo library and albums</td></tr>
+      <tr><td><code>src/_data/site.json</code></td><td>Phone, address, hours, keys</td></tr>
+      <tr><td><code>src/_data/lawnSigns.json</code></td><td>Prices</td></tr>
+      <tr><td><code>src/_data/services.json</code></td><td>Starting content of the Home cards</td></tr>
+      <tr><td><code>src/admin/</code></td><td>Admin panel and this manual</td></tr>
+      <tr><td><code>lib/page-edits.js</code></td><td>Lays the edits over the pages</td></tr>
+      <tr><td><code>src/_headers.njk</code>, <code>_redirects</code></td><td>Security rules, old addresses</td></tr>
+    </table>
+    <div>
+      <div class="box"><h3>How the editor and the code fit together</h3><p>The templates hold the original page. The editor never changes them. It saves only the differences, in <code>pageEdits.json</code>, and the build lays them on top.</p></div>
+      <div class="box warn"><h3>The one trap</h3><p>Edits are matched to the original text. If you change a text in a template, a saved edit of that text or block may no longer find its place. Check <code>pageEdits.json</code> first. Details are in <code>AGENTS.md</code>.</p></div>
+      <div class="box"><h3>Build and host</h3><p>Cloudflare builds every push to the branch <code>main</code>:</p><p><code>npm ci --omit=dev &amp;&amp; npx @11ty/eleventy --output=upload</code></p><p>Anything the build needs must be under <code>dependencies</code> in <code>package.json</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" data-part="Part 4 · For developers and AI" id="words" data-toc="Small dictionary"><div class="edge"></div>
+  <h2>Small dictionary</h2>
+  <p class="lead">Words you may hear when someone talks about the site.</p>
+  <div class="two">
+    <table>
+      <tr><td style="width:32%">Admin panel</td><td>The private page where the site is edited.</td></tr>
+      <tr><td>Block</td><td>One horizontal part of a page, with its own background.</td></tr>
+      <tr><td>Build</td><td>Putting the pages together from the files. Happens after each change.</td></tr>
+      <tr><td>Cache</td><td>A saved copy in your browser. The reason you sometimes see an old page.</td></tr>
+      <tr><td>Commit</td><td>One saved change, with a date and a note.</td></tr>
+      <tr><td>Domain</td><td>Our address, xtremesign.ca. It is rented by the year.</td></tr>
+      <tr><td>Hosting</td><td>The computers that show the site to visitors. Ours is Cloudflare.</td></tr>
+    </table>
+    <table>
+      <tr><td style="width:32%">MX records</td><td>They tell the internet where our email goes. Don't touch.</td></tr>
+      <tr><td>Publish</td><td>Make your changes visible to everyone.</td></tr>
+      <tr><td>Push</td><td>Send changes from a computer to GitHub.</td></tr>
+      <tr><td>Redirect</td><td>An old address that leads to a new one.</td></tr>
+      <tr><td>Repository</td><td>The project on GitHub: all files and their history.</td></tr>
+      <tr><td>Sitemap</td><td>A list of our pages for Google.</td></tr>
+      <tr><td>Token, key</td><td>A long code that lets one service talk to another. Treat it like a password.</td></tr>
+    </table>
+  </div>
+  <div class="box dark" style="margin-top:34px;padding:24px 28px"><h3 style="font-size:20px">Still stuck?</h3><p>Open the project with an AI tool and describe the problem in your own words (<a href="#ai" style="color:#23BDF6">Working with AI</a>). For the site being down, the domain or email, call Web Wizards. This manual is always at <b>/admin/manual</b> on our website, and under <b>Help</b> in the admin panel.</p></div>
+</section>
+
+<script>
+// contents with page numbers
+const toc = document.getElementById("toc");
+document.querySelectorAll(".pg").forEach((p, i) => {
+  if (!p.dataset.toc) return;
+  if (p.dataset.head) toc.insertAdjacentHTML("beforeend", `<li class="h">${p.dataset.head}</li>`);
+  toc.insertAdjacentHTML("beforeend", `<li><a href="#${p.id}"><span>${p.dataset.toc}</span><span>${i + 1}</span></a></li>`);
+});
+</script>
+</body>
+</html>

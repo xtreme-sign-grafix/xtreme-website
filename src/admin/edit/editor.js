@@ -1249,7 +1249,8 @@ function showUser() {
   const who = $("#who"); who.innerHTML = "";
   if (LOCAL) { who.textContent = "this computer"; return; }
   const u = storedUser(); if (!u) return;
-  who.append(u.email || "", " ", h("button", { type: "button", class: "tb-link", onclick: () => { if (changeCount() && !confirm("You have unpublished changes. Sign out anyway?")) return; localStorage.removeItem(USER_KEY); location.reload(); } }, "Sign out"));
+  who.title = u.email || "";
+  who.append(h("span", {}, u.email || ""), " ", h("button", { type: "button", class: "tb-link", onclick: () => { if (changeCount() && !confirm("You have unpublished changes. Sign out anyway?")) return; localStorage.removeItem(USER_KEY); location.reload(); } }, "Sign out"));
 }
 $("#page").append(...PAGES.map(([k, , label]) => h("option", { value: k }, label)));
 $("#page").addEventListener("change", (e) => { stopText(); closePanel(); page = e.target.value; history.replaceState(null, "", "?page=" + page); $("#loading").hidden = false; render(); });
