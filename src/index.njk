@@ -22,8 +22,7 @@ permalink: index.html
   "image":"https://xtremesign.ca/images/legacy/racecar-mar0716.jpg",
   "description":"Vehicle wraps, fleet graphics, signs, lawn signs, goalie mask wraps and 3M paint protection film in Winnipeg. 3M Preferred Graphics Installer.",
   "telephone":"{{ site.phone | intl }}",
-  "email":"{{ site.email }}",{% if site.fax %}
-  "faxNumber":"{{ site.fax | intl }}",{% endif %}
+  "email":"{{ site.email }}",
   "address":{"@type":"PostalAddress","streetAddress":"{{ site.street }}","addressLocality":"Winnipeg","addressRegion":"MB","postalCode":"{{ site.postal }}","addressCountry":"CA"},
   "areaServed":{"@type":"City","name":"Winnipeg"},
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"16:30"}],
@@ -170,8 +169,7 @@ permalink: index.html
       <p style="color:var(--muted-dark);max-width:440px">Whether you need a simple banner or an entire fleet decorated, tell us about it and we'll get back to you promptly.</p>
       <ul class="contact-list" data-src="site">
         <li><span class="k">Call</span><span><a href="{{ site.phone | tel }}">{{ site.phone }}</a></span></li>
-        <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% if site.fax %}
-        <li><span class="k">Fax</span><span>{{ site.fax }}</span></li>{% endif %}
+        <li><span class="k">Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li><span class="k">Visit</span><span><a href="{{ site | maps }}" target="_blank" rel="noopener">{{ site.street }}<br>Winnipeg, MB {{ site.postal }}</a><span class="note">{{ site.callAhead }}</span></span></li>
         <li><span class="k">Hours</span><span>{{ site.hoursDays }}<br>{{ site.hoursTime }}</span></li>
       </ul>

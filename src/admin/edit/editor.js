@@ -57,7 +57,7 @@ const listName = (container) => {
   return "Items";
 };
 // values from Site settings that texts can show (and keep up to date)
-const TOKEN_NAMES = { phone: "Phone", email: "Email", street: "Street address", streetShort: "Street (short)", postal: "Postal code", fax: "Fax", city: "City", hours: "Hours", fromPrice: "Lowest lawn sign price" };
+const TOKEN_NAMES = { phone: "Phone", email: "Email", street: "Street address", streetShort: "Street (short)", postal: "Postal code", city: "City", hours: "Hours", fromPrice: "Lowest lawn sign price" };
 const linkedTokens = (html) => [...new Set((tokenize(html).match(/\{(\w+)\}/g) || []).map((x) => x.slice(1, -1)).filter((k) => TOKEN_NAMES[k]))];
 
 // ---------- backend: local files (decap-server) or DecapBridge -> GitHub ----------
