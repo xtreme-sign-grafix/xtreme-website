@@ -5,8 +5,8 @@
       "title": "Fleet graphics",
       "text": "One clean look across every truck, van and trailer.",
       "link": "vehicles.html#fleet",
-      "image": "images/decals-ainsworth-gmc.jpg",
-      "alt": "White GMC van with Ainsworth fleet graphics"
+      "image": "images/fleet-miller-f350.jpg",
+      "alt": "Miller Environmental F-350 in fleet colours with a door logo and unit number"
     },
     {
       "title": "Vehicle wraps",
@@ -51,11 +51,11 @@
       "alt": "Fat Panda storefront sign and window graphics"
     },
     {
-      "title": "Channel letters",
-      "text": "Lit 3D letters that make your building easy to find.",
-      "link": "exteriors.html#channel",
-      "image": "images/stock-channel-letters.jpg",
-      "alt": "Lit 3D channel letter sign on a building"
+      "title": "Architectural vinyl",
+      "text": "New wood, stone or metal look for cabinets, walls and doors, without replacing them.",
+      "link": "architectural-vinyl.html",
+      "image": "images/arch-wall-after.jpg",
+      "alt": "Living room feature wall covered in a stone-look film"
     },
     {
       "title": "Backlit signs",
@@ -112,6 +112,14 @@
       "link": "installation.html",
       "image": "images/install-jeep-colour-change.jpg",
       "alt": "Jeep Wrangler colour change being installed in the shop"
+    },
+    {
+      "title": "Channel letters",
+      "text": "Lit 3D letters that make your building easy to find.",
+      "link": "exteriors.html#channel",
+      "image": "images/stock-channel-letters.jpg",
+      "alt": "Lit 3D channel letter sign on a building",
+      "hidden": true
     }
   ]
 }

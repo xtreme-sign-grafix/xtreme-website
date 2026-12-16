@@ -60,7 +60,7 @@ export default function (eleventyConfig) {
     fs.mkdirSync(rawDir, { recursive: true });
     fs.writeFileSync(path.join(rawDir, page + ".html"), out);
     fs.writeFileSync(path.join(rawDir, "tokens.json"), JSON.stringify(tokens));
-    return applyEdits(page, out, read("pageEdits.json"), read("photos.json"), tokens, read("design.json"));
+    return applyEdits(page, out, read("pageEdits.json"), read("photos.json"), tokens, read("design.json"), true);
   });
 
   // Clean page addresses on the web host: Cloudflare serves vehicles.html at /vehicles and

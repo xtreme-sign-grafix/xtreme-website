@@ -39,6 +39,7 @@
       "label": "Exteriors",
       "ids": [
         "work-fat-panda-storefront",
+        "ext-ibew-window-perf",
         "ext-eco-green-windows",
         "legacy-pet-smart-window-install-large",
         "legacy-o-mcdonalds-nov2317",
@@ -109,6 +110,7 @@
         "work-kings-tank-truck",
         "wrap-mclaren-rear",
         "work-home-service-plus-van",
+        "fleet-miller-f350",
         "colour-raptor-teal",
         "work-innovair-van",
         "wrap-madani-van",
@@ -1355,6 +1357,30 @@
       "title": "",
       "kind": "",
       "alt": ""
+    },
+    "fleet-miller-f350": {
+      "image": "images/fleet-miller-f350.jpg",
+      "title": "Miller Environmental",
+      "kind": "Fleet graphics",
+      "alt": "Miller Environmental F-350 in fleet colours with a door logo and unit number"
+    },
+    "ext-ibew-window-perf": {
+      "image": "images/ext-ibew-window-perf.jpg",
+      "title": "IBEW Local 2085",
+      "kind": "Perforated window graphics",
+      "alt": "IBEW Local 2085 building entrance with full-height printed window graphics"
+    },
+    "arch-wall-before": {
+      "image": "images/arch-wall-before.jpg",
+      "title": "Feature wall, before",
+      "kind": "",
+      "alt": "Plain grey living room wall, before"
+    },
+    "arch-wall-after": {
+      "image": "images/arch-wall-after.jpg",
+      "title": "Feature wall, after",
+      "kind": "Stone look",
+      "alt": "Same living room wall covered in a stone-look film, after"
     }
   }
 }

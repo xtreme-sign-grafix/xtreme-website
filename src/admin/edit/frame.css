@@ -52,3 +52,10 @@
 .xt-blockbar.xt-row{flex-direction:row;top:50%;transform:translateY(-50%)}
 .xt-blockbar.xt-row button span{left:50%;top:42px;transform:translateX(-50%)}
 header[data-xb] > .xt-blockbar.xt-row,.topbar > .xt-blockbar.xt-row{left:auto;right:8px}
+
+/* "Under construction": the notice as visitors see it, the block's own contents dimmed below it */
+.xt-editing .uc{margin-bottom:36px}
+.xt-editing [data-xb].xt-uc > :not(.uc):not(.xt-ui){opacity:.3}
+.xt-editing [data-xb].xt-uc > :not(.uc):not(.xt-ui):hover{opacity:.85}
+/* opening the side panel narrows the page to the phone menu: no sliding menu then */
+.xt-editing nav.links{transition:none}

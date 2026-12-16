@@ -72,6 +72,7 @@ nav.links .btn{padding:11px 18px;font-size:13px;color:var(--hi-ink)}
 .dd.open .dd-menu{opacity:1;visibility:visible;transform:none}
 nav.links .dd-menu a{display:block;padding:12px 14px;color:#fff;font-size:15px}
 nav.links .dd-menu a:hover{background:var(--ink-3);color:#fff}
+nav.links .dd-menu a:last-child:nth-child(odd){grid-column:1/-1}
 .dd-menu b{display:block;font-weight:800}
 .dd-menu small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
 @media(hover:hover) and (min-width:1181px){.dd:hover .dd-menu{opacity:1;visibility:visible;transform:none}.dd:hover .dd-btn{color:var(--hi)}}
@@ -646,10 +647,20 @@ table.price tr.pop th:first-child{background:#eef5ff}
 .ba-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .wide-ba figure{aspect-ratio:4/3}
 @media(max-width:860px){.ba-row{grid-template-columns:1fr}}
+/* architectural vinyl: finish swatches */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.swatches figure{position:relative;margin:0;aspect-ratio:1;overflow:hidden;background:var(--ink-3)}
+.swatches img{width:100%;height:100%;object-fit:cover}
+.swatches figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-size:13px;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px}
+.sw-note{margin-top:12px;font-size:14px;color:var(--muted)}
+@media(max-width:420px){.swatches{grid-template-columns:1fr 1fr}}
+.dashes{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.dashes li{position:relative;padding-left:28px;color:var(--muted)}
+.dashes li::before{content:"";position:absolute;left:2px;top:.72em;width:14px;height:2px;background:var(--muted)}
 /* related specialty links */
 .spec-related{padding:48px 0;border-top:1px solid var(--line)}
 .spec-related .spec-lbl{color:var(--muted);margin:0 0 14px}
-.related-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.related-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .related-row a{border:2px solid var(--line);padding:14px 16px;text-decoration:none;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
 .related-row a:hover{border-color:var(--hi);background:var(--ink-2)}
 .related-row b{font-size:15px}
@@ -960,3 +971,17 @@ main:focus{outline:none}
   .xb-fill :has(> .slider) > :not(.slider) > :first-child{margin-top:0}
   .xb-fill :has(> .slider) > :not(.slider) > :last-child{margin-top:auto;margin-bottom:0;padding-top:var(--grow,0px)}
 }
+
+/* "Under construction" (site editor): a block shows a notice instead of its contents; a card is greyed out with a label */
+html:not(.xt-editing) [data-xb].xt-uc > :not(.uc){display:none!important}
+.uc{position:relative;z-index:1}
+.uc-box{border:2px dashed currentColor;padding:clamp(24px,4vw,44px);text-align:center}
+.uc-tag{display:inline-block;background:var(--hi);color:var(--hi-ink);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;margin:0 0 16px}
+.uc-box .display{font-size:clamp(26px,3vw,40px)}
+.uc-text{max-width:560px;margin:14px auto 22px}
+.uc-btns{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center}
+.uc-tel{font-weight:800}
+[data-xli].xt-uc{position:relative;cursor:default}
+[data-xli].xt-uc > *{opacity:.35;filter:grayscale(1)}
+[data-xli].xt-uc::after{content:"Under construction";position:absolute;inset:auto;top:50%;left:50%;width:max-content;max-width:92%;height:auto;transform:translate(-50%,-50%);background:var(--hi);color:var(--hi-ink);font:800 12px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:7px 10px;opacity:1;z-index:3}
+html:not(.xt-editing) [data-xli].xt-uc,html:not(.xt-editing) [data-xli].xt-uc *{pointer-events:none}

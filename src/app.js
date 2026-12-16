@@ -259,3 +259,8 @@ xtBlend();window.xtBlend=xtBlend;
 
 // a top bar that stays on screen: the menu bar sits right under it
 (()=>{const tb=document.querySelector('.topbar.xb-sticky');if(!tb)return;const set=()=>document.documentElement.style.setProperty('--tb-h',tb.offsetHeight+'px');set();addEventListener('resize',set)})();
+
+// cards marked "Under construction" in the site editor: their links are switched off
+if(!document.documentElement.classList.contains('xt-editing'))document.querySelectorAll('[data-xli].xt-uc').forEach(c=>{
+  [c,...c.querySelectorAll('a[href]')].forEach(a=>{if(a.tagName==='A'){a.removeAttribute('href');a.setAttribute('aria-disabled','true')}});
+});

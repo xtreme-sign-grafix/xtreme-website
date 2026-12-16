@@ -8,7 +8,7 @@
    changes over it with the same code the build uses (page-edits.js), so the preview is what gets published.
    Changes: src/_data/pageEdits.json and photos.json. Saving: on localhost through decap-server (files on this
    computer); online through the DecapBridge login as one commit on GitHub, which the host then publishes. */
-import { applyEdits, buttonHtml, blockLook } from "./page-edits.js";
+import { applyEdits, buttonHtml, blockLook, soonHtml, SOON_TEXT, esc } from "./page-edits.js";
 
 // ---------- helpers ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -40,14 +40,14 @@ const PAGES = [
   ["paint-protection-film", "paint-protection-film", "Paint protection film"], ["tractor-trailer-stripes", "tractor-trailer-stripes", "Tractor trailer stripes"],
   ["exteriors", "exteriors", "Exteriors (signs)"], ["interiors", "interiors", "Interiors"], ["printing", "printing", "Printing"],
   ["lawn-signs", "lawn-signs", "Lawn signs"], ["goalie-mask-wraps", "goalie-mask-wraps", "Goalie masks"],
-  ["flatbed-printing", "flatbed-printing", "Flatbed printing"], ["installation", "installation", "Installation"], ["about", "about", "About"], ["privacy", "privacy", "Privacy & cookies"],
+  ["flatbed-printing", "flatbed-printing", "Flatbed printing"], ["architectural-vinyl", "architectural-vinyl", "Architectural vinyl"], ["installation", "installation", "Installation"], ["about", "about", "About"], ["privacy", "privacy", "Privacy & cookies"],
 ];
 const SETTINGS_LINKS = {
   site: ["Contact & business info", "/admin/settings/#/collections/settings/entries/site"],
   about: ["About page", "/admin/settings/#/collections/about/entries/about"],
   lawnSigns: ["Lawn sign prices", "/admin/settings/#/collections/prices/entries/lawnSigns"],
 };
-const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "installation.html", "about.html"];
+const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "architectural-vinyl.html", "installation.html", "about.html"];
 const LIST_NAMES = [["links", "Menu links"], ["dd-menu", "Specialty menu"], ["foot", "Footer columns"], ["foot-nap", "Contact lines"], ["legal", "Bottom line"], ["flow", "Steps"], ["faq", "Questions"], ["statband", "Numbers"], ["checks", "Checklist"], ["client-row", "Clients"], ["svc-grid", "Service cards"], ["rv-grid", "Reviews"], ["icon-grid", "Tiles"], ["related-row", "Links"], ["pics", "Photos"], ["marquee-track", "Moving text"], ["why-list", "Reasons"], ["certs", "Badges"], ["jump", "Jump links"], ["ba", "Before / after"]];
 const listName = (container) => {
   const c = " " + (container.className || "") + " "; const m = LIST_NAMES.find(([k]) => c.includes(" " + k + " "));
@@ -305,6 +305,7 @@ const ICON = {
   look: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',
   eye: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   eyeOff: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.9 17.9A10.8 10.8 0 0 1 12 19C5 19 1 12 1 12a19.8 19.8 0 0 1 5.1-5.9M9.9 4.2A9.6 9.6 0 0 1 12 4c7 0 11 7 11 7a19.6 19.6 0 0 1-2.2 3.2M1 1l22 22"/></svg>',
+  cone: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 20 10.6 4h2.8L18 20M8.6 11h6.8M7.3 15.5h9.4"/></svg>',
   up: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   down: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
 };
@@ -317,16 +318,25 @@ function blockLabel(b) {
   return head ? clip(head.textContent, 48) : (b.classList.contains("marquee-bridge") ? "Moving band" : b.dataset.xb);
 }
 const blockSet = (b) => (pe().blocks || {})[b.dataset.xb] || {};
+// the header, footer and moving band can only be shown or hidden
+const canSoon = (b) => !b.hasAttribute("data-xshared") && !b.querySelector(".marquee");
 function decorate(b) {
   b.querySelector(":scope > .xt-blockbar")?.remove();
   b.querySelector(":scope > .xt-hiddenbanner")?.remove();
+  b.querySelector(":scope > .uc")?.remove();
   const bs = blockSet(b);
+  if (bs.soon && !bs.hidden) {
+    const hd = b.querySelector("h1, h2"), c = hd && hd.cloneNode(true);
+    if (c) { c.querySelectorAll(".sr, .eyebrow").forEach((x) => x.remove()); c.querySelectorAll("br").forEach((x) => x.replaceWith(" ")); }
+    b.insertAdjacentHTML("afterbegin", soonHtml(c ? esc(norm(c.textContent)) : "", bs.soonText, tokens, hd ? hd.tagName.toLowerCase() : "h2"));
+  }
   const btn = (icon, label, on) => h("button", { type: "button", "aria-label": label, html: icon + `<span>${label}</span>`, onclick: on });
   // low blocks (top bar, menu bar, moving band) get the tools in a row so nothing hides them
   b.prepend(h("div", { class: `xt-ui xt-blockbar${b.offsetHeight < 230 ? " xt-row" : ""}` },
     btn(ICON.gear, "Content", () => openPanel(b)),
     btn(ICON.look, "Block look: background, colours, spacing", () => openPanel(b, "look")),
-    btn(bs.hidden ? ICON.eye : ICON.eyeOff, bs.hidden ? "Show block" : "Hide block", () => setBlock(b, { hidden: !bs.hidden })),
+    btn(bs.hidden ? ICON.eye : ICON.eyeOff, bs.hidden ? "Show block" : "Hide block", () => setBlock(b, { hidden: !bs.hidden, soon: false })),
+    canSoon(b) ? btn(ICON.cone, bs.soon ? "Under construction: switch off" : "Under construction", () => { setBlock(b, { soon: !bs.soon, hidden: false }); refreshPanel(); }) : null,
     b.hasAttribute("data-xshared") ? null : btn(ICON.up, "Move block up", () => moveBlock(b, -1)),
     b.hasAttribute("data-xshared") ? null : btn(ICON.down, "Move block down", () => moveBlock(b, 1))));
   if (bs.hidden) b.prepend(h("div", { class: "xt-ui xt-hiddenbanner" }, "Hidden block: visitors don't see it"));
@@ -337,7 +347,7 @@ function setBlock(b, change) {
   for (const p of Object.keys(bs)) if (!bs[p]) delete bs[p];
   if (Object.keys(bs).length) blocks[k] = bs; else delete blocks[k];
   // apply on the page right away
-  [...b.classList].forEach((c) => { if (/^(pt|pb)-|^xb-|^xt-hid$/.test(c)) b.classList.remove(c); });
+  [...b.classList].forEach((c) => { if (/^(pt|pb)-|^xb-|^xt-(hid|uc)$/.test(c)) b.classList.remove(c); });
   ["--xb-bg", "--xb-fg", "--xb-ac", "--xb-ln"].forEach((v) => b.style.removeProperty(v));
   if (!b.classList.contains("xb-split")) b.style.background = "";
   const look = blockLook(bs, data.design);
@@ -399,8 +409,9 @@ function itemOp(item, op) {
   const items = listItems(item), i = items.indexOf(item);
   if (op === "up" && i > 0) item.parentElement.insertBefore(item, items[i - 1]);
   else if (op === "down" && i < items.length - 1) item.parentElement.insertBefore(items[i + 1], item);
-  else if (op === "copy") { const c = item.cloneNode(true); c.classList.remove("xt-hid"); item.after(c); c.querySelectorAll("[data-xe]").forEach((el) => el.classList.add("xt-editable")); }
-  else if (op === "hide") item.classList.toggle("xt-hid");
+  else if (op === "copy") { const c = item.cloneNode(true); c.classList.remove("xt-hid", "xt-uc"); item.after(c); c.querySelectorAll("[data-xe]").forEach((el) => el.classList.add("xt-editable")); }
+  else if (op === "hide") { item.classList.toggle("xt-hid"); item.classList.remove("xt-uc"); }
+  else if (op === "soon") { item.classList.toggle("xt-uc"); item.classList.remove("xt-hid"); }
   else if (op === "delete") {
     if (items.length < 2) return toast("This is the last one. Hide it instead, or hide the whole block.");
     if (!confirm("Delete this item?")) return;
@@ -425,7 +436,7 @@ function onItemHover(e) {
   itemBar = h("div", { class: "xt-ui xt-itembar" },
     h("span", {}, listName(it.parentElement)),
     b(across ? "←" : "↑", "Move " + (across ? "left" : "up"), "up"), b(across ? "→" : "↓", "Move " + (across ? "right" : "down"), "down"),
-    b("⧉", "Duplicate (add one more like this)", "copy"), b(it.classList.contains("xt-hid") ? "Show" : "Hide", "Hide from visitors", "hide"), b("✕", "Delete", "delete"),
+    b("⧉", "Duplicate (add one more like this)", "copy"), b(it.classList.contains("xt-hid") ? "Show" : "Hide", it.classList.contains("xt-hid") ? "Show to visitors" : "Hide from visitors", "hide"), b("✕", "Delete", "delete"),
     h("button", { type: "button", title: "Edit in the side panel", onclick: (ev) => { ev.stopPropagation(); openPanel(blockOf(it), it); } }, "Edit"));
   doc.body.append(itemBar);
   const r = it.getBoundingClientRect();
@@ -750,17 +761,18 @@ function listGroup(container, key) {
     h("div", { class: "pn-actions" }, h("button", { type: "button", class: "tb-btn small", onclick: add }, `+ Add a ${one}`)));
 }
 function itemCard(it, i, n, one, across, container) {
-  const hidden = it.classList.contains("xt-hid");
+  const hidden = it.classList.contains("xt-hid"), soon = it.classList.contains("xt-uc");
+  const roomy = soon || (it.offsetHeight > 70 && it.offsetWidth > 110 && page !== "_shared"); // big enough for the "Under construction" label
   const logoImg = it.querySelector(":scope > img");
   const parts = $$("[data-xe]", it).concat(it.dataset.xe ? [it] : []).map((x) => norm(x.textContent)).filter(Boolean);
   const sum = clip(parts.length ? parts.join(" · ") : it.textContent, 60) ||(logoImg ? "logo: " + (logoImg.alt || "") : "");
   const tool = (txt, title, op, dis) => h("button", { type: "button", title, disabled: dis, onclick: (e) => { e.stopPropagation(); itemOp(it, op); } }, txt);
   const head = h("div", { class: "pn-card-head", onclick: () => { card.classList.toggle("open"); if (card.classList.contains("open")) it.scrollIntoView({ block: "center", behavior: "smooth" }); } },
     h("span", { class: "pn-handle", title: "Drag to move" }, "⠿"),
-    h("b", {}, `${one[0].toUpperCase() + one.slice(1)} ${i + 1}`), h("span", { class: "pn-sum" }, hidden ? "(hidden) " + sum : sum),
+    h("b", {}, `${one[0].toUpperCase() + one.slice(1)} ${i + 1}`), h("span", { class: "pn-sum" }, hidden ? "(hidden) " + sum : soon ? "(under construction) " + sum : sum),
     h("span", { class: "row-tools" },
       tool(across ? "←" : "↑", "Move " + (across ? "left" : "up"), "up", i === 0), tool(across ? "→" : "↓", "Move " + (across ? "right" : "down"), "down", i === n - 1),
-      tool("⧉", "Duplicate", "copy"), tool(hidden ? "show" : "hide", hidden ? "Show to visitors" : "Hide from visitors", "hide"), tool("✕", "Delete", "delete")));
+      tool("⧉", "Duplicate", "copy"), tool(hidden ? "show" : "hide", hidden ? "Show to visitors" : "Hide from visitors", "hide"), roomy ? tool(soon ? "ready" : "soon", soon ? "Remove the Under construction label" : "Under construction: greyed out with a label, the link is off", "soon") : null, tool("✕", "Delete", "delete")));
   const body = h("div", { class: "pn-card-body" });
   // texts
   for (const el of $$("[data-xe]", it).concat(it.dataset.xe ? [it] : [])) body.append(textInput(el));
@@ -966,7 +978,14 @@ function lookPane(b) {
       tip.attach(btn, hint(s)); return btn;
     }));
   const c = (label, p, extra) => colourRow(label, bs[p] || "", bs[p + "Custom"] || "", (k, hex) => set({ [p]: k, [p + "Custom"]: hex }), extra);
+  const state = bs.hidden ? "hidden" : bs.soon ? "soon" : "";
+  const vis = (k, t) => h("button", { type: "button", class: `xt-tb${state === k ? " on" : ""}`, onclick: () => set({ hidden: k === "hidden", soon: k === "soon" }) }, t);
   return h("div", { class: "pn-body" },
+    group("Visitors see",
+      h("div", { class: "pn-actions" }, vis("", "The block"), canSoon(b) ? vis("soon", "Under construction") : null, vis("hidden", "Nothing (hidden)")),
+      bs.soon && !bs.hidden ? h("label", { class: "pn-field" }, h("span", { class: "pn-lbl" }, "Note under the heading"),
+        h("textarea", { rows: 3, placeholder: SOON_TEXT, oninput: (e) => setBlock(b, { soonText: e.target.value.trim() }) }, bs.soonText || "")) : null,
+      h("p", { class: "pn-hint" }, "Under construction keeps the block's heading and shows a short notice with a quote button. The contents stay saved, so switching back brings everything back.")),
     group("Background",
       c("Background", "bg", [["split", "Blend", "No background of its own: the top half takes the colour of the block above, the bottom half the colour of the block below"]]),
       h("p", { class: "pn-hint" }, band ? "Blend puts the moving band on the seam between the block above and the block below (for example white above, black below)." : "Blend: the top half takes the colour of the block above, the bottom half the block below.")),
@@ -993,7 +1012,6 @@ function lookPane(b) {
           : "Off: the photo keeps its normal size. Turn On to make it taller and line the text up with it.")) : null),
     group("Whole block",
       h("div", { class: "pn-actions" },
-        h("button", { type: "button", class: "tb-btn small", onclick: () => set({ hidden: !bs.hidden }) }, bs.hidden ? "Show the block" : "Hide the block"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, -1) }, "Move up"),
         b.hasAttribute("data-xshared") ? null : h("button", { type: "button", class: "tb-btn small", onclick: () => moveBlock(b, 1) }, "Move down"),
         h("button", { type: "button", class: "tb-btn small", onclick: () => set({ bg: "", bgCustom: "", fg: "", fgCustom: "", accent: "", accentCustom: "", line: "", lineCustom: "", spaceTop: "", spaceBottom: "", fill: false, grow: "" }) }, "↺ Original look"))));
