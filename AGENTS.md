@@ -29,6 +29,7 @@ The people who ask for changes are usually not developers. So:
 | Quote form | Web3Forms, key in `src/_data/site.json` (`quoteFormKey`). Empty key: the form opens the visitor's email program |
 | Statistics | Cloudflare Web Analytics is on (`cfAnalyticsToken` in `site.json`, no cookies; the token is public by design). Google Analytics is built in but off until `analyticsId` is filled, which also turns on the cookie notice |
 | Google | `hideFromGoogle: false`, the site may be indexed. Don't switch it on: the site would drop out of Google |
+| Search Console | Ownership code in `googleVerification` (`site.json`), printed as a meta tag on every page |
 | Email | @xtremesign.ca mailboxes are separate, at the web host. **Never touch the MX records** |
 
 ## Run it
