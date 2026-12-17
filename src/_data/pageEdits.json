@@ -19,7 +19,13 @@
         "reviews",
         "ba3324u",
         "contact"
-      ]
+      ],
+      "texts": {
+        "tcdp53r": {
+          "orig": "Our services",
+          "html": "Our service"
+        }
+      }
     },
     "vehicles": {},
     "about": {
