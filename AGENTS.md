@@ -121,7 +121,7 @@ It makes `src/admin/manual/xtreme-website-manual.pdf` with Edge or Chrome. A pag
 
 ## State in December 2026
 
-- The site was launched on xtremesign.ca on December 17, 2026. Still open: the two yellow `draft` notes (flatbed materials, Gtechniq levels) and the list under "After the launch" in `README.md`.
+- The site was launched on xtremesign.ca on December 17, 2026. Hidden until the shop confirms the facts: block `ceramic` and the question "Which ceramic coating should I pick?" on Paint protection film (are we a Gtechniq Accredited Detailer? the 5- and 9-year guarantees depend on it), and block `materials` on Flatbed printing. When confirmed, remove the yellow `draft` note in the template, then show them again in the editor. Also open: the list under "After the launch" in `README.md`.
 - Channel letters are hidden on purpose (block `channel` on Exteriors, card on Home) and replaced by the Architectural vinyl page.
 
 ## Starter prompt

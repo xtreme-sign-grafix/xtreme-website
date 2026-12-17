@@ -35,6 +35,32 @@
           "hidden": true
         }
       }
+    },
+    "paint-protection-film": {
+      "blocks": {
+        "ceramic": {
+          "hidden": true
+        }
+      },
+      "lists": {
+        "l16pxhw5": [
+          "<details><summary>Can I install paint protection film myself?</summary><p>3M strongly recommends a 3M Preferred Installer, and the warranty is only valid when a certified installer does the work. Our installers are 3M Preferred.</p></details>",
+          "<details><summary>What does the 3M warranty cover?</summary><p>3M's warranty runs 7 years from the date of purchase and covers defects, yellowing, bubbling and cracking. It's valid only when a certified installer puts the film on.</p></details>",
+          "<details><summary>What's the difference between PPF and ceramic coating?</summary><p>PPF is a physical film that absorbs rock chips and scratches. Ceramic coating is a thin layer that adds gloss and makes the paint easier to clean. Many owners use both.</p></details>",
+          "<details><summary>How much does it cost?</summary><p>It depends on the vehicle and how much of it you want covered. Send us the make, model and the areas you want protected and we'll quote it.</p></details>",
+          "<details><summary>Can the film be removed?</summary><p>Yes. It's made to stay on, but it can come off without harming factory paint. Let us remove it for you.</p></details>",
+          "<details><summary>Does PPF need special care?</summary><p>No. Wash and wax the car the way you normally would.</p></details>",
+          "<details><summary>Can PPF go on matte paint?</summary><p>Our standard film is gloss, so it would make matte paint shiny. For a matte car, ask us: a ceramic sealant like C2 or EXO protects matte paint without adding gloss.</p></details>",
+          "<details class=\"xt-hid\"><summary>Which ceramic coating should I pick?</summary><p>C2 is a quick top-up that lasts up to 8 months. EXO lasts up to 2 years and beads water best. Crystal Serum Light and Ultra are hard, long-term coatings with 5- and 9-year guarantees. Tell us how you drive and wash and we'll suggest one.</p></details>"
+        ]
+      }
+    },
+    "flatbed-printing": {
+      "blocks": {
+        "materials": {
+          "hidden": true
+        }
+      }
     }
   }
 }
