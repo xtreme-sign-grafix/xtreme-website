@@ -36,7 +36,7 @@ const clip = (s, n = 60) => { s = norm(s); return s.length > n ? s.slice(0, n - 
 
 const PAGES = [
   ["_shared", "/", "Header & footer (all pages)"],
-  ["home", "/", "Home"], ["vehicles", "vehicles", "Vehicle graphics"], ["company-decals", "company-decals", "Company decals"],
+  ["home", "/", "Home"], ["vehicles", "vehicles", "Vehicle graphics"], ["car-wraps", "car-wraps", "Car wraps"], ["company-decals", "company-decals", "Company decals"],
   ["paint-protection-film", "paint-protection-film", "Paint protection film"], ["tractor-trailer-stripes", "tractor-trailer-stripes", "Tractor trailer stripes"],
   ["exteriors", "exteriors", "Exteriors (signs)"], ["interiors", "interiors", "Interiors"], ["printing", "printing", "Printing"],
   ["lawn-signs", "lawn-signs", "Lawn signs"], ["goalie-mask-wraps", "goalie-mask-wraps", "Goalie masks"],
@@ -47,7 +47,7 @@ const SETTINGS_LINKS = {
   about: ["About page", "/admin/settings/#/collections/about/entries/about"],
   lawnSigns: ["Lawn sign prices", "/admin/settings/#/collections/prices/entries/lawnSigns"],
 };
-const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "architectural-vinyl.html", "installation.html", "about.html"];
+const LINKS = ["#contact", "#services", "index.html#contact", "vehicles.html", "car-wraps.html", "company-decals.html", "paint-protection-film.html", "tractor-trailer-stripes.html", "exteriors.html", "interiors.html", "printing.html", "lawn-signs.html", "goalie-mask-wraps.html", "flatbed-printing.html", "architectural-vinyl.html", "installation.html", "about.html"];
 const LIST_NAMES = [["links", "Menu links"], ["dd-menu", "Specialty menu"], ["foot", "Footer columns"], ["foot-nap", "Contact lines"], ["legal", "Bottom line"], ["flow", "Steps"], ["faq", "Questions"], ["statband", "Numbers"], ["checks", "Checklist"], ["client-row", "Clients"], ["svc-grid", "Service cards"], ["rv-grid", "Reviews"], ["icon-grid", "Tiles"], ["related-row", "Links"], ["pics", "Photos"], ["marquee-track", "Moving text"], ["why-list", "Reasons"], ["certs", "Badges"], ["jump", "Jump links"], ["ba", "Before / after"]];
 const listName = (container) => {
   const c = " " + (container.className || "") + " "; const m = LIST_NAMES.find(([k]) => c.includes(" " + k + " "));

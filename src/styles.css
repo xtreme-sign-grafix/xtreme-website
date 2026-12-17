@@ -985,3 +985,12 @@ html:not(.xt-editing) [data-xb].xt-uc > :not(.uc){display:none!important}
 [data-xli].xt-uc > *{opacity:.35;filter:grayscale(1)}
 [data-xli].xt-uc::after{content:"Under construction";position:absolute;inset:auto;top:50%;left:50%;width:max-content;max-width:92%;height:auto;transform:translate(-50%,-50%);background:var(--hi);color:var(--hi-ink);font:800 12px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:7px 10px;opacity:1;z-index:3}
 html:not(.xt-editing) [data-xli].xt-uc,html:not(.xt-editing) [data-xli].xt-uc *{pointer-events:none}
+
+/* Car wraps page: whole cars in wide tiles, the caption under the photo */
+.car-strip{grid-template-columns:repeat(3,1fr);gap:22px 14px}
+.car-strip .show{aspect-ratio:auto;background:none;overflow:visible}
+.car-strip .show img{aspect-ratio:16/9;height:auto}
+.car-strip .show:hover img{transform:none;filter:brightness(1.1)}
+.car-strip .show .cap{position:static;display:block;background:none;padding:10px 0 0}
+.ba-full figure{aspect-ratio:4/3}
+@media(max-width:700px){.car-strip{grid-template-columns:1fr 1fr;gap:16px 10px}.car-strip .show:last-child:nth-child(odd){grid-column:1/-1}}

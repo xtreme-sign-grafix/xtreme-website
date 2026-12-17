@@ -149,6 +149,20 @@
         "truck-green-peterbilt"
       ],
       "hidden": []
+    },
+    "car-wraps": {
+      "label": "Car wraps",
+      "ids": [
+        "work-porsche-stripes",
+        "wrap-hummer-pink-chrome",
+        "colour-raptor-teal",
+        "wrap-mclaren-rear",
+        "wrap-audi-r8-matte-black",
+        "work-infiniti-qx80-chrome-delete",
+        "wrap-viper-white-stripes",
+        "colour-golf-cart"
+      ],
+      "hidden": []
     }
   },
   "items": {
@@ -1381,6 +1395,78 @@
       "title": "Feature wall, after",
       "kind": "Stone look",
       "alt": "Same living room wall covered in a stone-look film, after"
+    },
+    "wrap-hummer-pink-chrome": {
+      "image": "images/wrap-hummer-pink-chrome.jpg",
+      "title": "Hummer H2",
+      "kind": "Pink chrome",
+      "alt": "Hummer H2 wrapped in pink chrome vinyl"
+    },
+    "wrap-viper-gold-chrome": {
+      "image": "images/wrap-viper-gold-chrome.jpg",
+      "title": "Dodge Viper",
+      "kind": "Gold chrome",
+      "alt": "Dodge Viper wrapped in gold chrome vinyl"
+    },
+    "wrap-corvette-red-chrome": {
+      "image": "images/wrap-corvette-red-chrome.jpg",
+      "title": "Corvette",
+      "kind": "Red chrome",
+      "alt": "Corvette convertible wrapped in red chrome vinyl with gloss carbon fibre details"
+    },
+    "wrap-audi-r8-matte-black": {
+      "image": "images/wrap-audi-r8-matte-black.jpg",
+      "title": "Audi R8",
+      "kind": "Matte black",
+      "alt": "Audi R8 convertible wrapped in matte black vinyl"
+    },
+    "wrap-viper-white-stripes": {
+      "image": "images/wrap-viper-white-stripes.jpg",
+      "title": "Dodge Viper",
+      "kind": "Matte white, black stripes",
+      "alt": "Dodge Viper in matte white vinyl with gloss black stripes"
+    },
+    "wrap-beetle-fuchsia": {
+      "image": "images/wrap-beetle-fuchsia.jpg",
+      "title": "VW Beetle",
+      "kind": "Fuchsia, gloss black roof",
+      "alt": "VW Beetle wrapped in fuchsia vinyl with a gloss black roof"
+    },
+    "wrap-escalade-green": {
+      "image": "images/wrap-escalade-green.jpg",
+      "title": "Cadillac Escalade",
+      "kind": "White to green",
+      "alt": "White Cadillac Escalade changed to green with vinyl"
+    },
+    "wrap-yamaha-orange-black": {
+      "image": "images/wrap-yamaha-orange-black.jpg",
+      "title": "Yamaha motorcycle",
+      "kind": "Orange and matte black",
+      "alt": "Yamaha sport motorcycle wrapped in orange and matte black vinyl"
+    },
+    "wrap-mustang-cobra-matte-black": {
+      "image": "images/wrap-mustang-cobra-matte-black.jpg",
+      "title": "Mustang Cobra",
+      "kind": "Matte black",
+      "alt": "Ford Mustang Cobra convertible wrapped in matte black vinyl"
+    },
+    "wrap-tesla-gloss-black": {
+      "image": "images/wrap-tesla-gloss-black.jpg",
+      "title": "Tesla",
+      "kind": "Gloss black",
+      "alt": "Tesla sedan in a full gloss black vinyl wrap"
+    },
+    "colour-landcruiser-before": {
+      "image": "images/colour-landcruiser-before.jpg",
+      "title": "Toyota Land Cruiser, before",
+      "kind": "",
+      "alt": "Toyota Land Cruiser in factory gold, before"
+    },
+    "colour-landcruiser-after": {
+      "image": "images/colour-landcruiser-after.jpg",
+      "title": "Toyota Land Cruiser",
+      "kind": "Gold to green",
+      "alt": "Same Toyota Land Cruiser wrapped in green, after"
     }
   }
 }

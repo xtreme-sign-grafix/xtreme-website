@@ -7,7 +7,7 @@
 /misc.cfm                   /printing  301
 /installation.cfm           /installation  301
 /gallery-vehicles.cfm       /#services  301
-/gallery-color-change.cfm   /vehicles#colour  301
+/gallery-color-change.cfm   /car-wraps  301
 /gallery-indoor.cfm         /interiors  301
 /gallery-outdoor.cfm        /exteriors  301
 /gallery-quotes.cfm         /#services  301
@@ -23,7 +23,7 @@
 /gallery-exteriors.cfm      /exteriors  301
 /gallery-interiors.cfm      /interiors  301
 /gallery-quote.cfm          /#contact  301
-/gallery-solid.cfm          /vehicles#colour  301
+/gallery-solid.cfm          /car-wraps  301
 /gallery-wrap.cfm           /vehicles#wraps  301
 /career.cfm                 /about  301
 /contact_10.cfm             /#contact  301

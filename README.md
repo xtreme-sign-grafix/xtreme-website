@@ -73,7 +73,7 @@ Cloudflare (in the account of our web host, Web Wizards) builds every push to `m
 The site moved to https://xtremesign.ca on December 17, 2026. Email (MX records) stayed where it was. Still to do:
 
 1. Confirm the two hidden blocks (flatbed materials, Gtechniq ceramic levels), then remove their yellow draft notes and show them again.
-2. Add the site to Google Search Console with `https://xtremesign.ca/sitemap.xml`.
+2. Done December 17, 2026: the site is in Google Search Console and the sitemap is read. Check the Pages report in January.
 3. Check that the Google Business Profile links to xtremesign.ca.
 
 More in the manual, page "The move to xtremesign.ca".
