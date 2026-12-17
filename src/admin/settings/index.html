@@ -14,6 +14,49 @@
 <!-- Site settings (Decap CMS): contacts, prices, About, home page service cards, reviews.
      Page texts, buttons, blocks and photos are edited in the site editor at /admin/. -->
 <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+<script>
+// "SEO & Google": the panel next to the fields shows what is connected and where to get the rest
+(() => {
+  const h = window.h, CMS = window.CMS;
+  if (!h || !CMS) return;
+  CMS.registerPreviewStyle(`
+    body{margin:0;padding:24px;font:15px/1.5 system-ui,sans-serif;color:#1b1b22;background:#f4f4f0}
+    h1{font-size:22px;margin:0 0 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#344295;margin:26px 0 8px}
+    p{margin:0}.lead{color:#5b5b66}
+    .r{background:#fff;border-left:4px solid #c9c9d2;padding:12px 16px;margin:0 0 8px}
+    .r.on{border-color:#1f9d55}.r.bad{border-color:#d64545}
+    .t{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+    .s{font-size:12px;padding:2px 8px;border-radius:4px;background:#e8e8ee;color:#55555f;white-space:nowrap}
+    .on .s{background:#d8f3e2;color:#14643a}.bad .s{background:#fbdcdc;color:#9b1c1c}
+    .r p{font-size:14px;color:#44444e}a{color:#344295}`, { raw: true });
+  const row = (name, state, kind, text, url, link) => h("div", { className: "r " + kind, key: name },
+    h("div", { className: "t" }, h("span", {}, name), h("span", { className: "s" }, state)),
+    h("p", {}, text + " ", url ? h("a", { href: url, target: "_blank", rel: "noopener" }, link) : null));
+  CMS.registerPreviewTemplate("seo", ({ entry }) => {
+    const v = (k) => entry.getIn(["data", k]);
+    const right = { googleVerification: /^[\w=-]+$/, bingVerification: /^[A-Za-z0-9]+$/, cfAnalyticsToken: /^[0-9a-f]{32}$/, analyticsId: /^G-[A-Z0-9]+$/ }; // same as "pattern" in config.yml
+    const conn = (name, k, text, url, link) => !v(k) ? row(name, "Not connected", "", text, url, link)
+      : right[k].test(v(k)) ? row(name, "Connected", "on", text, url, link) : row(name, "Wrong code", "bad", "This doesn't look like the right code. See the note under the field.", url, link);
+    return h("div", {},
+      h("h1", {}, "What is connected"),
+      h("p", { className: "lead" }, "Changes work 2 to 5 minutes after you press Publish."),
+      h("h2", {}, "Search"),
+      v("hideFromGoogle")
+        ? row("Search engines", "Blocked", "bad", "The site is hidden from Google. Switch \"Hide the site from Google\" off.")
+        : row("Search engines", "Allowed", "on", "Google, Bing and AI search may show every page."),
+      row("List of pages (sitemap)", "Built in", "on", "Tells search engines which pages we have. Give them this address once:", "https://xtremesign.ca/sitemap.xml", "xtremesign.ca/sitemap.xml"),
+      row("Business details in the code", "Built in", "on", "Address, phone, hours and services in a form that Google and AI read. They follow \"Contact & business info\"."),
+      conn("Google Search Console", "googleVerification", "What people searched for before they found us, and which pages Google knows.", "https://search.google.com/search-console", "Open"),
+      conn("Bing Webmaster Tools", "bingVerification", "The same reports for Bing.", "https://www.bing.com/webmasters", "Open"),
+      h("h2", {}, "Statistics"),
+      conn("Cloudflare Web Analytics", "cfAnalyticsToken", "Visits, pages and countries, without cookies. The numbers are in the account that made the token.", "https://dash.cloudflare.com/?to=/:account/web-analytics", "Open"),
+      conn("Google Analytics", "analyticsId", "Cities, devices, where visitors come from, and how many send a quote request. Adds a cookie notice.", "https://analytics.google.com", "Open"),
+      h("h2", {}, "Nothing to paste here"),
+      row("Google Business Profile", "Separate", "", "Our card in Google Maps, with reviews. It matters most for local customers.", "https://business.google.com", "Open"),
+      row("Google Ads", "Separate", "", "For paid ads. Connect Google Analytics first, then link the two inside Google Ads.", "https://ads.google.com", "Open"));
+  });
+})();
+</script>
 <a href="/admin/" style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:10px 16px;border-radius:8px;background:#23BDF6;color:#242048;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)">&larr; Back to the site editor</a>
 <p style="position:fixed;left:14px;bottom:62px;z-index:9999;max-width:330px;margin:0;padding:8px 12px;border-radius:8px;background:#fff;color:#333;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18)">Media here = the site's picture files. The photo library with customers, descriptions and albums is in the site editor &rarr; Photos.</p>
 </body>

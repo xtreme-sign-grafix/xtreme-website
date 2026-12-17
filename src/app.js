@@ -181,6 +181,7 @@ document.getElementById('qf')?.addEventListener('submit',async e=>{
         Name:d.get('name'),Company:d.get('company')||'—',email:d.get('email'),Phone:d.get('phone')||'—',Services:svcs,'Project details':d.get('details')||'—'})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    if(window.gtag)gtag('event','generate_lead'); // Google Analytics (only after Accept): a quote request was sent
     f.querySelectorAll('input,textarea').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});
     document.getElementById('other-f').hidden=true;ok.style.display='block';ok.scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(x){err.hidden=false}

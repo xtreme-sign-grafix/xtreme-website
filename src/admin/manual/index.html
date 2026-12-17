@@ -147,7 +147,7 @@
       <li><b>Pages</b>: the real site, with tools on it.</li>
       <li><b>Photos</b>: all our photos and albums.</li>
       <li><b>Stats</b>: opens visitor statistics.</li>
-      <li><b>Settings</b>: phone, address, hours, prices.</li>
+      <li><b>Settings</b>: phone, address, hours, prices, Google.</li>
       <li><b>Help</b>: this manual.</li>
       <li>Choose which page to edit.</li>
       <li><b>Undo</b> and <b>Redo</b>, every step.</li>
@@ -280,9 +280,9 @@
     <div><div class="shot"><img src="img/prices.jpg" alt="Lawn sign prices"></div></div>
   </div>
   <div class="three mt">
-    <div class="box"><h3>Contact &amp; business info</h3><p>Phone, email, address, hours, Instagram and Facebook. Also the quote form key, the statistics codes and <b>Hide the site from Google</b>.</p></div>
-    <div class="box"><h3>Lawn sign prices</h3><p>Click a size to open its prices. The "From $… per sign" labels follow the cheapest price by themselves.</p></div>
-    <div class="box"><h3>About page</h3><p>The big photo, the intro line and the founding year.</p></div>
+    <div class="box"><h3>Contact &amp; business info</h3><p>Phone, email, address, hours, Instagram and Facebook. Also the quote form key.</p></div>
+    <div class="box"><h3>SEO &amp; Google</h3><p>The codes of Google Search Console, Bing, Cloudflare and Google Analytics. A panel next to them shows what is connected. <b>Hide the site from Google</b> stays OFF.</p></div>
+    <div class="box"><h3>Lawn sign prices, About page</h3><p>Click a size to open its prices; the "From $…" labels follow the cheapest one. About page: big photo, intro line, founding year.</p></div>
   </div>
   <p class="small mt">This part looks different because it is a separate tool (Decap CMS). It has its own Publish button at the top. To go back, use the blue button at the bottom left. Publish or finish your work in the page editor before you open Settings.</p>
 </section>
@@ -317,6 +317,7 @@
     <table>
       <tr><th style="width:47%">I want to…</th><th>Go to</th></tr>
       <tr><td>Change the phone or hours</td><td>Settings → Contact &amp; business info</td></tr>
+      <tr><td>Connect Google or statistics</td><td>Settings → SEO &amp; Google</td></tr>
       <tr><td>Change lawn sign prices</td><td>Settings → Lawn sign prices</td></tr>
       <tr><td>Fix a typo</td><td>Pages → pick the page → click the text</td></tr>
       <tr><td>Show a new job</td><td>Photos → Upload → choose albums</td></tr>
@@ -381,9 +382,9 @@
   <p class="lead">Visits are already counted without cookies. Google Analytics can be added for more detail.</p>
   <div class="two">
     <div class="box"><h3>Cloudflare Web Analytics <span class="tag">On</span></h3><p>Visits, popular pages, countries, devices and where visitors come from. No cookies, so visitors see no notice.</p>
-      <ol class="mt"><li>Counting since December 17, 2026.</li><li>The numbers are in the Cloudflare account of <b>Web Wizards</b>. Ask them for access or a monthly report.</li><li>The code is in Settings → Contact &amp; business info → <b>Visitor statistics without cookies</b>. Without it, counting stops.</li></ol></div>
+      <ol class="mt"><li>Counting since December 17, 2026.</li><li>The numbers are in the Cloudflare account of <b>Web Wizards</b>. Ask them for access or a monthly report.</li><li>The code is in Settings → SEO &amp; Google → <b>Cloudflare Web Analytics token</b>. Without it, counting stops.</li></ol></div>
     <div class="box"><h3>Google Analytics</h3><p>More detail, such as cities and Google Ads results. Visitors see a cookie notice, and only those who press Accept are counted.</p>
-      <ol class="mt"><li>On <a href="https://analytics.google.com">analytics.google.com</a> create a property for the website. Use a company Google account, not a personal one.</li><li>Copy the ID that starts with <b>G-</b>.</li><li>Paste it into Settings → Contact &amp; business info → <b>Google Analytics ID</b>, and publish.</li></ol></div>
+      <ol class="mt"><li>On <a href="https://analytics.google.com">analytics.google.com</a> create a property for the website. Use a company Google account, not a personal one.</li><li>Copy the ID that starts with <b>G-</b>.</li><li>Paste it into Settings → SEO &amp; Google → <b>Google Analytics ID</b>, and publish.</li></ol></div>
   </div>
   <div class="three mt">
     <div class="box"><h3>How many visits?</h3><p>Look at the month, not the day. Compare with the month before.</p></div>
@@ -402,7 +403,7 @@
       <ul class="check">
         <li><b>xtremesign.ca</b> shows the new site. <b>www.xtremesign.ca</b> leads to it.</li>
         <li>Email did not move. It stays on the Web Wizards mail server.</li>
-        <li>Google may list the site: Settings → Contact &amp; business info → <b>Hide the site from Google</b> is OFF. Leave it off.</li>
+        <li>Google may list the site: Settings → SEO &amp; Google → <b>Hide the site from Google</b> is OFF. Leave it off.</li>
         <li>Visits are counted without cookies (see <a href="#stats">Visitor statistics</a>).</li>
       </ul>
       <div class="box mt"><h3>Old links keep working</h3><p>Addresses from the old site lead to the matching new pages by themselves. Google may need a few weeks to show the new ones.</p></div>
@@ -412,7 +413,7 @@
       <ul class="check">
         <li>Quote requests and normal email arrive at info@xtremesign.ca.</li>
         <li>Everyone who edits the site can sign in at xtremesign.ca/admin.</li>
-        <li>The site is added to <a href="https://search.google.com/search-console">Google Search Console</a>, with the address <code>https://xtremesign.ca/sitemap.xml</code>.</li>
+        <li>The site is added to <a href="https://search.google.com/search-console">Google Search Console</a> (code in Settings → SEO &amp; Google), with the address <code>https://xtremesign.ca/sitemap.xml</code>.</li>
         <li>Our Google Business Profile, Facebook and Instagram link to xtremesign.ca.</li>
         <li>No yellow "to be confirmed" notes are left (Flatbed printing, Paint protection film).</li>
       </ul>

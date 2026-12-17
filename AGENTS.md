@@ -27,9 +27,9 @@ The people who ask for changes are usually not developers. So:
 | Build command there | `npm ci --omit=dev && npx @11ty/eleventy --output=upload`, so anything the build needs must be in `dependencies`, not `devDependencies` |
 | Admin login | DecapBridge (email and password). It writes to this repository with its own GitHub token |
 | Quote form | Web3Forms, key in `src/_data/site.json` (`quoteFormKey`). Empty key: the form opens the visitor's email program |
-| Statistics | Cloudflare Web Analytics is on (`cfAnalyticsToken` in `site.json`, no cookies; the token is public by design). Google Analytics is built in but off until `analyticsId` is filled, which also turns on the cookie notice |
-| Google | `hideFromGoogle: false`, the site may be indexed. Don't switch it on: the site would drop out of Google |
-| Search Console | Ownership code in `googleVerification` (`site.json`), printed as a meta tag on every page |
+| Statistics | Cloudflare Web Analytics is on (`cfAnalyticsToken` in `seo.json`, no cookies; the token is public by design). Google Analytics is built in but off until `analyticsId` is filled, which also turns on the cookie notice |
+| Google | `hideFromGoogle: false` in `seo.json`, the site may be indexed. Don't switch it on: the site would drop out of Google |
+| Search Console | Ownership codes for Google and Bing in `seo.json` (`googleVerification`, `bingVerification`), printed as meta tags on every page. All codes are edited in the admin, Settings → SEO & Google; its status panel is in `src/admin/settings/index.html` |
 | Email | @xtremesign.ca mailboxes are separate, at the web host. **Never touch the MX records** |
 
 ## Run it
@@ -53,6 +53,7 @@ After changing `lib/page-edits.js` or `eleventy.config.js`, restart the server.
 | `src/_data/pageEdits.json` | **Everything people changed in the page editor**, laid over the templates |
 | `src/_data/photos.json` | Photo library: `items` (picture, customer, kind of work, description) and `albums`. Sliders show albums |
 | `src/_data/site.json`, `lawnSigns.json`, `about.json` | Contacts and keys, lawn sign prices, About page (edited in Settings) |
+| `src/_data/seo.json` | Search engine and statistics codes (Settings → SEO & Google) |
 | `src/_data/services.json` | Home service cards |
 | `src/_data/design.json` | Sizes, palette and spacing offered in the editor |
 | `src/styles.css`, `src/app.js` | All styling and behaviour |

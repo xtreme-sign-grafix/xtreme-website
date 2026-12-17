@@ -24,7 +24,7 @@ Open https://xtremesign.ca/admin/ and log in with your email and password (login
 - **Settings**: phone, address, hours, prices and the About page (Decap CMS, at `/admin/settings/`). Its **Media** button lists the site's picture files (`src/images`), used by photo fields there; the photo library with customers, descriptions and albums is the **Photos** tab.
 
 - **Stats: Cloudflare** opens Cloudflare Web Analytics (visits, pages, countries; no cookies, no notice). It is on; the numbers are in the Cloudflare account of Web Wizards.
-- **Stats: Google** opens Google Analytics (visits per month, where visitors come from, cities, devices, popular pages). It starts once a Google Analytics ID (G-…) is entered in Settings -> Contact & business info. From then on visitors see a cookie notice, and Google Analytics loads only for those who click Accept. The **Privacy & cookies** page (linked in the footer, with **Cookie settings**) explains this.
+- **Stats: Google** opens Google Analytics (visits per month, where visitors come from, cities, devices, popular pages). It starts once a Google Analytics ID (G-…) is entered in Settings -> SEO & Google. From then on visitors see a cookie notice, and Google Analytics loads only for those who click Accept. The **Privacy & cookies** page (linked in the footer, with **Cookie settings**) explains this.
 - **Help**: the illustrated manual (opens in a new tab, with a PDF to download).
 
 Click **Publish** when done. The change is saved to this GitHub repository (github.com/xtreme-sign-grafix/xtreme-website) as one commit and the web host rebuilds the site in about 2 minutes. On this computer (START WEBSITE + ADMIN.cmd) the same admin is at http://localhost:8080/admin/ and saves into the files.
@@ -33,7 +33,8 @@ Where things are stored: page changes in `src/_data/pageEdits.json` (laid over t
 
 Settings sections:
 
-- **Contact & business info**: phone, email, address, hours, social links (updates every page and Google's business markup), and the **Hide the site from Google** switch.
+- **Contact & business info**: phone, email, address, hours, social links (updates every page and Google's business markup), and the quote form key.
+- **SEO & Google**: codes of Google Search Console, Bing Webmaster Tools, Cloudflare Web Analytics and Google Analytics, the **Hide the site from Google** switch, and a panel that shows what is connected.
 - **About page**: top photo and its caption, intro line, founding year. Other texts of that page are edited under Pages.
 - **Lawn sign prices**: both price tables; the "From $x / sign" badges follow the cheapest price.
 

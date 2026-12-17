@@ -54,10 +54,22 @@ collections:
           - { label: "Instagram link", name: "instagram", widget: "string" }
           - { label: "Facebook link", name: "facebook", widget: "string" }
           - { label: "Quote form key (Web3Forms)", name: "quoteFormKey", widget: "string", required: false, hint: "Access key from web3forms.com (sent to info@xtremesign.ca). With a key, the Request a quote form emails us directly. Empty: the form opens the visitor's email app instead." }
-          - { label: "Visitor statistics without cookies: Cloudflare token", name: "cfAnalyticsToken", widget: "string", required: false, hint: "From dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> the token in the snippet (token: ...). Counts visits, pages, where visitors come from, countries and devices. No cookies, so no notice is needed. Works together with Google Analytics or on its own." }
-          - { label: "Visitor statistics: Google Analytics ID", name: "analyticsId", widget: "string", required: false, hint: "Starts with G- (analytics.google.com -> Admin -> Data streams -> the website). With an ID, visitors see a cookie notice and statistics start for those who accept. Empty: no statistics, no notice." }
-          - { label: "Google Search Console code", name: "googleVerification", widget: "string", required: false, hint: "Proves to Google that the site is ours. In Search Console choose URL prefix -> HTML tag and paste only the code between the quotes after content=. Leave it here: without it Google stops showing us the search reports." }
-          - { label: "Hide the site from Google", name: "hideFromGoogle", widget: "boolean", hint: "Keep OFF. Switched ON, Google removes the whole site from its search results." }
+
+  - name: "seo"
+    label: "SEO & Google"
+    description: "Everything that connects the site to Google, Bing and visitor statistics. Paste a code to connect, clear the field to disconnect."
+    editor:
+      preview: true # the panel on the right: what is connected (settings/index.html)
+    files:
+      - name: "seo"
+        label: "SEO & Google"
+        file: "src/_data/seo.json"
+        fields:
+          - { label: "Google Search Console code", name: "googleVerification", widget: "string", required: false, pattern: ["^[A-Za-z0-9_=-]+$", "Paste only the code between the quotes after content="], hint: "Shows how people find us in Google. search.google.com/search-console -> URL prefix -> HTML tag. Paste only the code between the quotes after content=. Leave it here, or the reports stop." }
+          - { label: "Bing Webmaster Tools code", name: "bingVerification", widget: "string", required: false, pattern: ["^[A-Za-z0-9]+$", "Paste only the code between the quotes after content="], hint: "The same for Bing. bing.com/webmasters -> add the site -> HTML meta tag. Paste only the code between the quotes after content=." }
+          - { label: "Cloudflare Web Analytics token", name: "cfAnalyticsToken", widget: "string", required: false, pattern: ["^[0-9a-f]{32}$", "The token is 32 letters and digits"], hint: "Counts visits without cookies. The token comes from the Cloudflare account that shows the numbers. If you clear it, counting stops." }
+          - { label: "Google Analytics ID", name: "analyticsId", widget: "string", required: false, pattern: ["^G-[A-Z0-9]+$", "The ID starts with G-, for example G-AB12CD34EF"], hint: "More detailed statistics. analytics.google.com -> Admin -> Data streams -> the website. With an ID, visitors see a cookie notice, and only those who accept are counted." }
+          - { label: "Hide the site from Google", name: "hideFromGoogle", widget: "boolean", hint: "Keep OFF. Switched ON, the whole site drops out of Google, Bing and other search engines." }
 
   - name: "about"
     label: "About page"
