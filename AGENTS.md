@@ -20,15 +20,15 @@ The people who ask for changes are usually not developers. So:
 
 | | |
 |---|---|
-| Live address | https://new.xtremesign.ca (temporary). It will move to https://xtremesign.ca, which still shows the old site |
+| Live address | https://xtremesign.ca since December 17, 2026. `www` redirects to it. The old temporary address was new.xtremesign.ca |
 | Admin | `/admin/` own page editor and photo library, `/admin/settings/` Decap CMS, `/admin/manual/` manual |
 | Code | Eleventy 3, Nunjucks templates, plain CSS and JavaScript. No framework, no database |
 | Hosting | Cloudflare, in the account of our web host (Web Wizards). Builds **every push to `main`** and is live 2 to 5 minutes later |
 | Build command there | `npm ci --omit=dev && npx @11ty/eleventy --output=upload`, so anything the build needs must be in `dependencies`, not `devDependencies` |
 | Admin login | DecapBridge (email and password). It writes to this repository with its own GitHub token |
 | Quote form | Web3Forms, key in `src/_data/site.json` (`quoteFormKey`). Empty key: the form opens the visitor's email program |
-| Statistics | Built in, off until `cfAnalyticsToken` (no cookies) or `analyticsId` (Google, cookie notice) is filled in `site.json` |
-| Google | `hideFromGoogle: true` until the site is on xtremesign.ca. Don't switch it off earlier |
+| Statistics | Cloudflare Web Analytics is on (`cfAnalyticsToken` in `site.json`, no cookies; the token is public by design). Google Analytics is built in but off until `analyticsId` is filled, which also turns on the cookie notice |
+| Google | `hideFromGoogle: false`, the site may be indexed. Don't switch it on: the site would drop out of Google |
 | Email | @xtremesign.ca mailboxes are separate, at the web host. **Never touch the MX records** |
 
 ## Run it
@@ -121,7 +121,7 @@ It makes `src/admin/manual/xtreme-website-manual.pdf` with Edge or Chrome. A pag
 
 ## State in December 2026
 
-- The site is finished and on its temporary address. Left before launch: the two yellow `draft` notes (flatbed materials, Gtechniq levels), the owner's final look, statistics, and the steps under "Before launch" in `README.md`.
+- The site was launched on xtremesign.ca on December 17, 2026. Still open: the two yellow `draft` notes (flatbed materials, Gtechniq levels) and the list under "After the launch" in `README.md`.
 - Channel letters are hidden on purpose (block `channel` on Exteriors, card on Home) and replaced by the Architectural vinyl page.
 
 ## Starter prompt

@@ -12,7 +12,7 @@ Website of Xtreme Sign & Grafix, Winnipeg. Pages are built with [Eleventy](https
 
 ## Editing the site online
 
-Open `https://<site address>/admin/` and log in with your email and password (login by [DecapBridge](https://decapbridge.com); new people are invited there under **Manage collaborators**). The tabs of the admin:
+Open https://xtremesign.ca/admin/ and log in with your email and password (login by [DecapBridge](https://decapbridge.com); new people are invited there under **Manage collaborators**). The tabs of the admin:
 
 - **Pages**: the real pages with tools on them. Pick a page at the top. Click any text to retype it and choose a size (S/M/L/XL), a colour from the brand palette, accent or outline words, or a link. Hover a block for **Content** and **Block look** (both open a side panel), **Hide** and **Move up/down**.
   - **Content** lists the block's heading and texts, its buttons (text, link, look: cyan / outline / white / plain / custom colours with a hover colour, arrow on or off), photos, photo slider, and every group of repeated items: steps, questions, numbers, reviews, clients, cards, tiles, links, the moving band's words. Each item is a card: add, duplicate, delete, hide, move (drag the ⠿ handle or use the arrows), change its link, icon (upload SVG/PNG or reuse one from the site) or photo; clients can show a logo instead of the name. Pointing at an item on the page shows the same tools.
@@ -23,7 +23,7 @@ Open `https://<site address>/admin/` and log in with your email and password (lo
 - **Photos**: the photo library: every photo with its customer, kind of work and description, grouped in albums. Page sliders show albums, so a change here shows everywhere the photo is used. A photo can get a **before photo** (sliders then show it split: before | after), a new picture (**Replace the picture**), or be deleted; albums can be renamed, deleted and put in order.
 - **Settings**: phone, address, hours, prices and the About page (Decap CMS, at `/admin/settings/`). Its **Media** button lists the site's picture files (`src/images`), used by photo fields there; the photo library with customers, descriptions and albums is the **Photos** tab.
 
-- **Stats: Cloudflare** opens Cloudflare Web Analytics (visits, pages, countries; no cookies, no notice). It starts once its token is entered in Settings -> Contact & business info.
+- **Stats: Cloudflare** opens Cloudflare Web Analytics (visits, pages, countries; no cookies, no notice). It is on; the numbers are in the Cloudflare account of Web Wizards.
 - **Stats: Google** opens Google Analytics (visits per month, where visitors come from, cities, devices, popular pages). It starts once a Google Analytics ID (G-…) is entered in Settings -> Contact & business info. From then on visitors see a cookie notice, and Google Analytics loads only for those who click Accept. The **Privacy & cookies** page (linked in the footer, with **Cookie settings**) explains this.
 - **Help**: the illustrated manual (opens in a new tab, with a PDF to download).
 
@@ -67,15 +67,15 @@ Big phone photos are shrunk automatically when the site is built (`eleventy.conf
 
 Cloudflare (in the account of our web host, Web Wizards) builds every push to `main` with `npm ci --omit=dev && npx @11ty/eleventy --output=upload`. The site is live 2 to 5 minutes later. A green tick next to a commit on GitHub means it was built.
 
-## Before launch
+## After the launch
+
+The site moved to https://xtremesign.ca on December 17, 2026. Email (MX records) stayed where it was. Still to do:
 
 1. Confirm or remove the two yellow draft notes (flatbed materials, Gtechniq levels).
-2. Web Wizards point `xtremesign.ca` and `www.xtremesign.ca` to this site. **The email (MX) records stay as they are.**
-3. DecapBridge: change the login URL to `https://xtremesign.ca/admin/index.html`.
-4. **Hide the site from Google → OFF** (admin, Settings, Contact & business info).
-5. Test the quote form, the email and the admin login. Add the site to Google Search Console with `https://xtremesign.ca/sitemap.xml`.
+2. Add the site to Google Search Console with `https://xtremesign.ca/sitemap.xml`.
+3. Check that the Google Business Profile links to xtremesign.ca.
 
-The full checklist is in the manual, page "Launch day".
+More in the manual, page "The move to xtremesign.ca".
 
 ## Technical notes
 
