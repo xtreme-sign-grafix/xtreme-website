@@ -29,6 +29,35 @@
 /contact_10.cfm             /#contact  301
 /downloads_10.cfm           /  301
 /downloads/*                /  301
+# More old pages still listed in Google (found December 18, 2026)
+/exteriors_10.cfm           /exteriors  301
+/gallery_bex_10.cfm         /exteriors  301
+/gallery_vwr_10.cfm         /vehicles#wraps  301
+/installation-quote.cfm     /#contact  301
+/interiors_10.cfm           /interiors  301
+/interiors-wall.cfm         /interiors#walls  301
+/interiors-frosted.cfm      /interiors#frosted  301
+/interiors-window.cfm       /interiors#printed  301
+/interiors_pwv_10.cfm       /interiors#printed  301
+/interiors-floor.cfm        /interiors#floors  301
+/interiors_flr_10.cfm       /interiors#floors  301
+/interiors-quote.cfm        /#contact  301
+/misc-quote.cfm             /#contact  301
+/vehicles_10.cfm            /vehicles  301
+/vehicles_mkt_10.cfm        /vehicles  301
+/vehicles_prf_10.cfm        /vehicles  301
+/vehicles-fleet.cfm         /vehicles#fleet  301
+/vehicles_flt_10.cfm        /vehicles#fleet  301
+/vehicles-wrap.cfm          /vehicles#wraps  301
+/vehicles_pwr_10.cfm        /vehicles#wraps  301
+/vehicles-window.cfm        /vehicles#wraps  301
+/vehicles-solid.cfm         /company-decals  301
+/vehicles_sld_10.cfm        /company-decals  301
+/vehicles-texture.cfm       /car-wraps  301
+/vehicles-paint.cfm         /paint-protection-film  301
+/vehicles_faq_10.cfm        /vehicles#faq  301
+/vehicles-quote.cfm         /#contact  301
+/vehicles_req_10.cfm        /#contact  301
 # Section renamed Dec 2026 (boss): RV stripes -> Tractor trailer stripes
 /rv-stripes.html            /tractor-trailer-stripes  301
 /rv-stripes                 /tractor-trailer-stripes  301
