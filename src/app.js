@@ -131,6 +131,7 @@ function initSlider(sl){
   sl.addEventListener('mouseenter',pause);sl.addEventListener('mouseleave',resume);
   sl.addEventListener('focusin',pause);sl.addEventListener('focusout',resume);
   document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+  new IntersectionObserver(es=>es[es.length-1].isIntersecting?resume():pause(),{threshold:.25}).observe(sl); // several sliders on a page: only the ones in view move
   sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
   let x0=null;
   sl.addEventListener('pointerdown',e=>{x0=e.clientX});

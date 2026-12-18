@@ -108,19 +108,19 @@
       "label": "Vehicles",
       "ids": [
         "work-kings-tank-truck",
-        "wrap-mclaren-rear",
-        "work-home-service-plus-van",
+        "wrap-peterbilt-service-van",
         "fleet-miller-f350",
-        "colour-raptor-teal",
+        "work-home-service-plus-van",
         "work-innovair-van",
         "wrap-madani-van",
+        "work-porsche-stripes",
+        "wrap-mclaren-rear",
+        "colour-raptor-teal",
         "work-current-festival-van",
-        "wrap-peterbilt-service-van",
         "work-flamingos-zamboni",
         "resurfacer-mnp",
         "work-oh-doughnuts-van",
         "colour-tractor",
-        "work-porsche-stripes",
         "work-sandvik-loader",
         "work-brian-reimer-audio-van",
         "legacy-racecar-mar0716",
@@ -161,6 +161,62 @@
         "work-infiniti-qx80-chrome-delete",
         "wrap-viper-white-stripes",
         "colour-golf-cart"
+      ],
+      "hidden": []
+    },
+    "vehicles-fleet": {
+      "label": "Vehicles page: fleet graphics",
+      "ids": [
+        "work-home-service-plus-van",
+        "colour-mb-possible-van",
+        "wrap-gentek-truck",
+        "work-innovair-van",
+        "wrap-beaver-trailer",
+        "wrap-peterbilt-service-van",
+        "decals-doortech-truck",
+        "wrap-abco-van",
+        "colour-gfl-truck",
+        "wrap-ar-williams-van",
+        "work-mr-boomtruck"
+      ],
+      "hidden": []
+    },
+    "vehicles-wraps": {
+      "label": "Vehicles page: printed wraps",
+      "ids": [
+        "work-brian-reimer-audio-van",
+        "work-kings-tank-truck",
+        "wrap-madani-van",
+        "wrap-casino-shuttle",
+        "work-current-festival-van",
+        "work-oh-doughnuts-van",
+        "wrap-genuwine-van",
+        "wrap-hyundai-heritage",
+        "wrap-frg-cube-van",
+        "wrap-mclaren-rear",
+        "legacy-fat-panda-hummer-wrap-large"
+      ],
+      "hidden": []
+    },
+    "vehicles-equipment": {
+      "label": "Vehicles page: equipment and more",
+      "ids": [
+        "work-flamingos-zamboni",
+        "resurfacer-flamingos-after",
+        "work-sandvik-loader",
+        "colour-tractor",
+        "wrap-socal-food-truck"
+      ],
+      "hidden": []
+    },
+    "vehicles-windows": {
+      "label": "Vehicles page: window graphics",
+      "ids": [
+        "window-citicarb-pickup",
+        "window-92citi-jeep",
+        "wrap-madani-rear",
+        "window-park-avenue-explorer",
+        "work-wc-electric-van-rear"
       ],
       "hidden": []
     }
@@ -666,14 +722,14 @@
     },
     "colour-gfl-truck": {
       "image": "images/colour-gfl-truck.jpg",
-      "title": "",
-      "kind": "",
+      "title": "GFL",
+      "kind": "Box truck graphics",
       "alt": "GFL box truck with a lime green printed box"
     },
     "colour-golf-cart": {
       "image": "images/colour-golf-cart.jpg",
-      "title": "",
-      "kind": "",
+      "title": "Golf cart",
+      "kind": "Colour change",
       "alt": "Golf cart changed to purple with vinyl"
     },
     "colour-mb-possible-rear": {
@@ -684,8 +740,8 @@
     },
     "colour-mb-possible-van": {
       "image": "images/colour-mb-possible-van.jpg",
-      "title": "",
-      "kind": "",
+      "title": "Manitoba Possible",
+      "kind": "Colour change and logos",
       "alt": "Ford Transit changed to purple with white Manitoba Possible logos"
     },
     "colour-raptor-after": {
@@ -1128,9 +1184,10 @@
     },
     "resurfacer-flamingos-after": {
       "image": "images/resurfacer-flamingos-after.jpg",
-      "title": "",
-      "kind": "",
-      "alt": "Same ice resurfacer wrapped for Flamingos Car Wash"
+      "title": "Flamingos Car Wash",
+      "kind": "Ice resurfacer wrap",
+      "alt": "Same ice resurfacer wrapped for Flamingos Car Wash",
+      "before": "resurfacer-flamingos-before"
     },
     "resurfacer-flamingos-before": {
       "image": "images/resurfacer-flamingos-before.jpg",
@@ -1146,8 +1203,8 @@
     },
     "resurfacer-red": {
       "image": "images/resurfacer-red.jpg",
-      "title": "",
-      "kind": "",
+      "title": "Ice resurfacer",
+      "kind": "Colour and stripes",
       "alt": "Ice resurfacer wrapped in red and white racing stripes"
     },
     "stock-backlit-sign": {
@@ -1298,7 +1355,7 @@
       "image": "images/work-shoot-to-score-trailer.jpg",
       "title": "",
       "kind": "",
-      "alt": ""
+      "alt": "Pickup and cargo trailer in matching Shoot to Score Hockey graphics"
     },
     "work-solar-ram-before": {
       "image": "images/work-solar-ram-before.jpg",
@@ -1308,8 +1365,8 @@
     },
     "wrap-hyundai-heritage": {
       "image": "images/wrap-hyundai-heritage.jpg",
-      "title": "",
-      "kind": "",
+      "title": "Hyundai, NHL Heritage Classic",
+      "kind": "Full printed wrap",
       "alt": "Hyundai SUV in a navy and white hand-drawn wrap for the NHL Heritage Classic"
     },
     "wrap-hyundai-hood": {
@@ -1344,9 +1401,9 @@
     },
     "wrap-madani-rear": {
       "image": "images/wrap-madani-rear.jpg",
-      "title": "",
-      "kind": "",
-      "alt": ""
+      "title": "Madani Group",
+      "kind": "Wrap over the rear windows",
+      "alt": "Rear of a Madani Painting and Stucco van with the wrap running over the windows"
     },
     "wrap-mclaren-front": {
       "image": "images/wrap-mclaren-front.jpg",
@@ -1467,6 +1524,168 @@
       "title": "Toyota Land Cruiser",
       "kind": "Gold to green",
       "alt": "Same Toyota Land Cruiser wrapped in green, after"
+    },
+    "fleet-brandt-pickup": {
+      "image": "images/fleet-brandt-pickup.jpg",
+      "title": "Brandt",
+      "kind": "Fleet graphics",
+      "alt": "Black Brandt pickup with red stripes and logo"
+    },
+    "fleet-brandt-service-truck": {
+      "image": "images/fleet-brandt-service-truck.jpg",
+      "title": "Brandt",
+      "kind": "Fleet graphics",
+      "alt": "Black Brandt service truck with matching red stripes and logo"
+    },
+    "fleet-kings-services": {
+      "image": "images/fleet-kings-services.jpg",
+      "title": "King's Services",
+      "kind": "Fleet graphics",
+      "alt": "King's Services pickup, van and tank truck in the same black and yellow design"
+    },
+    "wrap-adesa-van": {
+      "image": "images/wrap-adesa-van.jpg",
+      "title": "Adesa Auto Glass",
+      "kind": "Van wrap",
+      "alt": "Adesa Auto Glass van in an orange and black printed wrap"
+    },
+    "wrap-gentek-truck": {
+      "image": "images/wrap-gentek-truck.jpg",
+      "title": "Gentek",
+      "kind": "Box truck graphics",
+      "alt": "Gentek box truck with a large printed house photo on the side"
+    },
+    "wrap-beaver-trailer": {
+      "image": "images/wrap-beaver-trailer.jpg",
+      "title": "Beaver Truck Centre",
+      "kind": "Trailer wrap",
+      "alt": "Semi-trailer wrapped for Beaver Truck Centre in white and blue"
+    },
+    "wrap-casino-shuttle": {
+      "image": "images/wrap-casino-shuttle.jpg",
+      "title": "Casinos of Winnipeg",
+      "kind": "Shuttle bus wrap",
+      "alt": "Casinos of Winnipeg shuttle bus in a full printed wrap"
+    },
+    "wrap-tenderloin-van": {
+      "image": "images/wrap-tenderloin-van.jpg",
+      "title": "Tenderloin Meat & Sausage",
+      "kind": "Full van wrap",
+      "alt": "Tenderloin Meat and Sausage van in a black printed wrap with flames"
+    },
+    "wrap-genuwine-van": {
+      "image": "images/wrap-genuwine-van.jpg",
+      "title": "Genuwine Cellars",
+      "kind": "Full van wrap",
+      "alt": "Genuwine Cellars van with a printed photo of a wine cellar"
+    },
+    "wrap-tanks2u-van": {
+      "image": "images/wrap-tanks2u-van.jpg",
+      "title": "Tanks2U",
+      "kind": "Partial wrap",
+      "alt": "Tanks2U van with a yellow printed wrap and the Winnipeg skyline"
+    },
+    "wrap-st-johns-bus": {
+      "image": "images/wrap-st-johns-bus.jpg",
+      "title": "St. John's-Ravenscourt School",
+      "kind": "Bus wrap",
+      "alt": "School bus wrapped in green and gold for St. John's-Ravenscourt School"
+    },
+    "wrap-socal-food-truck": {
+      "image": "images/wrap-socal-food-truck.jpg",
+      "title": "So-Cal Smoothies",
+      "kind": "Food truck wrap",
+      "alt": "So-Cal Smoothies food truck in a full printed beach wrap"
+    },
+    "stripes-monterey-boat": {
+      "image": "images/stripes-monterey-boat.jpg",
+      "title": "Monterey boat",
+      "kind": "Boat decals",
+      "alt": "Orange Monterey boat with custom cut vinyl decals"
+    },
+    "window-citicarb-pickup": {
+      "image": "images/window-citicarb-pickup.jpg",
+      "title": "Citicarb",
+      "kind": "Rear window graphics",
+      "alt": "Pickup rear window covered with a printed Citicarb graphic"
+    },
+    "window-calmont-pickup": {
+      "image": "images/window-calmont-pickup.jpg",
+      "title": "Calmont",
+      "kind": "Rear window and tailgate",
+      "alt": "Silver pickup with a printed rear window and Calmont tailgate lettering"
+    },
+    "decals-doortech-truck": {
+      "image": "images/decals-doortech-truck.jpg",
+      "title": "Doortech",
+      "kind": "Box truck decals",
+      "alt": "White Doortech box truck with orange and blue decals"
+    },
+    "decals-heritage-tank-truck": {
+      "image": "images/decals-heritage-tank-truck.jpg",
+      "title": "Heritage Septic & Wastewater",
+      "kind": "Tank truck decals",
+      "alt": "White Heritage tank truck with logo and phone number decals"
+    },
+    "wrap-frg-cube-van": {
+      "image": "images/wrap-frg-cube-van.jpg",
+      "title": "Fort Rouge Glass",
+      "kind": "Cube van wrap",
+      "alt": "Fort Rouge Glass cube van in a dark red printed wrap"
+    },
+    "wrap-abco-van": {
+      "image": "images/wrap-abco-van.jpg",
+      "title": "ABCO Supply & Service",
+      "kind": "Van wrap",
+      "alt": "ABCO Supply and Service van in a yellow wrap with green stripes"
+    },
+    "wrap-ar-williams-van": {
+      "image": "images/wrap-ar-williams-van.jpg",
+      "title": "A.R. Williams",
+      "kind": "Van wrap",
+      "alt": "A.R. Williams van with printed forklift graphics"
+    },
+    "decals-paramount-truck": {
+      "image": "images/decals-paramount-truck.jpg",
+      "title": "Paramount Windows & Doors",
+      "kind": "Truck decals",
+      "alt": "White Paramount pickup with green and yellow stripes"
+    },
+    "stripes-porsche-gt3": {
+      "image": "images/stripes-porsche-gt3.jpg",
+      "title": "Porsche 911 GT3",
+      "kind": "Custom stripes",
+      "alt": "White Porsche 911 GT3 with black and light blue vinyl stripes"
+    },
+    "window-92citi-jeep": {
+      "image": "images/window-92citi-jeep.jpg",
+      "title": "92 CITI FM",
+      "kind": "Wrap over the windows",
+      "alt": "92 CITI FM Jeep with the printed wrap running across all the side and rear windows"
+    },
+    "window-park-avenue-explorer": {
+      "image": "images/window-park-avenue-explorer.jpg",
+      "title": "Park Avenue Millwork",
+      "kind": "Rear and side windows",
+      "alt": "Blue Park Avenue Millwork Ford Explorer with graphics running over the rear windows"
+    },
+    "window-92citi-coach": {
+      "image": "images/window-92citi-coach.jpg",
+      "title": "92 CITI FM",
+      "kind": "Rear window",
+      "alt": "Rear of a black coach with a 92 CITI FM window graphic"
+    },
+    "window-dust-bandit-van": {
+      "image": "images/window-dust-bandit-van.jpg",
+      "title": "Dust Bandit",
+      "kind": "Van wrap and windows",
+      "alt": "Dust Bandit duct cleaning van with the wrap covering the rear windows"
+    },
+    "window-bedrock-pickup": {
+      "image": "images/window-bedrock-pickup.jpg",
+      "title": "Bedrock Landscaping",
+      "kind": "Window logo and decals",
+      "alt": "White Bedrock Custom Landscaping pickup with a rear window logo and green decals"
     }
   }
 }
